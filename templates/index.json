@@ -311,6 +311,7 @@
         "item-1": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/14297cca6f8de949703c2c45774c3b62.jpg",
             "title": "",
             "heading_tag": "h4",
             "link_url": "",
