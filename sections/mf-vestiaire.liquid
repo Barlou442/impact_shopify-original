@@ -27,6 +27,7 @@
   #mfv-{{ sid }}.mfv--scroll .mfv-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;overflow:hidden}
   #mfv-{{ sid }}.mfv--scroll .mfv-ring{transition:transform .25s linear}
   #mfv-{{ sid }}.mfv--scroll .mfv-scene{cursor:default}
+  #mfv-{{ sid }}.mfv--scroll .mfv-btn{display:none}
   @media (max-width:749px){#mfv-{{ sid }} .mfv-scene{height:300px}#mfv-{{ sid }} .mfv-item{left:-100px;width:200px}#mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{width:200px;height:200px;border-radius:14px}}
   @media (prefers-reduced-motion:reduce){#mfv-{{ sid }} .mfv-ring{transition:none}}
 </style>
@@ -88,7 +89,7 @@
     var f=Math.round(pos)%n;if(f!==step){step=f;var el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');items.forEach(function(it,i){it.setAttribute('tabindex',i===f?'0':'-1');});}}
   function restart(){clearInterval(timer);if(scrollMode)return;var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(root.dataset.autoplay==='true'&&!reduce){timer=setInterval(function(){step++;render();},(parseFloat(root.dataset.speed)||3.2)*1000);}}
-  root.querySelector('.mfv-prev').addEventListener('click',function(){go(-1);});
+  var pv=root.querySelector('.mfv-prev'),nx=root.querySelector('.mfv-next');if(pv)pv.addEventListener('click',function(){go(-1);});
   root.querySelector('.mfv-next').addEventListener('click',function(){go(1);});
   var sx=null;if(!scrollMode)scene.addEventListener('pointerdown',function(e){sx=e.clientX;});
   if(!scrollMode)scene.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?1:-1);}});
