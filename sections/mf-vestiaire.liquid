@@ -22,7 +22,8 @@
   #mfv-{{ sid }} .mfv-price{margin:4px 0 0;font-size:15px;opacity:.65}
   #mfv-{{ sid }} .mfv-cta{display:inline-block;margin-top:22px;padding:16px 36px;background:{{ section.settings.text_color }};color:{{ section.settings.background }};font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:999px;transition:opacity .2s}
   #mfv-{{ sid }} .mfv-cta:hover{opacity:.8}
-  #mfv-{{ sid }}.mfv--scroll{padding:0;position:relative}
+  #mfv-{{ sid }}.mfv--scroll{padding:0;position:relative;overflow:visible;overflow-x:clip}
+  .shopify-section:has(> #mfv-{{ sid }}.mfv--scroll),.shopify-section:has(#mfv-{{ sid }}.mfv--scroll){overflow:visible !important;contain:none !important;content-visibility:visible !important}
   #mfv-{{ sid }}.mfv--scroll .mfv-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;overflow:hidden}
   #mfv-{{ sid }}.mfv--scroll .mfv-ring{transition:transform .25s linear}
   #mfv-{{ sid }}.mfv--scroll .mfv-scene{cursor:default}
