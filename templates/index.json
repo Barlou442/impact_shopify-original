@@ -506,7 +506,7 @@
           "type": "item",
           "settings": {
             "title": "Quel est le délai de livraison?",
-            "content": "<p>Toute les livraisons sont effectué en 15 à 20 jours ouvrés et ce n’importe où vous êtes situé.</p>"
+            "content": "<p>Toutes les livraisons sont effectuées en 15 à 20 jours.<br/><br/></p>"
           }
         },
         "166442457738b23caf-0": {
