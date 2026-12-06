@@ -22,9 +22,6 @@
   #mfv-{{ sid }} .mfv-price{margin:4px 0 0;font-size:15px;opacity:.65}
   #mfv-{{ sid }} .mfv-cta{display:inline-block;margin-top:22px;padding:16px 36px;background:{{ section.settings.text_color }};color:{{ section.settings.background }};font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:999px;transition:opacity .2s}
   #mfv-{{ sid }} .mfv-cta:hover{opacity:.8}
-  #mfv-{{ sid }} .mfv-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
-  #mfv-{{ sid }} .mfv-ctas .mfv-cta{margin-top:0}
-  #mfv-{{ sid }} .mfv-cta-alt{background:transparent;color:{{ section.settings.text_color }};border:2px solid {{ section.settings.text_color }}}
   @media (max-width:749px){#mfv-{{ sid }} .mfv-scene{height:300px}#mfv-{{ sid }} .mfv-item{left:-100px;width:200px}#mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{width:200px;height:200px;border-radius:14px}}
   @media (prefers-reduced-motion:reduce){#mfv-{{ sid }} .mfv-ring{transition:none}}
 </style>
@@ -56,14 +53,9 @@
     <a class="mfv-info" href="#" aria-live="polite"><p class="mfv-name"></p><p class="mfv-price"></p></a>
     <button type="button" class="mfv-btn mfv-next" aria-label="Maillot suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
-  <div class="mfv-ctas">
-  {%- if section.settings.product_button_label != blank -%}
-    <a class="mfv-cta mfv-cta-product" href="#">{{ section.settings.product_button_label }}</a>
-  {%- endif -%}
   {%- if section.settings.button_label != blank -%}
-    <a class="mfv-cta mfv-cta-alt" href="{{ section.settings.button_link | default: coll.url | default: '/collections/all' }}">{{ section.settings.button_label }}</a>
+    <a class="mfv-cta" href="{{ section.settings.button_link | default: coll.url | default: '/collections/all' }}">{{ section.settings.button_label }}</a>
   {%- endif -%}
-  </div>
 </section>
 <script>
 (function(){
@@ -73,11 +65,11 @@
   var items=orig.slice();
   while(items.length<8){orig.forEach(function(el){if(items.length<8){var c=el.cloneNode(true);ring.appendChild(c);items.push(c);}});}
   var n=items.length,angle=360/n,step=0,timer=null;
-  var nameEl=root.querySelector('.mfv-name'),priceEl=root.querySelector('.mfv-price'),info=root.querySelector('.mfv-info'),pbtn=root.querySelector('.mfv-cta-product');
+  var nameEl=root.querySelector('.mfv-name'),priceEl=root.querySelector('.mfv-price'),info=root.querySelector('.mfv-info');
   function radius(){var w=items[0].offsetWidth||300;return Math.round((w+40)*n/(2*Math.PI));}
   function layout(){var r=radius();items.forEach(function(el,i){el.style.transform='rotateY('+(i*angle)+'deg) translateZ('+r+'px)';});render();}
   function render(){var r=radius();ring.style.transform='translateZ(-'+r+'px) rotateY('+(-step*angle)+'deg)';
-    var f=((step%n)+n)%n,el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');if(pbtn){pbtn.href=el.getAttribute('href');}
+    var f=((step%n)+n)%n,el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');
     items.forEach(function(it,i){it.setAttribute('tabindex',i===f?'0':'-1');});}
   function go(d){step+=d;render();restart();}
   function restart(){clearInterval(timer);var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -100,9 +92,8 @@
     { "type": "range", "id": "limit", "label": "Nombre de maillots max", "min": 4, "max": 16, "step": 1, "default": 10 },
     { "type": "text", "id": "eyebrow", "label": "Petit texte au-dessus", "default": "Saison 2026/27" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Le vestiaire" },
-    { "type": "text", "id": "product_button_label", "label": "Bouton vers le maillot affiché", "default": "Voir ce maillot" },
-    { "type": "text", "id": "button_label", "label": "Bouton vers la collection", "default": "Voir tous les maillots" },
-    { "type": "url", "id": "button_link", "label": "Lien du bouton collection (sinon la collection choisie)" },
+    { "type": "text", "id": "button_label", "label": "Texte du bouton", "default": "Voir les maillots" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton (sinon la collection)" },
     { "type": "checkbox", "id": "autoplay", "label": "Rotation automatique", "default": true },
     { "type": "range", "id": "speed", "label": "Secondes par maillot", "min": 2, "max": 8, "step": 0.5, "unit": "s", "default": 3.5 },
     { "type": "color", "id": "background", "label": "Fond", "default": "#ffffff" },
