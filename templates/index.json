@@ -93,7 +93,7 @@
       "type": "mf-vestiaire",
       "name": "Le vestiaire (roue 3D)",
       "settings": {
-        "collection": "",
+        "collection": "best-sellers",
         "limit": 10,
         "eyebrow": "Saison 2026/27",
         "title": "Best-sellers",
