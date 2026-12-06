@@ -136,6 +136,7 @@
     },
     "featured_collection_VWX4fU": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
         "collection": "best-sellers",
         "products": [],
