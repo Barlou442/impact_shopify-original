@@ -89,6 +89,24 @@
         "text_gradient": ""
       }
     },
+    "mf_vestiaire_A7FcXC": {
+      "type": "mf-vestiaire",
+      "name": "Le vestiaire (roue 3D)",
+      "settings": {
+        "collection": "",
+        "limit": 10,
+        "eyebrow": "Saison 2026/27",
+        "title": "Best-sellers",
+        "button_label": "Voir les maillots",
+        "button_link": "shopify://collections/best-sellers",
+        "autoplay": true,
+        "speed": 3.5,
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
     "featured-collection": {
       "type": "featured-collection",
       "settings": {
@@ -534,6 +552,7 @@
   "order": [
     "slideshow",
     "scrolling-text",
+    "mf_vestiaire_A7FcXC",
     "featured-collection",
     "featured_collection_VWX4fU",
     "impact_text_cXyFCq",
