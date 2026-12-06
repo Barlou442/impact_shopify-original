@@ -9,22 +9,21 @@
   #mfv-{{ sid }}{background:{{ section.settings.background }};color:{{ section.settings.text_color }};font-family:Manrope,system-ui,sans-serif;overflow:hidden;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;text-align:center}
   #mfv-{{ sid }} .mfv-eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.6}
   #mfv-{{ sid }} .mfv-title{margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(64px,11vw,150px);line-height:.9;text-transform:uppercase;color:inherit}
-  #mfv-{{ sid }} .mfv-scene{position:relative;height:420px;perspective:1800px;margin-top:20px;touch-action:pan-y;cursor:grab}
-  #mfv-{{ sid }} .mfv-ring{position:absolute;left:50%;top:30px;width:0;height:0;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
+  #mfv-{{ sid }} .mfv-scene{position:relative;width:100%;align-self:stretch;contain:paint;height:420px;perspective:1800px;margin-top:20px;touch-action:pan-y;cursor:grab}
+  #mfv-{{ sid }} .mfv-ring{position:absolute;left:50%;top:30px;width:0;height:0;transform-style:preserve-3d;will-change:transform;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
   #mfv-{{ sid }} .mfv-item{position:absolute;left:-150px;top:0;width:300px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
   #mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{display:block;width:300px;height:300px;object-fit:cover;border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.18);background:#eee}
-  #mfv-{{ sid }} .mfv-bench{position:absolute;left:50%;bottom:0;width:min(1100px,92vw);transform:translateX(-50%);height:22px;background:#e9e6e1;border-top:3px solid #d6d1c9;border-radius:4px}
   #mfv-{{ sid }} .mfv-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:28px}
   #mfv-{{ sid }} .mfv-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
   #mfv-{{ sid }} .mfv-btn:hover{background:{{ section.settings.text_color }};color:{{ section.settings.background }}}
   #mfv-{{ sid }} .mfv-info{min-width:240px;text-decoration:none;color:inherit}
   #mfv-{{ sid }} .mfv-name{margin:0;font-size:20px;font-weight:700}
   #mfv-{{ sid }} .mfv-price{margin:4px 0 0;font-size:15px;opacity:.65}
-  #mfv-{{ sid }} .mfv-cta{display:inline-block;margin-top:22px;padding:16px 36px;background:{{ section.settings.text_color }};color:{{ section.settings.background }};font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:999px;transition:opacity .2s}
+  #mfv-{{ sid }} .mfv-cta{display:inline-block;width:auto;max-width:max-content;align-self:center;margin-top:22px;padding:16px 36px;background:{{ section.settings.text_color }};color:{{ section.settings.background }};font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:999px;transition:opacity .2s}
   #mfv-{{ sid }} .mfv-cta:hover{opacity:.8}
   #mfv-{{ sid }}.mfv--scroll{padding:0;position:relative;overflow:visible;overflow-x:clip}
   .shopify-section:has(> #mfv-{{ sid }}.mfv--scroll),.shopify-section:has(#mfv-{{ sid }}.mfv--scroll){overflow:visible !important;contain:none !important;content-visibility:visible !important}
-  #mfv-{{ sid }}.mfv--scroll .mfv-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;overflow:hidden}
+  #mfv-{{ sid }}.mfv--scroll .mfv-sticky{position:sticky;top:0;width:100%;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;overflow:hidden}
   #mfv-{{ sid }}.mfv--scroll .mfv-ring{transition:transform .25s linear}
   #mfv-{{ sid }}.mfv--scroll .mfv-scene{cursor:default}
   #mfv-{{ sid }}.mfv--scroll .mfv-btn{display:none}
@@ -53,7 +52,6 @@
         {%- endfor -%}
       {%- endif -%}
     </div>
-    <div class="mfv-bench" aria-hidden="true"></div>
   </div>
   <div class="mfv-controls">
     <button type="button" class="mfv-btn mfv-prev" aria-label="Maillot précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
