@@ -56,6 +56,12 @@
             "collapse_content": false
           }
         },
+        "liquid_CDQfAM": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"mf-wash\">\n  <span class=\"mf-wash__item\">\n    <span class=\"mf-wash__icon mf-wash__icon--pink\" aria-hidden=\"true\">\n      <svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h18l-2 13H5z\"/><path d=\"M8 12c1.3 1 2.7 1 4 0s2.7-1 4 0\"/></svg>\n    </span>\n    30 °C max, à l'envers\n  </span>\n  <span class=\"mf-wash__item\">\n    <span class=\"mf-wash__icon mf-wash__icon--yellow\" aria-hidden=\"true\">\n      <svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 11V6a2 2 0 0 0-4 0v5\"/><path d=\"M14 10V4a2 2 0 0 0-4 0v6\"/><path d=\"M10 10.5V6a2 2 0 0 0-4 0v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15\"/></svg>\n    </span>\n    Player : lavage à la main\n  </span>\n  <span class=\"mf-wash__item\">\n    <span class=\"mf-wash__icon mf-wash__icon--blue\" aria-hidden=\"true\">\n      <svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M5.6 5.6l12.8 12.8\"/></svg>\n    </span>\n    Pas de sèche-linge\n  </span>\n</div>\n\n<style>\n  .mf-wash {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    margin: 10px 0;\n  }\n  .mf-wash__item {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    padding: 4px 10px 4px 4px;\n    border-radius: 999px;\n    background: #f5f4f1;\n    color: #444;\n    font-size: 12px;\n    line-height: 1.2;\n  }\n  .mf-wash__icon {\n    display: grid;\n    place-items: center;\n    width: 22px;\n    height: 22px;\n    border-radius: 50%;\n  }\n  .mf-wash__icon--pink { background: #fde0ea; color: #c2185b; }\n  .mf-wash__icon--yellow { background: #fff1c2; color: #a06800; }\n  .mf-wash__icon--blue { background: #dcefff; color: #1565c0; }\n</style>"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -92,6 +98,7 @@
         "payment_terms",
         "separator",
         "description",
+        "liquid_CDQfAM",
         "variant_picker",
         "quantity_selector",
         "buy_buttons"
