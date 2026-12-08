@@ -28,10 +28,7 @@
   #mfv-{{ sid }}.mfv--scroll .mfv-scene{cursor:default}
   #mfv-{{ sid }}.mfv--scroll .mfv-btn{display:none}
   @media (max-width:749px){#mfv-{{ sid }} .mfv-scene{height:300px}#mfv-{{ sid }} .mfv-item{left:-100px;width:200px}#mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{width:200px;height:200px;border-radius:14px}}
-  #mfv-{{ sid }} .mfv-sway{display:block;transform-origin:50% 0;animation:mfv-sway-{{ sid }} 4.2s ease-in-out infinite alternate}
-  #mfv-{{ sid }} .mfv-depth{display:block;transition:transform .6s ease,filter .6s ease,opacity .6s ease;will-change:transform,filter}
-  @keyframes mfv-sway-{{ sid }}{0%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(0deg) translateY(-3px)}100%{transform:rotate(1.6deg) translateY(0)}}
-  @media (prefers-reduced-motion:reduce){#mfv-{{ sid }} .mfv-ring{transition:none}#mfv-{{ sid }} .mfv-sway{animation:none}}
+  @media (prefers-reduced-motion:reduce){#mfv-{{ sid }} .mfv-ring{transition:none}}
 </style>
 <section id="mfv-{{ sid }}" class="mfv{% if section.settings.mode == 'scroll' %} mfv--scroll{% endif %}" data-mode="{{ section.settings.mode }}" data-speed="{{ section.settings.speed }}" data-autoplay="{{ section.settings.autoplay }}"{% if section.settings.mode == 'scroll' %} style="height:{{ section.settings.scroll_length }}vh"{% endif %}>
   <div class="mfv-sticky">
@@ -41,17 +38,17 @@
     <div class="mfv-ring">
       {%- if coll != blank and coll.products_count > 0 -%}
         {%- for product in coll.products limit: section.settings.limit -%}
-          <a class="mfv-item" href="{{ product.url }}" data-name="{{ product.title | escape }}" data-price="{{ product.price | money }}" tabindex="-1"><span class="mfv-sway"><span class="mfv-depth">
+          <a class="mfv-item" href="{{ product.url }}" data-name="{{ product.title | escape }}" data-price="{{ product.price | money }}" tabindex="-1">
             {%- if product.featured_image -%}
               {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title, width: 300, height: 300 }}
             {%- else -%}
               {{ 'product-apparel-1' | placeholder_svg_tag }}
             {%- endif -%}
-          </span></span></a>
+          </a>
         {%- endfor -%}
       {%- else -%}
         {%- for i in (1..5) -%}
-          <a class="mfv-item" href="#" data-name="Choisis une collection" data-price="" tabindex="-1"><span class="mfv-sway"><span class="mfv-depth">{{ 'product-apparel-1' | placeholder_svg_tag }}</span></span></a>
+          <a class="mfv-item" href="#" data-name="Choisis une collection" data-price="" tabindex="-1">{{ 'product-apparel-1' | placeholder_svg_tag }}</a>
         {%- endfor -%}
       {%- endif -%}
     </div>
@@ -74,13 +71,10 @@
   var items=orig.slice();
   while(items.length<8){orig.forEach(function(el){if(items.length<8){var c=el.cloneNode(true);ring.appendChild(c);items.push(c);}});}
   var n=items.length,angle=360/n,step=0,timer=null;
-  items.forEach(function(el,i){var sw=el.querySelector('.mfv-sway');if(sw){sw.style.animationDelay=(-i*0.83)+'s';}});
-  function depth(pos){items.forEach(function(el,i){var d=((i-pos)%n+n)%n;if(d>n/2)d-=n;var t=Math.min(1,Math.abs(d)/(n/4));var dp=el.querySelector('.mfv-depth');if(!dp)return;
-    dp.style.transform='scale('+(1-t*0.18).toFixed(3)+')';dp.style.filter='blur('+(t*2.5).toFixed(2)+'px) brightness('+(1-t*0.35).toFixed(2)+')';});}
   var nameEl=root.querySelector('.mfv-name'),priceEl=root.querySelector('.mfv-price'),info=root.querySelector('.mfv-info');
   function radius(){var w=items[0].offsetWidth||300;return Math.round((w+40)*n/(2*Math.PI));}
   function layout(){var r=radius();items.forEach(function(el,i){el.style.transform='rotateY('+(i*angle)+'deg) translateZ('+r+'px)';});render();}
-  function render(){var r=radius();ring.style.transform='translateZ(-'+r+'px) rotateY('+(-step*angle)+'deg)';depth(step);
+  function render(){var r=radius();ring.style.transform='translateZ(-'+r+'px) rotateY('+(-step*angle)+'deg)';
     var f=((step%n)+n)%n,el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');
     items.forEach(function(it,i){it.setAttribute('tabindex',i===f?'0':'-1');});}
   var scrollMode=root.dataset.mode==='scroll';
@@ -89,7 +83,7 @@
     step+=d;render();restart();}
   function onScroll(){var r=root.getBoundingClientRect(),span=r.height-window.innerHeight;if(span<=0)return;
     var pr=Math.min(1,Math.max(0,-r.top/span));var pos=pr*(n-1);var rad=radius();
-    ring.style.transform='translateZ(-'+rad+'px) rotateY('+(-pos*angle)+'deg)';depth(pos);
+    ring.style.transform='translateZ(-'+rad+'px) rotateY('+(-pos*angle)+'deg)';
     var f=Math.round(pos)%n;if(f!==step){step=f;var el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');items.forEach(function(it,i){it.setAttribute('tabindex',i===f?'0':'-1');});}}
   function restart(){clearInterval(timer);if(scrollMode)return;var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(root.dataset.autoplay==='true'&&!reduce){timer=setInterval(function(){step++;render();},(parseFloat(root.dataset.speed)||3.2)*1000);}}
