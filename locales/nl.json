@@ -828,6 +828,315 @@
         },
         "location_far_away": {
           "many": "%{count} locaties met uw artikel"
+        },
+        "toggle_more_locations": {
+          "many": "%{count} andere locaties"
+        },
+        "pickup_unavailable_banner_title": {
+          "many": "Geen locaties met uw artikelen"
+        },
+        "pickup_unavailable_banner_title_with_country": {
+          "many": "Geen locaties in %{country} met uw artikelen"
+        },
+        "location_information_far_away_one_item": {
+          "many": "Er zijn %{count} locaties die uw artikel hebben"
+        },
+        "location_information_far_away_other_items": {
+          "many": "Er zijn %{count} locaties die uw artikelen hebben"
+        },
+        "location_nearby_one_item": {
+          "many": "Er zijn %{count} locaties in de buurt die uw artikel op voorraad hebben"
+        },
+        "location_nearby_other_items": {
+          "many": "Er zijn %{count} locaties in de buurt die uw artikelen op voorraad hebben"
+        },
+        "location_nearby_short_one_item": {
+          "many": "%{count} locaties in de buurt die uw artikel op voorraad hebben"
+        },
+        "location_nearby_short_other_items": {
+          "many": "%{count} locaties in de buurt die uw artikelen op voorraad hebben"
+        },
+        "location_far_away_one_item": {
+          "many": "%{count} locaties die uw artikel hebben"
+        },
+        "location_far_away_other_items": {
+          "many": "%{count} locaties die uw artikelen hebben"
+        },
+        "stock_details": {
+          "ship_separately": {
+            "many": "Worden apart verzonden"
+          },
+          "remove_items": {
+            "many": "Worden uit uw bestelling verwijderd"
+          }
+        },
+        "unavailable_item_count": {
+          "many": "%{count} artikelen niet beschikbaar"
+        },
+        "ship_separately_notice": {
+          "many": "%{count} artikelen worden afzonderlijk verzonden"
+        },
+        "stock_details_modal": {
+          "can_ship_description": {
+            "many": "Deze artikelen zijn niet op voorraad bij het geselecteerde afhaalpunt."
+          },
+          "cannot_ship_description": {
+            "many": "Deze artikelen zijn niet op voorraad bij het geselecteerde afhaalpunt en kunnen niet worden verzonden."
+          }
+        },
+        "stock_details_banner": {
+          "heading": {
+            "many": "%{count} artikelen zijn niet beschikbaar voor afhalen op %{location}"
+          },
+          "ship_separately": {
+            "many": "ze apart verzenden"
+          },
+          "select_location_or_remove_items": {
+            "many": "Selecteer een ander afhaalpunt of verwijder ze."
+          },
+          "ship_items_separately": {
+            "many": "De artikelen apart verzenden"
+          },
+          "select_location_or_ship_separately": {
+            "many": "Selecteer een ander afhaalpunt of laat ze apart verzenden."
+          }
+        },
+        "bundle_removal_modal": {
+          "message": {
+            "many": "{{items}} maken deel uit van {{bundle}}. De bijbehorende artikelen worden ook verwijderd."
+          }
+        },
+        "available_item_count": {
+          "many": "%{available} artikelen beschikbaar op %{count}"
+        },
+        "available_of_item_count": {
+          "many": "%{available} op %{count} artikelen"
+        }
+      },
+      "split_delivery": {
+        "inventory_issue_banner": {
+          "heading": {
+            "cannot_be_picked_up": {
+              "many": "%{count} artikelen kunnen niet worden opgehaald"
+            },
+            "cannot_be_shipped": {
+              "many": "%{count} artikelen kunnen niet worden verzonden"
+            }
+          },
+          "remove_item": {
+            "many": "artikelen verwijderen"
+          },
+          "ship_separately": {
+            "many": "Ze apart verzenden"
+          },
+          "pick_them_up_in_store": {
+            "many": "Ze in de winkel ophalen"
+          },
+          "remove_item_only": {
+            "many": "Artikelen verwijderen"
+          }
+        },
+        "pickup_items_count": {
+          "many": "%{count} artikelen verwijderen"
+        },
+        "ship_items_count": {
+          "many": "%{count} artikelen verzenden"
+        },
+        "items_count": {
+          "many": "%{count} artikelen"
+        },
+        "delivery_updated_toast": {
+          "shipping": {
+            "many": "{{count}} artikelen zijn verplaatst naar verzending."
+          },
+          "removal": {
+            "many": "{{count}} artikelen zijn verwijderd."
+          }
+        }
+      },
+      "merchandise_unavailable_in_buyer_location": {
+        "remove_items_action": {
+          "many": "verwijder artikelen die niet beschikbaar zijn"
+        }
+      },
+      "review_address_modal": {
+        "subtitle": {
+          "many": "Deze bestelling wordt verzonden naar een adres dat door {{merchant}} is verstrekt. Selecteer een bezorgadres."
+        }
+      }
+    },
+    "notices": {
+      "order": {
+        "cancel_reason": {
+          "many": "Andere"
+        }
+      }
+    },
+    "page_titles": {
+      "search_results": {
+        "many": "Zoekopdracht: %{count} resultaten gevonden voor \"%{terms}\""
+      }
+    }
+  },
+  "customer_accounts": {
+    "navigation_and_structure": {
+      "store_credit_multi_currency_accessibility_label": {
+        "many": "{{formattedBalance}} winkeltegoed en in {{count}} andere valuta"
+      }
+    },
+    "orders": {
+      "order_status": {
+        "delivered_description_gift_card": {
+          "many": "De cadeaubonnen zijn per e-mail verzonden."
+        },
+        "confirmed_gift_card_additional_description": {
+          "many": "Elke cadeaukaart wordt in een aparte e-mail verzonden."
+        },
+        "delivered_description_gift_card_text": {
+          "many": "De cadeaukaarten zijn per sms verzonden."
+        },
+        "confirmed_gift_card_additional_description_text": {
+          "many": "Elke cadeaubon wordt in een apart sms-bericht verzonden."
+        },
+        "gift_resend_success": {
+          "many": "Retourneerde cadeaukaarten"
+        },
+        "gift_resend_failure": {
+          "many": "Er is een probleem opgetreden bij het opnieuw verzenden van uw cadeaubonnen. Probeer het opnieuw of neem contact met ons op."
+        },
+        "tracking_number": {
+          "many": "Trackingnummers"
+        },
+        "gift_card_resend_button": {
+          "many": "De cadeaubonnen opnieuw versturen"
+        },
+        "fulfillment_tracking": {
+          "gift_card_sent_to_recipient": {
+            "many": "De cadeaukaarten zijn naar de ontvangers verzonden."
+          }
+        }
+      },
+      "buy_again_review": {
+        "unavailable_in_market": {
+          "body": {
+            "many": "Alle artikelen zijn aan uw winkelwagen toegevoegd, behalve de volgende artikelen, die niet beschikbaar zijn in uw land of regio"
+          },
+          "none_body": {
+            "many": "Deze artikelen zijn niet beschikbaar in uw land of regio"
+          },
+          "heading": {
+            "many": "Sommige artikelen zijn niet beschikbaar"
+          },
+          "heading_no_cart": {
+            "many": "Artikelen niet beschikbaar"
+          }
+        },
+        "quantity_added": {
+          "many": "Artikelen toegevoegd: {{added}} op {{count}}"
+        },
+        "item_count": {
+          "many": "{{count}} artikelen"
+        }
+      }
+    },
+    "order_details": {
+      "image_gallery": {
+        "additional_items": {
+          "many": "+ {{count}} extra artikelen"
+        }
+      },
+      "edit_summary": {
+        "updated_count": {
+          "many": "De bestelling is {{count}} keer bijgewerkt"
+        }
+      },
+      "subtotal_label_with_quantity": {
+        "many": "Subtotaal · {{count}} artikelen"
+      },
+      "discount_order_stacking": {
+        "many": "Kortingen op bestellingen"
+      }
+    },
+    "B2B": {
+      "orders": {
+        "draft_order_list": {
+          "pending_tab_accessibility_label": {
+            "pending_orders": {
+              "many": "U heeft {{count}} bestellingen in afwachting"
+            }
+          }
+        }
+      },
+      "draft_order_details": {
+        "payment_status": {
+          "pending": {
+            "banner_overdue": {
+              "many": "U bent {{count}} dagen te laat met betalen"
+            },
+            "banner_due": {
+              "many": "Uw betaling dient binnen {{count}} dagen te worden voldaan"
+            },
+            "banner_overdue_for_single_fulfillment": {
+              "many": "De betaling van {{amount}} is {{count}} dagen te laat. {{link}}"
+            }
+          }
+        }
+      }
+    },
+    "errors": {
+      "banner_title": {
+        "many": "Er zijn {{count}} fouten"
+      }
+    },
+    "payment_methods": {
+      "add_payment_method": {
+        "subscription_contracts": {
+          "more_items": {
+            "many": "{{count}} extra producten"
+          },
+          "product_count": {
+            "many": "{{count}} producten"
+          }
+        }
+      }
+    },
+    "ui_components": {
+      "autocompleteOptionsAvailable": {
+        "many": "{{count}} artikelen beschikbaar"
+      },
+      "mapClusterTitle": {
+        "many": "Cluster van {{number}} markeringen"
+      }
+    },
+    "date": {
+      "humanize": {
+        "lessThanOneHourAgo": {
+          "many": "Er zijn {{count}} minuten"
+        }
+      }
+    },
+    "returns_and_cancellations": {
+      "request_withdrawal_page": {
+        "review_changes_modal": {
+          "items_to_cancel": {
+            "many": "{{count}} artikelen om te annuleren"
+          },
+          "items_to_return": {
+            "many": "{{count}} artikelen om te retourneren"
+          }
+        },
+        "line_items": {
+          "ineligible_items": {
+            "many": "{{count}} artikelen niet toegestaan"
+          }
+        }
+      },
+      "estimated_refund_summary_card": {
+        "subtotal_with_count": {
+          "many": "Subtotaal · {{count}} artikelen"
+        },
+        "item_selected": {
+          "many": "{{count}} artikelen"
         }
       }
     }
