@@ -25,7 +25,7 @@
     "success_color": "#00a341",
     "warning_color": "#ffb74a",
     "error_color": "#f83a3a",
-    "header_background": "#0B0B0C",
+    "header_background": "#000000",
     "header_text_color": "#FFFFFF",
     "footer_background": "#000000",
     "footer_text_color": "#ffffff",
