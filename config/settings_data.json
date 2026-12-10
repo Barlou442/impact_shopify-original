@@ -20,13 +20,13 @@
     "icon_stroke_width": 2,
     "button_style": "fill",
     "button_hover_effect": "fade",
-    "background": "#f0f0f0",
+    "background": "#0B0B0C",
     "text_color": "#1a1a1a",
     "success_color": "#00a341",
     "warning_color": "#ffb74a",
     "error_color": "#f83a3a",
-    "header_background": "#f0f0f0",
-    "header_text_color": "#1a1a1a",
+    "header_background": "#0B0B0C",
+    "header_text_color": "#FFFFFF",
     "footer_background": "#000000",
     "footer_text_color": "#ffffff",
     "primary_button_background": "#1a1a1a",
@@ -54,34 +54,7 @@
     "favicon": "shopify://shop_images/Untitled_design.png",
     "checkout_accent_color": "#f0c417",
     "checkout_button_color": "#1a1a1a",
-    "content_for_index": [],
-    "blocks": {
-      "7916451724185839711": {
-        "type": "shopify://apps/avis-product-options/blocks/avisplus-product-options/e076618e-4c9c-447f-ad6d-4f1577799c29",
-        "disabled": false,
-        "settings": {}
-      },
-      "14947870889598929745": {
-        "type": "shopify://apps/smartbot/blocks/app-embed/d9407b81-7d3e-4612-91c3-2020086e2073",
-        "disabled": false,
-        "settings": {}
-      },
-      "6615124273980966592": {
-        "type": "shopify://apps/chatty/blocks/app-embed/1c0e135d-e8e1-4fe2-86be-1c36def46675",
-        "disabled": true,
-        "settings": {}
-      },
-      "2104245418471043333": {
-        "type": "shopify://apps/17track/blocks/app-embed/1519e068-e330-4e0b-92dd-0a3263bfceda",
-        "disabled": true,
-        "settings": {}
-      },
-      "6987625696575125306": {
-        "type": "shopify://apps/weglot-translate-your-store/blocks/weglot/3097482a-fafe-42ff-bc33-ea19e35c4a20",
-        "disabled": false,
-        "settings": {}
-      }
-    }
+    "content_for_index": []
   },
   "presets": {
     "Sound": {
