@@ -14,13 +14,13 @@
     "newsletter-popup": {
       "type": "newsletter-popup",
       "settings": {
-        "apparition_delay": 5,
+        "apparition_delay": 15,
         "show_only_on_index": true,
         "show_only_for_visitors": true,
         "show_only_once": true,
-        "title": "Inscrivez-vous à notre newsletter",
-        "button_text": "S'abonner",
-        "subtext": ""
+        "title": "-10 % sur ta première commande",
+        "button_text": "Recevoir mon code",
+        "subtext": "Inscris-toi pour recevoir ton code et nos nouveautés en avant-première."
       }
     },
     "privacy-banner": {
