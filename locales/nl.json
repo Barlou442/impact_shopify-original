@@ -963,6 +963,11 @@
         "subtitle": {
           "many": "Deze bestelling wordt verzonden naar een adres dat door {{merchant}} is verstrekt. Selecteer een bezorgadres."
         }
+      },
+      "wallets": {
+        "first_shipment_shipping_option": {
+          "many": "Eerste verzendingen: {{options}}"
+        }
       }
     },
     "notices": {
