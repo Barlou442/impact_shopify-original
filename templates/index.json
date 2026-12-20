@@ -296,8 +296,8 @@
         "impact_text_size_ratio": 1,
         "background": "#ffffff",
         "background_gradient": "",
-        "heading_text_color": "",
-        "heading_gradient": "linear-gradient(180deg, rgba(46, 39, 226, 1), rgba(26, 26, 26, 0) 100%)",
+        "heading_text_color": "#0B0B0C",
+        "heading_gradient": "",
         "text_color": "",
         "button_background": "",
         "button_text_color": ""
