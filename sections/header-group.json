@@ -17,14 +17,14 @@
         "message": {
           "type": "message",
           "settings": {
-            "text": "🚚 Livraison offerte à partir de 2 maillots achetés 🚚",
+            "text": "Livraison offerte dès 2 maillots",
             "url": ""
           }
         },
         "message_QwYncj": {
           "type": "message",
           "settings": {
-            "text": "Livraison disponible en 🇫🇷🇧🇪🇨🇭",
+            "text": "Livraison dans 8 pays",
             "url": ""
           }
         }
