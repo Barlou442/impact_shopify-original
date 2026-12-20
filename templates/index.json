@@ -76,10 +76,9 @@
     },
     "scrolling-text": {
       "type": "scrolling-text",
-      "disabled": true,
       "settings": {
         "full_width": true,
-        "text": "🧼 Lavage à l’envers à 30 °C maximum ! ✋ Lavage à la main pour les versions player !",
+        "text": "-10 % avec le code NOEL10 • Jusqu'au 26 décembre",
         "text_size": "xsmall",
         "text_style": "fill",
         "scrolling_mode": "auto",
