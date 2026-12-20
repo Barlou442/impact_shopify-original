@@ -287,6 +287,7 @@
       "block_order": [
         "1664424181b38582d5-0"
       ],
+      "disabled": true,
       "settings": {
         "full_width": true,
         "stack_mobile": true,
@@ -296,11 +297,27 @@
         "impact_text_size_ratio": 1,
         "background": "#ffffff",
         "background_gradient": "",
-        "heading_text_color": "#0B0B0C",
+        "heading_text_color": "#0b0b0c",
         "heading_gradient": "",
         "text_color": "",
         "button_background": "",
         "button_text_color": ""
+      }
+    },
+    "scrolling_text_z9VeQg": {
+      "type": "scrolling-text",
+      "name": "Scrolling text",
+      "settings": {
+        "full_width": true,
+        "text": "PROMOS • PROMOS • PROMOS •",
+        "text_size": "xlarge",
+        "text_style": "fill",
+        "scrolling_mode": "auto",
+        "scrolling_speed": 10,
+        "background": "#0B0B0C",
+        "background_gradient": "",
+        "text_color": "#F0C417",
+        "text_gradient": ""
       }
     },
     "featured_collection_edWE4m": {
@@ -562,6 +579,7 @@
     "impact_text_9jeLbi",
     "impact_text_NTL3Ph",
     "impact-text",
+    "scrolling_text_z9VeQg",
     "featured_collection_edWE4m",
     "featured_collection_nKEbh9",
     "media-grid",
