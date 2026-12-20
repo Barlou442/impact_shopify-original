@@ -110,7 +110,7 @@
     "price": {
       "regular_price": "Prix normal",
       "sale_price": "Prix de vente",
-      "from_price_html": "A partir de {{ price_min }}"
+      "from_price_html": "À partir de {{ price_min }}"
     },
     "quantity": {
       "label": "Quantité",
