@@ -12,6 +12,12 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "liquid_3tYpxt": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%- comment -%} Paiement sécurisé + logos des moyens de paiement activés sur la boutique {%- endcomment -%}\n{%- liquid\n  case request.locale.iso_code\n    when 'en'\n      assign t_titre = '100% secure payment'\n    when 'es'\n      assign t_titre = 'Pago 100 % seguro'\n    when 'de'\n      assign t_titre = '100 % sichere Zahlung'\n    when 'it'\n      assign t_titre = 'Pagamento sicuro al 100%'\n    else\n      assign t_titre = 'Paiement 100 % sécurisé'\n  endcase\n-%}\n<div class=\"mf-pay\" data-mf-sous-photo>\n  <p class=\"mf-pay__titre\">\n    <svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>\n    {{ t_titre }}\n  </p>\n  <ul class=\"mf-pay__logos\" role=\"list\">\n    {%- for type in shop.enabled_payment_types -%}\n      <li>{{ type | payment_type_svg_tag }}</li>\n    {%- endfor -%}\n  </ul>\n</div>\n<style>\n  .mf-pay{display:grid;gap:8px;justify-items:center;margin:12px 0;padding:12px 14px;border:1px solid rgb(var(--text-color) / 0.12);border-radius:12px}\n  .mf-pay__titre{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600}\n  .mf-pay__logos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}\n  .mf-pay__logos svg{display:block;width:38px;height:24px}\n  .product.mf-2col{grid-template-rows:auto 1fr}\n  .product.mf-2col > .product-info{grid-row:1 / span 2}\n  .product.mf-2col > .mf-sous-photo{grid-column:1;grid-row:2;align-self:start}\n  .product.mf-2col > .mf-sous-photo .mf-pay{margin:0}\n</style>\n<script>\n(() => {\n  if (window.__mfSousPhoto) return; window.__mfSousPhoto = true;\n  const placer = () => {\n    document.querySelectorAll('[data-mf-sous-photo]').forEach(el => {\n      const item = el.closest('.product-info__block-item') || el;\n      const prod = item.closest('.product') || document.querySelector('.product');\n      if (!prod) return;\n      const deuxColonnes = getComputedStyle(prod).gridTemplateColumns.trim().split(/\\s+/).filter(v => parseFloat(v) > 150).length > 1;\n      if (deuxColonnes && item.parentElement !== prod) {\n        if (!item.__maison) { item.__maison = document.createElement('span'); item.__maison.hidden = true; item.parentNode.insertBefore(item.__maison, item); }\n        item.classList.add('mf-sous-photo');\n        prod.classList.add('mf-2col');\n        prod.appendChild(item);\n      }\n      if (deuxColonnes && item.parentElement === prod) {\n        const g = prod.querySelector('product-gallery'), m = g && g.querySelector('.product-gallery__ar-wrapper');\n        item.style.paddingLeft = (g && m) ? Math.max(0, Math.round(m.getBoundingClientRect().left - g.getBoundingClientRect().left)) + 'px' : '';\n      } else if (!deuxColonnes && item.parentElement === prod && item.__maison) {\n        item.__maison.parentNode.insertBefore(item, item.__maison);\n        item.classList.remove('mf-sous-photo');\n        prod.classList.remove('mf-2col');\n        item.style.paddingLeft = '';\n      }\n    });\n  };\n  placer();\n  document.addEventListener('DOMContentLoaded', placer);\n  window.addEventListener('resize', placer);\n  new MutationObserver(placer).observe(document.body, { childList: true, subtree: true });\n})();\n</script>"
+          }
+        },
         "title": {
           "type": "title",
           "settings": {
@@ -102,6 +108,7 @@
         }
       },
       "block_order": [
+        "liquid_3tYpxt",
         "title",
         "price",
         "variant_picker",
