@@ -314,9 +314,9 @@
         "text_style": "fill",
         "scrolling_mode": "auto",
         "scrolling_speed": 10,
-        "background": "#0B0B0C",
+        "background": "#0b0b0c",
         "background_gradient": "",
-        "text_color": "#F0C417",
+        "text_color": "#FFFFFF",
         "text_gradient": ""
       }
     },
