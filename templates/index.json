@@ -76,6 +76,7 @@
     },
     "scrolling-text": {
       "type": "scrolling-text",
+      "disabled": true,
       "settings": {
         "full_width": true,
         "text": "🧼 Lavage à l’envers à 30 °C maximum ! ✋ Lavage à la main pour les versions player !",
@@ -316,7 +317,7 @@
         "scrolling_speed": 10,
         "background": "#0b0b0c",
         "background_gradient": "",
-        "text_color": "#FFFFFF",
+        "text_color": "#ffffff",
         "text_gradient": ""
       }
     },
