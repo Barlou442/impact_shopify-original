@@ -1,4 +1,4 @@
-{%- comment -%} Maillot Factory – Le vestiaire : roue 3D de produits d'une collection {%- endcomment -%}
+{%- comment -%} Maillot Factory – Le vestiaire : carrousel de produits d'une collection {%- endcomment -%}
 {%- liquid
   assign coll = section.settings.collection
   assign sid = section.id
@@ -9,10 +9,10 @@
   #mfv-{{ sid }}{background:{{ section.settings.background }};color:{{ section.settings.text_color }};font-family:Manrope,system-ui,sans-serif;overflow:hidden;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;text-align:center}
   #mfv-{{ sid }} .mfv-eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.6}
   #mfv-{{ sid }} .mfv-title{margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(64px,11vw,150px);line-height:.9;text-transform:uppercase;color:inherit}
-  #mfv-{{ sid }} .mfv-scene{position:relative;width:100%;align-self:stretch;contain:paint;height:420px;perspective:1800px;margin-top:20px;touch-action:pan-y;cursor:grab}
-  #mfv-{{ sid }} .mfv-ring{position:absolute;left:50%;top:30px;width:0;height:0;transform-style:preserve-3d;will-change:transform;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
-  #mfv-{{ sid }} .mfv-item{position:absolute;left:-150px;top:0;width:300px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  #mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{display:block;width:300px;height:300px;object-fit:cover;border-radius:20px;background:#eee;transition:box-shadow .6s}
+  #mfv-{{ sid }} .mfv-scene{position:relative;width:100%;align-self:stretch;height:380px;margin-top:24px;touch-action:pan-y;cursor:grab;overflow:hidden}
+  #mfv-{{ sid }} .mfv-ring{position:absolute;inset:0}
+  #mfv-{{ sid }} .mfv-item{position:absolute;left:50%;top:20px;width:300px;margin-left:-150px;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.22,.61,.36,1),opacity .6s cubic-bezier(.22,.61,.36,1);will-change:transform,opacity}
+  #mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{display:block;width:300px;height:300px;object-fit:cover;border-radius:16px;background:#f2f2f2;transition:box-shadow .6s}
   #mfv-{{ sid }} .mfv-item.is-active img,#mfv-{{ sid }} .mfv-item.is-active svg{box-shadow:0 18px 36px -12px rgba(0,0,0,.28)}
   #mfv-{{ sid }} .mfv-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:28px}
   #mfv-{{ sid }} .mfv-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -25,11 +25,10 @@
   #mfv-{{ sid }}.mfv--scroll{padding:0;position:relative;overflow:visible;overflow-x:clip}
   .shopify-section:has(> #mfv-{{ sid }}.mfv--scroll),.shopify-section:has(#mfv-{{ sid }}.mfv--scroll){overflow:visible !important;contain:none !important;content-visibility:visible !important}
   #mfv-{{ sid }}.mfv--scroll .mfv-sticky{position:sticky;top:0;width:100%;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;overflow:hidden}
-  #mfv-{{ sid }}.mfv--scroll .mfv-ring{transition:transform .8s cubic-bezier(.65,0,.35,1)}
   #mfv-{{ sid }}.mfv--scroll .mfv-scene{cursor:default}
   #mfv-{{ sid }}.mfv--scroll .mfv-btn{display:none}
-  @media (max-width:749px){#mfv-{{ sid }} .mfv-scene{height:300px}#mfv-{{ sid }} .mfv-item{left:-100px;width:200px}#mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{width:200px;height:200px;border-radius:14px}}
-  @media (prefers-reduced-motion:reduce){#mfv-{{ sid }} .mfv-ring{transition:none}}
+  @media (max-width:749px){#mfv-{{ sid }} .mfv-scene{height:270px}#mfv-{{ sid }} .mfv-item{width:210px;margin-left:-105px}#mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{width:210px;height:210px;border-radius:12px}}
+  @media (prefers-reduced-motion:reduce){#mfv-{{ sid }} .mfv-item{transition:none}}
 </style>
 <section id="mfv-{{ sid }}" class="mfv{% if section.settings.mode == 'scroll' %} mfv--scroll{% endif %}" data-mode="{{ section.settings.mode }}" data-speed="{{ section.settings.speed }}" data-autoplay="{{ section.settings.autoplay }}"{% if section.settings.mode == 'scroll' %} style="height:{{ section.settings.scroll_length }}vh"{% endif %}>
   <div class="mfv-sticky">
@@ -70,31 +69,40 @@
   var ring=root.querySelector('.mfv-ring'),scene=root.querySelector('.mfv-scene');
   var orig=[].slice.call(ring.querySelectorAll('.mfv-item'));if(!orig.length)return;
   var items=orig.slice();
-  while(items.length<8){orig.forEach(function(el){if(items.length<8){var c=el.cloneNode(true);ring.appendChild(c);items.push(c);}});}
-  var n=items.length,angle=360/n,step=0,timer=null;
+  while(items.length<5){orig.forEach(function(el){if(items.length<5){var c=el.cloneNode(true);ring.appendChild(c);items.push(c);}});}
+  var n=items.length,step=0,timer=null;
   var nameEl=root.querySelector('.mfv-name'),priceEl=root.querySelector('.mfv-price'),info=root.querySelector('.mfv-info');
-  function radius(){var w=items[0].offsetWidth||300;return Math.round((w+40)*n/(2*Math.PI));}
-  function layout(){var r=radius();items.forEach(function(el,i){el.style.transform='rotateY('+(i*angle)+'deg) translateZ('+r+'px)';});render();}
-  function render(){var r=radius();ring.style.transform='translateZ(-'+r+'px) rotateY('+(-step*angle)+'deg)';
-    var f=((step%n)+n)%n,el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');
-    items.forEach(function(it,i){it.setAttribute('tabindex',i===f?'0':'-1');it.classList.toggle('is-active',i===f);});}
   var scrollMode=root.dataset.mode==='scroll';
+  function render(){
+    var w=items[0].offsetWidth||300,gap=w*0.78,f=((step%n)+n)%n;
+    items.forEach(function(el,i){
+      var d=i-f;if(d>n/2)d-=n;if(d<-n/2)d+=n;
+      var a=Math.abs(d),sc=a===0?1:(a===1?0.78:0.62);
+      el.style.transform='translateX('+(d*gap)+'px) scale('+sc+')';
+      el.style.opacity=a>2?0:(a===0?1:(a===1?0.55:0.25));
+      el.style.zIndex=10-a;
+      el.style.pointerEvents=a>1?'none':'';
+      el.classList.toggle('is-active',a===0);
+      el.setAttribute('tabindex',a===0?'0':'-1');
+    });
+    var el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');
+  }
   function go(d){
     if(scrollMode){var r=root.getBoundingClientRect(),span=r.height-window.innerHeight;window.scrollBy({top:d*span/(n-1),behavior:'smooth'});return;}
     step+=d;render();restart();}
   function onScroll(){var r=root.getBoundingClientRect(),span=r.height-window.innerHeight;if(span<=0)return;
-    var pr=Math.min(1,Math.max(0,-r.top/span));var f=Math.round(pr*(n-1));
-    if(f!==step){step=f;render();}}
+    var pr=Math.min(1,Math.max(0,-r.top/span));var f=Math.round(pr*(n-1));if(f!==step){step=f;render();}}
   function restart(){clearInterval(timer);if(scrollMode)return;var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(root.dataset.autoplay==='true'&&!reduce){timer=setInterval(function(){step++;render();},(parseFloat(root.dataset.speed)||3.2)*1000);}}
-  var pv=root.querySelector('.mfv-prev'),nx=root.querySelector('.mfv-next');if(pv)pv.addEventListener('click',function(){go(-1);});
-  root.querySelector('.mfv-next').addEventListener('click',function(){go(1);});
+  var pv=root.querySelector('.mfv-prev'),nx=root.querySelector('.mfv-next');
+  if(pv)pv.addEventListener('click',function(){go(-1);});if(nx)nx.addEventListener('click',function(){go(1);});
   var sx=null;if(!scrollMode)scene.addEventListener('pointerdown',function(e){sx=e.clientX;});
   if(!scrollMode)scene.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?1:-1);}});
-  scene.addEventListener('click',function(e){var a=e.target.closest('.mfv-item');if(a&&a.getAttribute('tabindex')!=='0'){e.preventDefault();}},true);
+  scene.addEventListener('click',function(e){var a=e.target.closest('.mfv-item');if(!a)return;if(a.getAttribute('tabindex')!=='0'){e.preventDefault();var i=items.indexOf(a),f=((step%n)+n)%n,d=i-f;if(d>n/2)d-=n;if(d<-n/2)d+=n;go(d);}},true);
   root.addEventListener('mouseenter',function(){clearInterval(timer);});root.addEventListener('mouseleave',restart);
-  window.addEventListener('resize',function(){layout();if(scrollMode)onScroll();});layout();restart();
-  if(scrollMode){step=-1;window.addEventListener('scroll',onScroll,{passive:true});onScroll();}
+  window.addEventListener('resize',render);
+  if(scrollMode){window.addEventListener('scroll',onScroll,{passive:true});onScroll();}
+  render();restart();
 })();
 </script>
 {% schema %}
