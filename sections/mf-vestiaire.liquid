@@ -36,8 +36,18 @@
   {%- if section.settings.title != blank -%}<h2 class="mfv-title">{{ section.settings.title }}</h2>{%- endif -%}
   <div class="mfv-scene">
     <div class="mfv-ring">
-      {%- if coll != blank and coll.products_count > 0 -%}
-        {%- for product in coll.products limit: section.settings.limit -%}
+      {%- liquid
+        assign choisis = section.settings.products
+        if choisis.size > 0
+          assign liste = choisis
+          assign max = 16
+        elsif coll != blank and coll.products_count > 0
+          assign liste = coll.products
+          assign max = section.settings.limit
+        endif
+      -%}
+      {%- if liste -%}
+        {%- for product in liste limit: max -%}
           <a class="mfv-item" href="{{ product.url }}" data-name="{{ product.title | escape }}" data-price="{{ product.price | money }}" tabindex="-1">
             {%- if product.featured_image -%}
               {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title, width: 300, height: 300 }}
@@ -110,8 +120,9 @@
   "name": "Le vestiaire (roue 3D)",
   "tag": "div",
   "settings": [
-    { "type": "collection", "id": "collection", "label": "Collection affichée" },
-    { "type": "range", "id": "limit", "label": "Nombre de maillots max", "min": 4, "max": 16, "step": 1, "default": 10 },
+    { "type": "product_list", "id": "products", "label": "Maillots à afficher (dans l'ordre)", "limit": 16, "info": "Choisis les maillots et glisse-les pour les mettre dans l'ordre. Si tu en choisis, la collection en dessous est ignorée." },
+    { "type": "collection", "id": "collection", "label": "Collection affichée (si aucun maillot choisi)" },
+    { "type": "range", "id": "limit", "label": "Nombre de maillots max (collection uniquement)", "min": 4, "max": 16, "step": 1, "default": 10 },
     { "type": "text", "id": "eyebrow", "label": "Petit texte au-dessus", "default": "Saison 2026/27" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Le vestiaire" },
     { "type": "text", "id": "button_label", "label": "Texte du bouton", "default": "Voir les maillots" },
