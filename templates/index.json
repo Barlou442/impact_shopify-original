@@ -95,7 +95,7 @@
       "settings": {
         "collection": "best-sellers",
         "limit": 10,
-        "eyebrow": "Saison 2026/27",
+        "eyebrow": "",
         "title": "Best-sellers",
         "button_label": "Voir les maillots",
         "button_link": "shopify://collections/best-sellers",
