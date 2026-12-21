@@ -1,6 +1,8 @@
 {%- comment -%} Cartes clubs – Maillot Factory {%- endcomment -%}
 {%- liquid
   case request.locale.iso_code
+    when 'nl'
+      assign t_voir = "Ontdekken"
     when 'en'
       assign t_voir = 'Discover'
     when 'es'
