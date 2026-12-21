@@ -438,108 +438,45 @@
         "product_card_text_color": ""
       }
     },
-    "media-grid": {
-      "type": "media-grid",
+    "mf_offres_6Kw3Nx": {
+      "type": "mf-offres",
       "blocks": {
-        "item-1": {
-          "type": "image",
+        "noel_3zQrFj": {
+          "type": "noel",
           "settings": {
-            "image": "shopify://shop_images/14297cca6f8de949703c2c45774c3b62.jpg",
-            "title": "",
-            "heading_tag": "h4",
-            "link_url": "",
-            "link_text": "",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_column_span": 2,
-            "desktop_row_span": 2,
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "background": "#000000",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#000000",
-            "button_text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
+            "code": "NOEL10"
           }
         },
-        "item-2": {
-          "type": "image",
+        "livraison_4VBhWx": {
+          "type": "livraison",
           "settings": {
-            "title": "",
-            "heading_tag": "h4",
-            "link_url": "",
-            "link_text": "",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_column_span": 1,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "background": "#000000",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#000000",
-            "button_text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
+            "lien": ""
           }
         },
-        "item-3": {
-          "type": "image",
+        "flocage_3w76r3": {
+          "type": "flocage",
           "settings": {
-            "title": "",
-            "heading_tag": "h4",
-            "link_url": "",
-            "link_text": "",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_column_span": 1,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "background": "#000000",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#000000",
-            "button_text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
+            "lien": ""
           }
         },
-        "29246d34-c6e0-4373-84f6-b15e57736a00": {
-          "type": "image",
+        "badges_kTjzxR": {
+          "type": "badges",
           "settings": {
-            "title": "",
-            "heading_tag": "h4",
-            "link_url": "",
-            "link_text": "",
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_column_span": 2,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "background": "#000000",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#000000",
-            "button_text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
+            "lien": ""
           }
         }
       },
       "block_order": [
-        "item-1",
-        "item-2",
-        "item-3",
-        "29246d34-c6e0-4373-84f6-b15e57736a00"
+        "noel_3zQrFj",
+        "livraison_4VBhWx",
+        "flocage_3w76r3",
+        "badges_kTjzxR"
       ],
+      "name": "MF – Cartes d'offre",
       "settings": {
-        "full_width": true,
-        "reduce_width": false,
-        "desktop_row_height": 290,
-        "mobile_row_height": 150,
-        "background": "#ffffff",
-        "background_gradient": ""
+        "titre": "",
+        "marge_haut": 40,
+        "marge_bas": 40
       }
     },
     "press": {
@@ -649,7 +586,7 @@
     "scrolling_text_z9VeQg",
     "featured_collection_edWE4m",
     "featured_collection_nKEbh9",
-    "media-grid",
+    "mf_offres_6Kw3Nx",
     "press",
     "faq"
   ]
