@@ -1,0 +1,281 @@
+{%- comment -%} FAQ – Maillot Factory : une seule section, elle choisit les questions selon la page {%- endcomment -%}
+{%- liquid
+  assign mode = ''
+  case request.page_type
+    when 'index'
+      assign mode = 'livraison,delais,retour,flocage'
+    when 'product'
+      assign mode = 'taille,flocage,badges,livraison'
+    when 'page'
+      case page.handle
+        when 'faq'
+          assign mode = 'complet'
+        when 'contact'
+          assign mode = 'contact,suivre,retour,defaut'
+        when 'guide-des-tailles'
+          assign mode = 'fan-player,entre-deux,echange'
+        when 'suivre-ma-commande'
+          assign mode = 'delais,mail-suivi,perdu'
+      endcase
+  endcase
+  if request.page_type == 'product'
+    assign ty = product.type | downcase
+    unless ty contains 'maillot' or product.handle contains 'maillot' or product.handle contains 'mailot'
+      assign mode = 'taille,livraison,delais,retour'
+    endunless
+  endif
+-%}
+{%- if mode == '' -%}
+<style>#shopify-section-{{ section.id }}{display:none}</style>
+{%- else -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'en' -%}
+    {%- capture t_h -%}Frequently asked <span>questions</span>{%- endcapture -%}
+    {%- capture t_i -%}Delivery, sizes, printing, returns: it’s all here.{%- endcapture -%}
+    {%- capture t_r -%}Search a word: size, return, badge…{%- endcapture -%}
+    {%- capture t_v -%}No answer for that word. Write to us, we reply within 24 hours.{%- endcapture -%}
+    {%- capture t_ct -%}Didn’t find your answer?{%- endcapture -%}
+    {%- capture t_cp -%}Write to us, we reply within 24 hours.{%- endcapture -%}
+    {%- capture t_cb -%}Contact us{%- endcapture -%}
+    {%- capture t_mt -%}Got a <span>question</span>?{%- endcapture -%}
+    {%- capture t_mp -%}The most useful answers for this page.{%- endcapture -%}
+    {%- capture t_tout -%}See the full FAQ{%- endcapture -%}
+    {%- capture t_cats -%}Delivery|Order and tracking|Returns and exchanges|Sizes|Printing|Badges|Payment{%- endcapture -%}
+    {%- capture qa -%}livraison¦livraison¦Is delivery free?¦Yes, from 2 shirts.¦For a single shirt, it costs €4.99.¦For a single shirt, the price is shown before you pay.§pays¦livraison¦Which countries do you deliver to?¦Belgium, France, Germany, Italy, Spain, Switzerland, the United Kingdom and the United States. For Switzerland, the carrier may ask for customs or VAT fees on arrival.§delais¦livraison¦How long does delivery take?¦15 to 20 days after your order. That includes preparation, about 7 days. It can take a little longer during holidays and sales.§perdu¦livraison¦My parcel is lost or damaged, what do I do?¦If your parcel hasn’t arrived 25 days after your order, or if it arrives damaged, write to us at [m]. We’ll find a solution with you.§suivre¦commande¦How do I track my order?¦Go to the [s]Track my order[/] page and enter your order number with your email, or your tracking number directly.§mail-suivi¦commande¦I haven’t received my tracking number¦We email it as soon as your parcel ships, about 7 days after the order. Check your spam too. Still nothing? [c]Write to us[/].§contact¦commande¦How fast do you reply?¦Within 24 hours. Write to [m] or use the [c]contact form[/]. Remember to include your order number.§retour¦retours¦Can I return my shirt?¦Yes, you have 14 days after delivery. Write to [m] with your order number, then send the shirt back unworn, unwashed and with its tags. Return costs are at your expense.§retour-floque¦retours¦Can a printed shirt or one with badges be returned?¦With a name or number: no, it was made for you, unless it is faulty. With badges only: yes, like any other shirt.§defaut¦retours¦I received a faulty or wrong shirt¦Write to us within 14 days at [m] with a photo. We’ll offer an exchange or a refund, and we pay for the return.§remboursement¦retours¦When do I get my refund?¦Within 14 days of your request, to the payment method used for the order. We may wait until we have received the shirt.§echange¦retours¦I picked the wrong size¦Write to us before sending the shirt back. An exchange is possible if the size is available and the shirt isn’t printed. Return costs are at your expense.§taille¦tailles¦How do I choose my size?¦Our [g]size guide[/] advises you based on your height and weight. Adult shirts go from S to 2XL.§fan-player¦tailles¦What’s the difference between fan and player?¦Fan has a classic, comfortable fit. Player is slim, like on the pitch: 2 cm narrower and shorter in the same size.§entre-deux¦tailles¦I’m between two sizes¦Take the larger one, especially in the player version.§flocage¦flocage¦How do I add my name and number?¦On the shirt’s page, type your name, your number, or both. The preview updates live. Leave it empty if you don’t want printing.¦Printing costs €3.¦The price updates by itself.§flocage-lavage¦flocage¦Does the printing survive washing?¦Yes. Wash your shirt inside out and dry it flat.§badges¦badges¦How do I add badges?¦On the shirt’s page, tick the badges you want, up to 4.¦Each badge costs €1.99.¦The price updates by itself.§badges-choix¦badges¦Which badges are available?¦It depends on the shirt. European clubs: Champions League, Europa League and Conference League, plus the league badge for the 5 major leagues. National teams: World Cup 2026, and Euro 2028 for European teams.§paiement¦paiement¦Which payment methods do you accept?¦All those shown here. Payment is secure.§code-promo¦paiement¦Where do I enter my promo code?¦At checkout, in the discount code box. The discount applies straight away.{%- endcapture -%}
+  {%- when 'es' -%}
+    {%- capture t_h -%}Preguntas <span>frecuentes</span>{%- endcapture -%}
+    {%- capture t_i -%}Envío, tallas, estampado, devoluciones: todo está aquí.{%- endcapture -%}
+    {%- capture t_r -%}Busca una palabra: talla, devolución, parche…{%- endcapture -%}
+    {%- capture t_v -%}No hay respuesta para esa palabra. Escríbenos, respondemos en menos de 24 h.{%- endcapture -%}
+    {%- capture t_ct -%}¿No encuentras tu respuesta?{%- endcapture -%}
+    {%- capture t_cp -%}Escríbenos, respondemos en menos de 24 h.{%- endcapture -%}
+    {%- capture t_cb -%}Contáctanos{%- endcapture -%}
+    {%- capture t_mt -%}¿Una <span>pregunta</span>?{%- endcapture -%}
+    {%- capture t_mp -%}Las respuestas más útiles para esta página.{%- endcapture -%}
+    {%- capture t_tout -%}Ver todas las preguntas{%- endcapture -%}
+    {%- capture t_cats -%}Envío|Pedido y seguimiento|Devoluciones y cambios|Tallas|Estampado|Parches|Pago{%- endcapture -%}
+    {%- capture qa -%}livraison¦livraison¦¿El envío es gratis?¦Sí, desde 2 camisetas.¦Para una sola camiseta cuesta 4,99 €.¦Para una sola camiseta, el precio aparece antes de pagar.§pays¦livraison¦¿A qué países enviáis?¦Alemania, Bélgica, España, Estados Unidos, Francia, Italia, Reino Unido y Suiza. Para Suiza, el transportista puede pedir gastos de aduana o IVA en la entrega.§delais¦livraison¦¿Cuánto tarda el envío?¦De 15 a 20 días después de tu pedido, incluida la preparación, unos 7 días. Puede tardar un poco más en fiestas y rebajas.§perdu¦livraison¦Mi paquete se ha perdido o está dañado, ¿qué hago?¦Si no ha llegado 25 días después de tu pedido, o si llega dañado, escríbenos a [m]. Buscamos una solución contigo.§suivre¦commande¦¿Cómo sigo mi pedido?¦Entra en la página [s]Seguir mi pedido[/] y escribe tu número de pedido con tu e-mail, o directamente tu número de seguimiento.§mail-suivi¦commande¦No he recibido mi número de seguimiento¦Lo enviamos por e-mail en cuanto sale el paquete, unos 7 días después del pedido. Mira también en spam. ¿Nada todavía? [c]Escríbenos[/].§contact¦commande¦¿Cuánto tardáis en responder?¦Menos de 24 h. Escríbenos a [m] o con el [c]formulario de contacto[/]. Recuerda indicar tu número de pedido.§retour¦retours¦¿Puedo devolver mi camiseta?¦Sí, tienes 14 días desde la recepción. Escríbenos a [m] con tu número de pedido y devuelve la camiseta sin usar, sin lavar y con sus etiquetas. Los gastos de devolución corren de tu cuenta.§retour-floque¦retours¦¿Se puede devolver una camiseta estampada o con parches?¦Con nombre o número: no, se ha hecho para ti, salvo defecto. Solo con parches: sí, como cualquier camiseta.§defaut¦retours¦He recibido una camiseta con un defecto o un error¦Escríbenos en un plazo de 14 días a [m] con una foto. Te proponemos un cambio o un reembolso, y pagamos la devolución.§remboursement¦retours¦¿Cuándo recibo el reembolso?¦En los 14 días siguientes a tu solicitud, en el medio de pago del pedido. Podemos esperar a recibir la camiseta.§echange¦retours¦Me he equivocado de talla¦Escríbenos antes de devolver la camiseta. El cambio es posible si la talla está disponible y la camiseta no está estampada. Los gastos de devolución corren de tu cuenta.§taille¦tailles¦¿Cómo elijo mi talla?¦Nuestra [g]guía de tallas[/] te aconseja según tu altura y tu peso. Las camisetas de adulto van de la S a la 2XL.§fan-player¦tailles¦¿Qué diferencia hay entre fan y player?¦La fan tiene un corte clásico y cómodo. La player es ajustada, como en el campo: 2 cm más estrecha y más corta en la misma talla.§entre-deux¦tailles¦Dudo entre dos tallas¦Elige la más grande, sobre todo en versión player.§flocage¦flocage¦¿Cómo añado mi nombre y mi número?¦En la página de la camiseta, escribe tu nombre, tu número o los dos. La vista previa cambia al momento. Déjalo vacío si no quieres estampado.¦El estampado cuesta 3 €.¦El precio se actualiza solo.§flocage-lavage¦flocage¦¿El estampado aguanta los lavados?¦Sí. Lava la camiseta del revés y sécala en plano.§badges¦badges¦¿Cómo añado parches?¦En la página de la camiseta, marca los parches que quieras, hasta 4.¦Cada parche cuesta 1,99 €.¦El precio se actualiza solo.§badges-choix¦badges¦¿Qué parches hay?¦Depende de la camiseta. Clubes europeos: Champions League, Europa League y Conference League, más el de liga para las 5 grandes ligas. Selecciones: Mundial 2026, y Euro 2028 para las europeas.§paiement¦paiement¦¿Qué medios de pago aceptáis?¦Todos los que ves aquí. El pago es seguro.§code-promo¦paiement¦¿Dónde pongo mi código promocional?¦Al pagar, en la casilla del código de descuento. El descuento se aplica al momento.{%- endcapture -%}
+  {%- when 'de' -%}
+    {%- capture t_h -%}Häufige <span>Fragen</span>{%- endcapture -%}
+    {%- capture t_i -%}Versand, Größen, Beflockung, Rückgabe: alles hier.{%- endcapture -%}
+    {%- capture t_r -%}Suche ein Wort: Größe, Rückgabe, Badge…{%- endcapture -%}
+    {%- capture t_v -%}Keine Antwort zu diesem Wort. Schreib uns, wir antworten in unter 24 Std.{%- endcapture -%}
+    {%- capture t_ct -%}Keine Antwort gefunden?{%- endcapture -%}
+    {%- capture t_cp -%}Schreib uns, wir antworten in unter 24 Std.{%- endcapture -%}
+    {%- capture t_cb -%}Kontakt{%- endcapture -%}
+    {%- capture t_mt -%}Eine <span>Frage</span>?{%- endcapture -%}
+    {%- capture t_mp -%}Die nützlichsten Antworten zu dieser Seite.{%- endcapture -%}
+    {%- capture t_tout -%}Alle Fragen ansehen{%- endcapture -%}
+    {%- capture t_cats -%}Versand|Bestellung und Verfolgung|Rückgabe und Umtausch|Größen|Beflockung|Badges|Zahlung{%- endcapture -%}
+    {%- capture qa -%}livraison¦livraison¦Ist der Versand kostenlos?¦Ja, ab 2 Trikots.¦Für ein einzelnes Trikot kostet er 4,99 €.¦Für ein einzelnes Trikot siehst du den Preis vor dem Bezahlen.§pays¦livraison¦In welche Länder liefert ihr?¦Belgien, Deutschland, Frankreich, Großbritannien, Italien, Schweiz, Spanien und USA. In der Schweiz kann der Zusteller Zoll oder Mehrwertsteuer verlangen.§delais¦livraison¦Wie lange dauert die Lieferung?¦15 bis 20 Tage nach deiner Bestellung, inklusive Vorbereitung von etwa 7 Tagen. An Feiertagen und im Sale kann es etwas länger dauern.§perdu¦livraison¦Mein Paket ist verloren oder beschädigt, was nun?¦Wenn dein Paket 25 Tage nach der Bestellung nicht da ist oder beschädigt ankommt, schreib uns an [m]. Wir finden eine Lösung.§suivre¦commande¦Wie verfolge ich meine Bestellung?¦Öffne die Seite [s]Bestellung verfolgen[/] und gib deine Bestellnummer mit E-Mail ein, oder direkt deine Sendungsnummer.§mail-suivi¦commande¦Ich habe keine Sendungsnummer bekommen¦Sie kommt per E-Mail, sobald dein Paket verschickt ist, etwa 7 Tage nach der Bestellung. Schau auch im Spam nach. Immer noch nichts? [c]Schreib uns[/].§contact¦commande¦Wie schnell antwortet ihr?¦In unter 24 Stunden. Schreib an [m] oder nutze das [c]Kontaktformular[/]. Denk an deine Bestellnummer.§retour¦retours¦Kann ich mein Trikot zurückgeben?¦Ja, innerhalb von 14 Tagen nach Erhalt. Schreib uns an [m] mit deiner Bestellnummer und schick das Trikot ungetragen, ungewaschen und mit Etiketten zurück. Die Rücksendekosten trägst du.§retour-floque¦retours¦Kann ich ein Trikot mit Beflockung oder Badges zurückgeben?¦Mit Name oder Nummer: nein, es wurde für dich gemacht, außer es hat einen Mangel. Nur mit Badges: ja, wie jedes andere Trikot.§defaut¦retours¦Mein Trikot ist fehlerhaft oder falsch¦Schreib uns innerhalb von 14 Tagen an [m] mit einem Foto. Wir bieten dir Umtausch oder Erstattung an und zahlen die Rücksendung.§remboursement¦retours¦Wann bekomme ich mein Geld zurück?¦Innerhalb von 14 Tagen nach deiner Anfrage, über dieselbe Zahlungsart. Wir können warten, bis das Trikot bei uns ist.§echange¦retours¦Ich habe die falsche Größe gewählt¦Schreib uns, bevor du das Trikot zurückschickst. Ein Umtausch ist möglich, wenn die Größe verfügbar und das Trikot nicht beflockt ist. Die Rücksendekosten trägst du.§taille¦tailles¦Wie finde ich meine Größe?¦Unsere [g]Größentabelle[/] berät dich nach Größe und Gewicht. Erwachsenentrikots gibt es von S bis 2XL.§fan-player¦tailles¦Was ist der Unterschied zwischen Fan und Player?¦Fan ist klassisch und bequem geschnitten. Player sitzt eng wie auf dem Platz: bei gleicher Größe 2 cm schmaler und kürzer.§entre-deux¦tailles¦Ich schwanke zwischen zwei Größen¦Nimm die größere, vor allem bei der Player-Version.§flocage¦flocage¦Wie füge ich Name und Nummer hinzu?¦Schreib auf der Trikotseite deinen Namen, deine Nummer oder beides. Die Vorschau ändert sich sofort. Leer lassen, wenn du keine Beflockung willst.¦Die Beflockung kostet 3 €.¦Der Preis passt sich automatisch an.§flocage-lavage¦flocage¦Hält die Beflockung beim Waschen?¦Ja. Wasch dein Trikot auf links und lass es liegend trocknen.§badges¦badges¦Wie füge ich Badges hinzu?¦Wähle auf der Trikotseite deine Badges aus, bis zu 4.¦Jedes Badge kostet 1,99 €.¦Der Preis passt sich automatisch an.§badges-choix¦badges¦Welche Badges gibt es?¦Das hängt vom Trikot ab. Europäische Klubs: Champions League, Europa League und Conference League, dazu das Liga-Badge bei den 5 großen Ligen. Nationalteams: WM 2026, und Euro 2028 für europäische Teams.§paiement¦paiement¦Welche Zahlungsarten akzeptiert ihr?¦Alle, die du hier siehst. Die Zahlung ist sicher.§code-promo¦paiement¦Wo gebe ich meinen Rabattcode ein?¦An der Kasse, im Feld für den Rabattcode. Der Rabatt wird sofort abgezogen.{%- endcapture -%}
+  {%- when 'it' -%}
+    {%- capture t_h -%}Domande <span>frequenti</span>{%- endcapture -%}
+    {%- capture t_i -%}Spedizione, taglie, personalizzazione, resi: è tutto qui.{%- endcapture -%}
+    {%- capture t_r -%}Cerca una parola: taglia, reso, patch…{%- endcapture -%}
+    {%- capture t_v -%}Nessuna risposta per questa parola. Scrivici, rispondiamo entro 24 ore.{%- endcapture -%}
+    {%- capture t_ct -%}Non hai trovato la risposta?{%- endcapture -%}
+    {%- capture t_cp -%}Scrivici, rispondiamo entro 24 ore.{%- endcapture -%}
+    {%- capture t_cb -%}Contattaci{%- endcapture -%}
+    {%- capture t_mt -%}Una <span>domanda</span>?{%- endcapture -%}
+    {%- capture t_mp -%}Le risposte più utili per questa pagina.{%- endcapture -%}
+    {%- capture t_tout -%}Vedi tutte le domande{%- endcapture -%}
+    {%- capture t_cats -%}Spedizione|Ordine e tracciamento|Resi e cambi|Taglie|Personalizzazione|Patch|Pagamento{%- endcapture -%}
+    {%- capture qa -%}livraison¦livraison¦La spedizione è gratuita?¦Sì, da 2 maglie.¦Per una sola maglia costa 4,99 €.¦Per una sola maglia, il prezzo appare prima di pagare.§pays¦livraison¦In quali paesi spedite?¦Belgio, Francia, Germania, Italia, Regno Unito, Spagna, Stati Uniti e Svizzera. Per la Svizzera, il corriere può chiedere dazi o IVA alla consegna.§delais¦livraison¦Quanto tempo ci vuole?¦Da 15 a 20 giorni dopo l’ordine, preparazione compresa, circa 7 giorni. Può volerci un po’ di più durante le feste e i saldi.§perdu¦livraison¦Il mio pacco è perso o danneggiato, cosa faccio?¦Se non è arrivato 25 giorni dopo l’ordine, o se arriva danneggiato, scrivici a [m]. Troviamo una soluzione insieme.§suivre¦commande¦Come seguo il mio ordine?¦Vai alla pagina [s]Traccia il mio ordine[/] e inserisci il numero d’ordine con la tua e-mail, o direttamente il numero di tracciamento.§mail-suivi¦commande¦Non ho ricevuto il numero di tracciamento¦Lo inviamo per e-mail appena il pacco parte, circa 7 giorni dopo l’ordine. Controlla anche lo spam. Ancora niente? [c]Scrivici[/].§contact¦commande¦In quanto tempo rispondete?¦In meno di 24 ore. Scrivici a [m] o con il [c]modulo di contatto[/]. Ricorda di indicare il numero d’ordine.§retour¦retours¦Posso restituire la mia maglia?¦Sì, hai 14 giorni dalla consegna. Scrivici a [m] con il numero d’ordine e rispedisci la maglia non indossata, non lavata e con le etichette. Le spese di reso sono a tuo carico.§retour-floque¦retours¦Una maglia personalizzata o con patch si può restituire?¦Con nome o numero: no, è stata fatta per te, salvo difetti. Solo con patch: sì, come una maglia normale.§defaut¦retours¦Ho ricevuto una maglia difettosa o sbagliata¦Scrivici entro 14 giorni a [m] con una foto. Ti proponiamo un cambio o un rimborso, e paghiamo noi il reso.§remboursement¦retours¦Quando ricevo il rimborso?¦Entro 14 giorni dalla richiesta, sul metodo di pagamento usato per l’ordine. Possiamo attendere di aver ricevuto la maglia.§echange¦retours¦Ho sbagliato taglia¦Scrivici prima di rispedire la maglia. Il cambio è possibile se la taglia è disponibile e la maglia non è personalizzata. Le spese di reso sono a tuo carico.§taille¦tailles¦Come scelgo la taglia?¦La nostra [g]guida alle taglie[/] ti consiglia in base ad altezza e peso. Le maglie da adulto vanno dalla S alla 2XL.§fan-player¦tailles¦Che differenza c’è tra fan e player?¦La fan ha un taglio classico e comodo. La player è aderente, come in campo: 2 cm più stretta e più corta a parità di taglia.§entre-deux¦tailles¦Sono indeciso tra due taglie¦Prendi la più grande, soprattutto nella versione player.§flocage¦flocage¦Come aggiungo nome e numero?¦Nella pagina della maglia, scrivi il nome, il numero o entrambi. L’anteprima si aggiorna subito. Lascia vuoto se non vuoi la personalizzazione.¦La personalizzazione costa 3 €.¦Il prezzo si aggiorna da solo.§flocage-lavage¦flocage¦La stampa resiste ai lavaggi?¦Sì. Lava la maglia al rovescio e falla asciugare in piano.§badges¦badges¦Come aggiungo le patch?¦Nella pagina della maglia, seleziona le patch che vuoi, fino a 4.¦Ogni patch costa 1,99 €.¦Il prezzo si aggiorna da solo.§badges-choix¦badges¦Quali patch ci sono?¦Dipende dalla maglia. Club europei: Champions League, Europa League e Conference League, più quella del campionato per i 5 grandi campionati. Nazionali: Mondiali 2026, ed Euro 2028 per le squadre europee.§paiement¦paiement¦Quali metodi di pagamento accettate?¦Tutti quelli che vedi qui. Il pagamento è sicuro.§code-promo¦paiement¦Dove inserisco il codice promo?¦Al momento di pagare, nella casella del codice sconto. Lo sconto si applica subito.{%- endcapture -%}
+  {%- when 'nl' -%}
+    {%- capture t_h -%}Veelgestelde <span>vragen</span>{%- endcapture -%}
+    {%- capture t_i -%}Verzending, maten, bedrukking, retour: alles staat hier.{%- endcapture -%}
+    {%- capture t_r -%}Zoek een woord: maat, retour, badge…{%- endcapture -%}
+    {%- capture t_v -%}Geen antwoord op dit woord. Schrijf ons, we antwoorden binnen 24 uur.{%- endcapture -%}
+    {%- capture t_ct -%}Antwoord niet gevonden?{%- endcapture -%}
+    {%- capture t_cp -%}Schrijf ons, we antwoorden binnen 24 uur.{%- endcapture -%}
+    {%- capture t_cb -%}Contact{%- endcapture -%}
+    {%- capture t_mt -%}Een <span>vraag</span>?{%- endcapture -%}
+    {%- capture t_mp -%}De nuttigste antwoorden voor deze pagina.{%- endcapture -%}
+    {%- capture t_tout -%}Bekijk alle vragen{%- endcapture -%}
+    {%- capture t_cats -%}Verzending|Bestelling en volgen|Retour en ruilen|Maten|Bedrukking|Badges|Betaling{%- endcapture -%}
+    {%- capture qa -%}livraison¦livraison¦Is de verzending gratis?¦Ja, vanaf 2 shirts.¦Voor één shirt kost het € 4,99.¦Voor één shirt zie je de prijs voordat je betaalt.§pays¦livraison¦Naar welke landen verzenden jullie?¦België, Duitsland, Frankrijk, Italië, Spanje, het Verenigd Koninkrijk, de Verenigde Staten en Zwitserland. In Zwitserland kan de bezorger douane- of btw-kosten vragen.§delais¦livraison¦Hoe lang duurt de levering?¦15 tot 20 dagen na je bestelling, inclusief ongeveer 7 dagen voorbereiding. Rond de feestdagen en in de sale kan het iets langer duren.§perdu¦livraison¦Mijn pakket is kwijt of beschadigd, wat nu?¦Is je pakket er 25 dagen na je bestelling nog niet, of komt het beschadigd aan? Schrijf ons via [m]. We zoeken samen een oplossing.§suivre¦commande¦Hoe volg ik mijn bestelling?¦Ga naar de pagina [s]Bestelling volgen[/] en vul je bestelnummer en e-mail in, of meteen je trackingnummer.§mail-suivi¦commande¦Ik heb geen trackingnummer gekregen¦Je krijgt het per e-mail zodra je pakket vertrekt, ongeveer 7 dagen na de bestelling. Kijk ook in je spam. Nog niets? [c]Schrijf ons[/].§contact¦commande¦Hoe snel antwoorden jullie?¦Binnen 24 uur. Schrijf naar [m] of gebruik het [c]contactformulier[/]. Vermeld je bestelnummer.§retour¦retours¦Kan ik mijn shirt terugsturen?¦Ja, tot 14 dagen na ontvangst. Schrijf naar [m] met je bestelnummer en stuur het shirt ongedragen, ongewassen en met labels terug. De retourkosten zijn voor jou.§retour-floque¦retours¦Kan een bedrukt shirt of een shirt met badges terug?¦Met naam of nummer: nee, het is voor jou gemaakt, behalve bij een fout. Alleen met badges: ja, zoals elk ander shirt.§defaut¦retours¦Mijn shirt heeft een fout of is verkeerd¦Schrijf ons binnen 14 dagen via [m] met een foto. Je krijgt een omruiling of je geld terug, en wij betalen de retour.§remboursement¦retours¦Wanneer krijg ik mijn geld terug?¦Binnen 14 dagen na je aanvraag, via dezelfde betaalmethode. We kunnen wachten tot we het shirt hebben ontvangen.§echange¦retours¦Ik heb de verkeerde maat¦Schrijf ons voordat je het shirt terugstuurt. Ruilen kan als de maat er is en het shirt niet bedrukt is. De retourkosten zijn voor jou.§taille¦tailles¦Hoe kies ik mijn maat?¦Onze [g]maattabel[/] geeft advies op basis van je lengte en gewicht. Shirts voor volwassenen gaan van S tot 2XL.§fan-player¦tailles¦Wat is het verschil tussen fan en player?¦Fan heeft een klassieke, comfortabele pasvorm. Player zit strak, zoals op het veld: 2 cm smaller en korter in dezelfde maat.§entre-deux¦tailles¦Ik twijfel tussen twee maten¦Neem de grootste, vooral bij de player-versie.§flocage¦flocage¦Hoe voeg ik mijn naam en nummer toe?¦Typ op de pagina van het shirt je naam, je nummer of allebei. Het voorbeeld past zich meteen aan. Laat leeg als je geen bedrukking wilt.¦Bedrukking kost € 3.¦De prijs past zich vanzelf aan.§flocage-lavage¦flocage¦Blijft de bedrukking goed in de was?¦Ja. Was je shirt binnenstebuiten en laat het liggend drogen.§badges¦badges¦Hoe voeg ik badges toe?¦Vink op de pagina van het shirt de badges aan die je wilt, tot 4.¦Elke badge kost € 1,99.¦De prijs past zich vanzelf aan.§badges-choix¦badges¦Welke badges zijn er?¦Dat hangt af van het shirt. Europese clubs: Champions League, Europa League en Conference League, plus de competitiebadge voor de 5 grote competities. Landenteams: WK 2026, en EK 2028 voor Europese teams.§paiement¦paiement¦Welke betaalmethoden accepteren jullie?¦Alle methoden die je hier ziet. Betalen is veilig.§code-promo¦paiement¦Waar vul ik mijn kortingscode in?¦Bij het afrekenen, in het vak voor de kortingscode. De korting wordt meteen verrekend.{%- endcapture -%}
+  {%- else -%}
+    {%- capture t_h -%}Questions <span>fréquentes</span>{%- endcapture -%}
+    {%- capture t_i -%}Livraison, tailles, flocage, retours : tout est là.{%- endcapture -%}
+    {%- capture t_r -%}Cherche un mot : taille, retour, badge…{%- endcapture -%}
+    {%- capture t_v -%}Aucune réponse pour ce mot. Écris-nous, on te répond en moins de 24 h.{%- endcapture -%}
+    {%- capture t_ct -%}Pas trouvé ta réponse ?{%- endcapture -%}
+    {%- capture t_cp -%}Écris-nous, on te répond en moins de 24 h.{%- endcapture -%}
+    {%- capture t_cb -%}Nous contacter{%- endcapture -%}
+    {%- capture t_mt -%}Une <span>question</span> ?{%- endcapture -%}
+    {%- capture t_mp -%}Les réponses les plus utiles pour cette page.{%- endcapture -%}
+    {%- capture t_tout -%}Voir toute la FAQ{%- endcapture -%}
+    {%- capture t_cats -%}Livraison|Commande et suivi|Retours et échanges|Tailles|Flocage|Badges|Paiement{%- endcapture -%}
+    {%- capture qa -%}livraison¦livraison¦La livraison est-elle offerte ?¦Oui, dès 2 maillots.¦Pour un seul maillot, elle coûte 4,99 €.¦Pour un seul maillot, le prix s’affiche avant de payer.§pays¦livraison¦Dans quels pays livrez-vous ?¦Allemagne, Belgique, Espagne, États-Unis, France, Italie, Royaume-Uni et Suisse. Pour la Suisse, le transporteur peut demander des frais de douane ou de TVA à la réception.§delais¦livraison¦Quel est le délai de livraison ?¦15 à 20 jours après ta commande. Ce délai comprend la préparation, environ 7 jours. Ça peut être un peu plus long pendant les fêtes et les soldes.§perdu¦livraison¦Mon colis est perdu ou abîmé, je fais quoi ?¦Si ton colis n’est pas arrivé 25 jours après ta commande, ou s’il arrive abîmé, écris-nous à [m]. On trouve une solution avec toi.§suivre¦commande¦Comment suivre ma commande ?¦Va sur la page [s]Suivre ma commande[/] et entre ton numéro de commande avec ton e-mail, ou directement ton numéro de suivi.§mail-suivi¦commande¦Je n’ai pas reçu mon numéro de suivi¦Il part par e-mail dès que ton colis est expédié, environ 7 jours après la commande. Regarde aussi dans tes spams. Toujours rien ? [c]Écris-nous[/].§contact¦commande¦En combien de temps répondez-vous ?¦En moins de 24 h. Écris-nous à [m] ou avec le [c]formulaire de contact[/]. Pense à donner ton numéro de commande.§retour¦retours¦Je peux renvoyer mon maillot ?¦Oui, tu as 14 jours après la réception. Écris-nous à [m] avec ton numéro de commande, puis renvoie le maillot non porté, non lavé et avec ses étiquettes. Les frais de retour sont à ta charge.§retour-floque¦retours¦Un maillot floqué ou avec badges peut être repris ?¦Avec un nom ou un numéro : non, il a été fait pour toi, sauf s’il a un défaut. Avec des badges seulement : oui, comme un maillot normal.§defaut¦retours¦J’ai reçu un maillot avec un défaut ou une erreur¦Écris-nous dans les 14 jours à [m] avec une photo. On te propose un échange ou un remboursement, et on paie le retour.§remboursement¦retours¦Quand suis-je remboursé ?¦Dans les 14 jours après ta demande, sur le moyen de paiement utilisé pour la commande. On peut attendre d’avoir reçu le maillot.§echange¦retours¦Je me suis trompé de taille¦Écris-nous avant de renvoyer le maillot. L’échange est possible si la taille est disponible et si le maillot n’est pas floqué. Les frais de retour sont à ta charge.§taille¦tailles¦Comment choisir ma taille ?¦Notre [g]guide des tailles[/] te conseille selon ta taille et ton poids. Les maillots adultes vont du S au 2XL.§fan-player¦tailles¦Quelle différence entre fan et player ?¦Le fan a une coupe classique et confortable. Le player est ajusté, comme sur le terrain : 2 cm plus étroit et plus court à taille égale.§entre-deux¦tailles¦J’hésite entre deux tailles¦Prends la plus grande, surtout en version player.§flocage¦flocage¦Comment ajouter mon nom et mon numéro ?¦Sur la fiche du maillot, écris ton nom, ton numéro, ou les deux. L’aperçu se met à jour en direct. Laisse vide si tu ne veux pas de flocage.¦Le flocage coûte 3 €.¦Le prix se met à jour tout seul.§flocage-lavage¦flocage¦Le flocage tient-il au lavage ?¦Oui. Lave ton maillot à l’envers et fais-le sécher à plat.§badges¦badges¦Comment ajouter des badges ?¦Sur la fiche du maillot, coche les badges que tu veux, jusqu’à 4.¦Chaque badge coûte 1,99 €.¦Le prix se met à jour tout seul.§badges-choix¦badges¦Quels badges sont disponibles ?¦Ça dépend du maillot. Clubs européens : Ligue des champions, Europa League et Conference League, plus le championnat pour les 5 grands championnats. Sélections : Coupe du monde 2026, et Euro 2028 pour les équipes d’Europe.§paiement¦paiement¦Quels moyens de paiement acceptez-vous ?¦Tous ceux affichés ici. Le paiement est sécurisé.§code-promo¦paiement¦Où entrer mon code promo ?¦Au moment de payer, dans la case « Code de réduction ». La réduction s’applique tout de suite.{%- endcapture -%}
+{%- endcase -%}
+{%- liquid
+  assign items = qa | split: '§'
+  assign faq_url = pages['faq'].url
+  assign eur = false
+  if cart.currency.iso_code == 'EUR'
+    assign eur = true
+  endif
+  assign a_g = '<a href="' | append: pages['guide-des-tailles'].url | append: '">'
+  assign a_s = '<a href="' | append: pages['suivre-ma-commande'].url | append: '">'
+  assign a_c = '<a href="' | append: pages['contact'].url | append: '">'
+  assign a_m = '<a href="mailto:contact@maillotfactory.fr">contact@maillotfactory.fr</a>'
+  assign cats = 'livraison,commande,retours,tailles,flocage,badges,paiement' | split: ','
+  assign noms = t_cats | split: '|'
+-%}
+<style>
+  .mfq{--ink:#0a0f1a;--muted:#5b6474;--soft:#f3f5f8;--line:#e6e9ef;--acc:#1487f5;padding:clamp(28px,4vw,64px) clamp(16px,3.8vw,96px);font-family:Montserrat,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .mfq *{box-sizing:border-box}
+  .mfq :is(h1,h2,h3,p){margin:0;color:inherit}
+  .mfq__h{font:italic 900 clamp(34px,5vw,76px)/1 Montserrat,sans-serif;letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
+  .mfq__h span{background:linear-gradient(transparent 72%,var(--acc) 72% 92%,transparent 92%);padding:0 .06em}
+  .mfq__i{color:var(--muted);font:500 clamp(15px,1.1vw,18px)/1.5 Montserrat,sans-serif}
+  .mfq__q{border-radius:20px;background:#fff;border:1.5px solid var(--line);scroll-margin-top:130px;transition:border-color .2s}
+  .mfq__q[open]{border-color:var(--ink)}
+  .mfq__q summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 18px 18px 22px;border-radius:20px;list-style:none;cursor:pointer;font:700 clamp(15px,1.1vw,18px)/1.35 Montserrat,sans-serif;text-wrap:pretty}
+  .mfq__q summary::-webkit-details-marker{display:none}
+  .mfq__q summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .mfq__q summary::before{content:none}
+  .mfq__plus{flex:none;position:relative;width:34px;height:34px;border-radius:50%;background:var(--soft);transition:background-color .2s,color .2s,transform .25s}
+  .mfq__plus::before,.mfq__plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.4px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%)}
+  .mfq__plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+  .mfq__q[open] .mfq__plus{background:var(--ink);color:#fff}
+  .mfq__q[open] .mfq__plus::after{transform:translate(-50%,-50%) rotate(0)}
+  @media (hover:hover){.mfq__q:not([open]):hover{border-color:#b9c0cc}}
+  .mfq__r{padding:0 64px 22px 22px;color:var(--muted);font:500 clamp(14.5px,1vw,16.5px)/1.6 Montserrat,sans-serif}
+  .mfq__r a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .mfq__q[data-cible]{border-color:var(--cat,var(--acc));box-shadow:0 0 0 4px color-mix(in srgb,var(--cat,var(--acc)) 22%,transparent)}
+  .mfq__pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .mfq__pay svg{width:46px;height:auto}
+  .mfq__liste{display:grid;gap:10px;align-content:start}
+  .mfq__btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;font:800 14px/1.2 Montserrat,sans-serif;letter-spacing:.03em;text-decoration:none;transition:background-color .2s,color .2s}
+  .mfq__btn svg{flex:none;width:17px;height:17px}
+  @media (hover:hover){.mfq__btn:hover{background:#273044}}
+  .mfq__btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+  @media (max-width:699px){.mfq__q summary{padding:16px 14px 16px 18px}.mfq__r{padding:0 18px 20px}}
+  @media (prefers-reduced-motion:reduce){.mfq *{transition:none !important}}
+</style>
+{%- if mode == 'complet' -%}
+<style>
+  .shopify-section--main-page{display:none}
+  .mfq--page{max-width:1500px;margin:0 auto}
+  .mfq__tete{display:grid;justify-items:center;gap:18px;text-align:center;padding:clamp(20px,3vw,48px) 0 clamp(32px,4vw,64px)}
+  .mfq__rech{position:relative;width:min(100%,620px);margin-top:10px}
+  .mfq__rech svg{position:absolute;left:22px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .mfq__rech input{width:100%;height:62px;margin:0;padding:0 24px 0 54px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font:600 16px/1 Montserrat,sans-serif;box-shadow:0 12px 34px rgba(10,15,26,.07);-webkit-appearance:none;appearance:none}
+  .mfq__rech input::placeholder{color:#6b7485;font-weight:500}
+  .mfq__rech input:focus{outline:none;border-color:var(--ink)}
+  .mfq__rech input:focus-visible{box-shadow:0 0 0 4px rgba(10,15,26,.12)}
+  .mfq__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .mfq__nav a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--soft);color:var(--ink);font:700 14px/1 Montserrat,sans-serif;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+  .mfq__nav a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cat)}
+  @media (hover:hover){.mfq__nav a:hover{background:var(--ink);color:#fff}}
+  .mfq__cat{display:grid;grid-template-columns:minmax(220px,.42fr) 1fr;gap:clamp(20px,4vw,72px);padding:clamp(28px,3vw,48px) 0;border-top:1.5px solid var(--line);scroll-margin-top:110px}
+  .mfq__cat h2{position:sticky;top:130px;align-self:start;display:flex;align-items:center;gap:16px;font:italic 900 clamp(22px,2vw,34px)/1.05 Montserrat,sans-serif;letter-spacing:-.015em;text-transform:uppercase}
+  .mfq__ico{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--cat);color:#fff}
+  .mfq__ico svg{width:27px;height:27px}
+  .mfq [data-c="livraison"]{--cat:#1487f5}.mfq [data-c="commande"]{--cat:#0a0f1a}.mfq [data-c="retours"]{--cat:#e01f4c}.mfq [data-c="tailles"]{--cat:#1487f5}.mfq [data-c="flocage"]{--cat:#f2551f}.mfq [data-c="badges"]{--cat:#7a5cf5}.mfq [data-c="paiement"]{--cat:#0a0f1a}
+  .mfq__vide{display:none;padding:28px;border-radius:24px;background:var(--soft);text-align:center;font:600 16px/1.5 Montserrat,sans-serif}
+  .mfq__fin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(12px,2vw,32px);padding:clamp(28px,3.6vw,60px);border-radius:clamp(24px,2vw,36px);background:var(--ink);color:#fff}
+  .mfq__fin h2{font:italic 900 clamp(26px,3vw,48px)/1.02 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+  .mfq__fin p{margin-top:10px;color:#c5ccd8;font:500 16px/1.5 Montserrat,sans-serif}
+  .mfq__fin .mfq__btn{background:#fff;color:var(--ink)}
+  @media (hover:hover){.mfq__fin .mfq__btn:hover{background:#dfe5ee}}
+  @media (max-width:899px){.mfq__cat{grid-template-columns:1fr}.mfq__cat h2{position:static}.mfq__ico{width:48px;height:48px;border-radius:15px}.mfq__nav{flex-wrap:nowrap;justify-content:flex-start;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.mfq__nav::-webkit-scrollbar{display:none}}
+</style>
+<div class="mfq mfq--page" id="mfq-{{ section.id }}">
+  <div class="mfq__tete">
+    <h1 class="mfq__h">{{ t_h }}</h1>
+    <p class="mfq__i">{{ t_i }}</p>
+    <div class="mfq__rech" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="{{ t_r | escape }}" aria-label="{{ t_r | escape }}" autocomplete="off" data-rech></div>
+    <nav class="mfq__nav" aria-label="FAQ">{%- for c in cats -%}<a href="#c-{{ c }}" data-c="{{ c }}">{{ noms[forloop.index0] }}</a>{%- endfor -%}</nav>
+  </div>
+  {%- for c in cats -%}
+  <section class="mfq__cat" id="c-{{ c }}" data-c="{{ c }}">
+    <h2><span class="mfq__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      {%- case c -%}
+        {%- when 'livraison' -%}<path d="M3 6h11v10H3zM14 9h4l3 3.500V16h-7z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>
+        {%- when 'commande' -%}<path d="M21 8v8l-9 5-9-5V8l9-5z"/><path d="m3.3 7.8 8.7 4.9 8.7-4.900M12 21v-8.3"/>
+        {%- when 'retours' -%}<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>
+        {%- when 'tailles' -%}<path d="m3 16 13-13 5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/>
+        {%- when 'flocage' -%}<path d="M8 3 3 6l1.5 5H7v10h10V11h2.500L21 6l-5-3a4 4 0 0 1-8 0z"/>
+        {%- when 'badges' -%}<path d="M12 3l8 3v5.500c0 4.8-3.4 8-8 9.5-4.6-1.5-8-4.7-8-9.500V6z"/><path d="m9 12 2.2 2.200L15.5 10"/>
+        {%- else -%}<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>
+      {%- endcase -%}
+    </svg></span>{{ noms[forloop.index0] }}</h2>
+    <div class="mfq__liste">
+    {%- for it in items -%}{%- assign f = it | split: '¦' -%}{%- if f[1] == c -%}
+      <details class="mfq__q" id="{{ f[0] }}"><summary>{{ f[2] }}<span class="mfq__plus" aria-hidden="true"></span></summary>
+        <div class="mfq__r"><p>{{ f[3] | replace: '[g]', a_g | replace: '[s]', a_s | replace: '[c]', a_c | replace: '[m]', a_m | replace: '[/]', '</a>' }}{% if f[4] %} {% if eur %}{{ f[4] }}{% else %}{{ f[5] }}{% endif %}{% endif %}</p>
+        {%- if f[0] == 'paiement' -%}<div class="mfq__pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</div>{%- endif -%}</div>
+      </details>
+    {%- endif -%}{%- endfor -%}
+    </div>
+  </section>
+  {%- endfor -%}
+  <p class="mfq__vide" data-vide role="status">{{ t_v }}</p>
+  <div class="mfq__fin"><div><h2>{{ t_ct }}</h2><p>{{ t_cp }}</p></div><a class="mfq__btn" href="{{ pages['contact'].url }}">{{ t_cb }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<script>
+(() => {
+  const R = document.getElementById('mfq-{{ section.id }}');
+  const vise = (doux) => {
+    let q; try { q = R.querySelector('#' + CSS.escape(decodeURIComponent(location.hash.slice(1)))); } catch (e) {}
+    if (!q || !q.matches('details')) return;
+    R.querySelectorAll('[data-cible]').forEach(x => x.removeAttribute('data-cible'));
+    q.open = true; q.setAttribute('data-cible', '');
+    const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    q.scrollIntoView({ block: 'start', behavior: doux && !calme ? 'smooth' : 'auto' });
+    setTimeout(() => q.removeAttribute('data-cible'), 2600);
+  };
+  vise(false);
+  addEventListener('load', () => vise(false));
+  addEventListener('hashchange', () => vise(true));
+  const plat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const qs = [...R.querySelectorAll('.mfq__q')].map(e => [e, plat(e.textContent)]);
+  R.querySelector('[data-rech]').addEventListener('input', (e) => {
+    const m = plat(e.target.value.trim()).split(/\s+/).filter(Boolean);
+    let n = 0;
+    qs.forEach(([el, t]) => { const ok = m.every(x => t.includes(x)); el.hidden = !ok; if (ok) n++; });
+    R.querySelectorAll('.mfq__cat').forEach(c => { c.hidden = !c.querySelector('.mfq__q:not([hidden])'); });
+    R.querySelector('[data-vide]').style.display = n ? 'none' : 'block';
+  });
+})();
+</script>
+<style>.mfq [hidden]{display:none !important}</style>
+{%- else -%}
+<style>
+  .mfq__boite{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);padding:clamp(28px,4.400vw,80px);border-radius:clamp(26px,2vw,40px);background:var(--soft)}
+  .mfq--mini .mfq__plus{background:var(--soft)}
+  .mfq--mini .mfq__q{border-color:transparent}
+  .mfq__g{display:grid;align-content:start;justify-items:start;gap:18px}
+  .mfq__g .mfq__btn{margin-top:10px}
+  @media (max-width:899px){.mfq__boite{grid-template-columns:1fr;padding:28px 16px 18px}.mfq__g{padding:0 6px}}
+</style>
+<div class="mfq mfq--mini">
+  <div class="mfq__boite">
+    <div class="mfq__g">
+      <h2 class="mfq__h">{{ t_mt }}</h2>
+      <p class="mfq__i">{{ t_mp }}</p>
+      {%- if faq_url != blank -%}<a class="mfq__btn" href="{{ faq_url }}">{{ t_tout }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{%- endif -%}
+    </div>
+    <div class="mfq__liste">
+    {%- assign choix = mode | split: ',' -%}
+    {%- for k in choix -%}{%- for it in items -%}{%- assign f = it | split: '¦' -%}{%- if f[0] == k -%}
+      <details class="mfq__q"><summary>{{ f[2] }}<span class="mfq__plus" aria-hidden="true"></span></summary>
+        <div class="mfq__r"><p>{{ f[3] | replace: '[g]', a_g | replace: '[s]', a_s | replace: '[c]', a_c | replace: '[m]', a_m | replace: '[/]', '</a>' }}{% if f[4] %} {% if eur %}{{ f[4] }}{% else %}{{ f[5] }}{% endif %}{% endif %}</p></div>
+      </details>
+    {%- endif -%}{%- endfor -%}{%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "MF – FAQ",
+  "tag": "section",
+  "class": "mf-faq",
+  "settings": [ { "type": "paragraph", "content": "Les questions changent toutes seules selon la page. À mettre une seule fois, dans le pied de page." } ],
+  "presets": [ { "name": "MF – FAQ" } ]
+}
+{% endschema %}
