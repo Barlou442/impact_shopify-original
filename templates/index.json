@@ -286,8 +286,8 @@
             "collection": "real-madrid",
             "nom": "Real",
             "image": "shopify://shop_images/feea2622-040b-4cf9-853b-796d9df21498.png",
-            "couleur": "#d9dde6",
-            "couleur2": "#3a3f4a"
+            "couleur": "#DFE4EE",
+            "couleur2": "#1C2029"
           }
         },
         "club_FRwY9H": {
@@ -296,8 +296,8 @@
             "collection": "fc-barcelone",
             "nom": "Barça",
             "image": "shopify://shop_images/c8824fb3-7576-43d5-b463-c35636bd0173.png",
-            "couleur": "#f2b630",
-            "couleur2": "#7a3a06"
+            "couleur": "#FFB81C",
+            "couleur2": "#5A2402"
           }
         },
         "club_WDcJgH": {
@@ -306,8 +306,8 @@
             "collection": "bayern-munich",
             "nom": "Bayern",
             "image": "shopify://shop_images/008d2b78-fe6e-4ab0-ad16-77714e780942.png",
-            "couleur": "#e2284a",
-            "couleur2": "#5c0a1c"
+            "couleur": "#FF2A55",
+            "couleur2": "#3D0412"
           }
         },
         "club_LFNMer": {
@@ -316,8 +316,8 @@
             "collection": "paris-saint-germain",
             "nom": "PSG",
             "image": "shopify://shop_images/0df7b352-5436-465e-8ba6-c097d6bb491a.png",
-            "couleur": "#2f6bff",
-            "couleur2": "#0a1a4a"
+            "couleur": "#2F86FF",
+            "couleur2": "#040F33"
           }
         }
       },
