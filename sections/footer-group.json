@@ -11,6 +11,11 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
+    "mf_faq_tzHE9d": {
+      "type": "mf-faq",
+      "name": "MF – FAQ",
+      "settings": {}
+    },
     "custom_liquid_YVGiax": {
       "type": "custom-liquid",
       "name": "menu ",
@@ -148,6 +153,7 @@
     }
   },
   "order": [
+    "mf_faq_tzHE9d",
     "custom_liquid_YVGiax",
     "custom_liquid_dUVgJy",
     "text-with-icons",

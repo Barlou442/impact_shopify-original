@@ -571,11 +571,6 @@
         "accordion_background": "#000000",
         "accordion_text_color": "#ffffff"
       }
-    },
-    "mf_faq_ciBn7y": {
-      "type": "mf-faq",
-      "name": "MF – FAQ",
-      "settings": {}
     }
   },
   "order": [
@@ -594,7 +589,6 @@
     "featured_collection_nKEbh9",
     "mf_offres_6Kw3Nx",
     "press",
-    "faq",
-    "mf_faq_ciBn7y"
+    "faq"
   ]
 }
