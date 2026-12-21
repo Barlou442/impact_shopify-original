@@ -1,0 +1,25 @@
+{%- comment -%}
+  Maillot Factory – données de la page « Suivre ma commande ».
+  Ne s'affiche nulle part : la page la lit en arrière-plan.
+  La fiche n'est trouvée qu'avec la bonne clé (numéro de commande + e-mail brouillés).
+{%- endcomment -%}
+{%- liquid
+  assign cle = search.terms | downcase | strip
+  assign e = nil
+  if cle.size == 64
+    assign e = metaobjects.suivi_commande[cle]
+  endif
+-%}
+<script type="application/json" id="mf-suivi-data">
+  {%- if e -%}
+    {"ok":true,"commande":{{ e.commande.value | json }},"statut":{{ e.statut.value | json }},"suivi":{{ e.suivi.value | json }},"transporteur":{{ e.transporteur.value | json }},"date_commande":{{ e.date_commande.value | json }},"date_expedition":{{ e.date_expedition.value | json }}}
+  {%- else -%}
+    {"ok":false}
+  {%- endif -%}
+</script>
+{% schema %}
+{
+  "name": "Données suivi commande",
+  "settings": []
+}
+{% endschema %}
