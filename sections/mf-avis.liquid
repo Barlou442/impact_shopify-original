@@ -1,0 +1,296 @@
+{%- comment -%} Avis clients – Maillot Factory. À mettre une fois dans le pied de page : accueil, fiches produit et page « Avis clients ». Les avis viennent de Contenu > Métaobjets > Avis client. {%- endcomment -%}
+{%- liquid
+  assign mode = ''
+  if request.page_type == 'index' or request.page_type == 'product'
+    assign mode = 'bande'
+  elsif request.page_type == 'page' and page.handle == 'avis'
+    assign mode = 'page'
+  endif
+  assign nb = 0
+  assign total = 0
+  if mode != ''
+    for a in metaobjects.avis_client.values
+      assign nb = nb | plus: 1
+      assign n = a.note.value | plus: 0
+      assign total = total | plus: n
+    endfor
+  endif
+  if mode == 'bande' and nb == 0
+    assign mode = ''
+  endif
+-%}
+{%- if mode == '' -%}
+<style>#shopify-section-{{ section.id }}{display:none}</style>
+{%- else -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'en' -%}
+    {%- capture t_h -%}Your <span>reviews</span>{%- endcapture -%}
+    {%- capture t_i -%}From customers who received their shirt.{%- endcapture -%}
+    {%- capture t_cta -%}Leave a review{%- endcapture -%}
+    {%- capture t_voir -%}See all reviews{%- endcapture -%}
+    {%- capture t_tous -%}All reviews{%- endcapture -%}
+    {%- capture t_vide -%}No reviews yet. Be the first to leave one.{%- endcapture -%}
+    {%- capture t_f_h -%}Your <span>review</span>{%- endcapture -%}
+    {%- capture t_f_i -%}Received your order? Tell us what you think.{%- endcapture -%}
+    {%- capture t_note -%}Your rating{%- endcapture -%}
+    {%- capture t_nom -%}First name{%- endcapture -%}
+    {%- capture t_mail -%}Email{%- endcapture -%}
+    {%- capture t_cmd -%}Order number{%- endcapture -%}
+    {%- capture t_mai -%}Shirt you bought{%- endcapture -%}
+    {%- capture t_txt -%}Your review{%- endcapture -%}
+    {%- capture t_env -%}Send my review{%- endcapture -%}
+    {%- capture t_ok -%}Thank you! Your review has been sent. We check your order, then publish it.{%- endcapture -%}
+    {%- capture t_law -%}Your first name and review will be shown on the site. Your email and order number stay private.{%- endcapture -%}
+    {%- capture t_reg -%}Every review is checked against the order number before it is published.{%- endcapture -%}
+  {%- when 'es' -%}
+    {%- capture t_h -%}Vuestras <span>opiniones</span>{%- endcapture -%}
+    {%- capture t_i -%}De clientes que ya recibieron su camiseta.{%- endcapture -%}
+    {%- capture t_cta -%}Dejar una opinión{%- endcapture -%}
+    {%- capture t_voir -%}Ver todas las opiniones{%- endcapture -%}
+    {%- capture t_tous -%}Todas las opiniones{%- endcapture -%}
+    {%- capture t_vide -%}Aún no hay opiniones. Sé el primero en dejar la tuya.{%- endcapture -%}
+    {%- capture t_f_h -%}Tu <span>opinión</span>{%- endcapture -%}
+    {%- capture t_f_i -%}¿Ya recibiste tu pedido? Cuéntanos qué te parece.{%- endcapture -%}
+    {%- capture t_note -%}Tu nota{%- endcapture -%}
+    {%- capture t_nom -%}Nombre{%- endcapture -%}
+    {%- capture t_mail -%}E-mail{%- endcapture -%}
+    {%- capture t_cmd -%}Número de pedido{%- endcapture -%}
+    {%- capture t_mai -%}Camiseta comprada{%- endcapture -%}
+    {%- capture t_txt -%}Tu opinión{%- endcapture -%}
+    {%- capture t_env -%}Enviar mi opinión{%- endcapture -%}
+    {%- capture t_ok -%}¡Gracias! Tu opinión se ha enviado. Comprobamos tu pedido y la publicamos.{%- endcapture -%}
+    {%- capture t_law -%}Tu nombre y tu opinión aparecerán en la web. Tu e-mail y tu número de pedido son privados.{%- endcapture -%}
+    {%- capture t_reg -%}Cada opinión se comprueba con el número de pedido antes de publicarse.{%- endcapture -%}
+  {%- when 'de' -%}
+    {%- capture t_h -%}Eure <span>Bewertungen</span>{%- endcapture -%}
+    {%- capture t_i -%}Von Kunden, die ihr Trikot erhalten haben.{%- endcapture -%}
+    {%- capture t_cta -%}Bewertung schreiben{%- endcapture -%}
+    {%- capture t_voir -%}Alle Bewertungen ansehen{%- endcapture -%}
+    {%- capture t_tous -%}Alle Bewertungen{%- endcapture -%}
+    {%- capture t_vide -%}Noch keine Bewertungen. Schreib die erste.{%- endcapture -%}
+    {%- capture t_f_h -%}Deine <span>Bewertung</span>{%- endcapture -%}
+    {%- capture t_f_i -%}Bestellung erhalten? Sag uns, wie du sie findest.{%- endcapture -%}
+    {%- capture t_note -%}Deine Note{%- endcapture -%}
+    {%- capture t_nom -%}Vorname{%- endcapture -%}
+    {%- capture t_mail -%}E-Mail{%- endcapture -%}
+    {%- capture t_cmd -%}Bestellnummer{%- endcapture -%}
+    {%- capture t_mai -%}Gekauftes Trikot{%- endcapture -%}
+    {%- capture t_txt -%}Deine Bewertung{%- endcapture -%}
+    {%- capture t_env -%}Bewertung senden{%- endcapture -%}
+    {%- capture t_ok -%}Danke! Deine Bewertung wurde gesendet. Wir prüfen deine Bestellung und veröffentlichen sie dann.{%- endcapture -%}
+    {%- capture t_law -%}Dein Vorname und deine Bewertung erscheinen auf der Seite. E-Mail und Bestellnummer bleiben privat.{%- endcapture -%}
+    {%- capture t_reg -%}Jede Bewertung wird vor der Veröffentlichung mit der Bestellnummer geprüft.{%- endcapture -%}
+  {%- when 'it' -%}
+    {%- capture t_h -%}Le vostre <span>recensioni</span>{%- endcapture -%}
+    {%- capture t_i -%}Da clienti che hanno ricevuto la loro maglia.{%- endcapture -%}
+    {%- capture t_cta -%}Lascia una recensione{%- endcapture -%}
+    {%- capture t_voir -%}Vedi tutte le recensioni{%- endcapture -%}
+    {%- capture t_tous -%}Tutte le recensioni{%- endcapture -%}
+    {%- capture t_vide -%}Ancora nessuna recensione. Scrivi tu la prima.{%- endcapture -%}
+    {%- capture t_f_h -%}La tua <span>recensione</span>{%- endcapture -%}
+    {%- capture t_f_i -%}Hai ricevuto l’ordine? Dicci cosa ne pensi.{%- endcapture -%}
+    {%- capture t_note -%}Il tuo voto{%- endcapture -%}
+    {%- capture t_nom -%}Nome{%- endcapture -%}
+    {%- capture t_mail -%}E-mail{%- endcapture -%}
+    {%- capture t_cmd -%}Numero d’ordine{%- endcapture -%}
+    {%- capture t_mai -%}Maglia acquistata{%- endcapture -%}
+    {%- capture t_txt -%}La tua recensione{%- endcapture -%}
+    {%- capture t_env -%}Invia la recensione{%- endcapture -%}
+    {%- capture t_ok -%}Grazie! La tua recensione è stata inviata. Verifichiamo l’ordine e poi la pubblichiamo.{%- endcapture -%}
+    {%- capture t_law -%}Il tuo nome e la recensione saranno visibili sul sito. E-mail e numero d’ordine restano privati.{%- endcapture -%}
+    {%- capture t_reg -%}Ogni recensione viene verificata con il numero d’ordine prima della pubblicazione.{%- endcapture -%}
+  {%- when 'nl' -%}
+    {%- capture t_h -%}Jullie <span>reviews</span>{%- endcapture -%}
+    {%- capture t_i -%}Van klanten die hun shirt hebben ontvangen.{%- endcapture -%}
+    {%- capture t_cta -%}Schrijf een review{%- endcapture -%}
+    {%- capture t_voir -%}Bekijk alle reviews{%- endcapture -%}
+    {%- capture t_tous -%}Alle reviews{%- endcapture -%}
+    {%- capture t_vide -%}Nog geen reviews. Schrijf de eerste.{%- endcapture -%}
+    {%- capture t_f_h -%}Jouw <span>review</span>{%- endcapture -%}
+    {%- capture t_f_i -%}Bestelling ontvangen? Vertel ons wat je ervan vindt.{%- endcapture -%}
+    {%- capture t_note -%}Jouw score{%- endcapture -%}
+    {%- capture t_nom -%}Voornaam{%- endcapture -%}
+    {%- capture t_mail -%}E-mail{%- endcapture -%}
+    {%- capture t_cmd -%}Bestelnummer{%- endcapture -%}
+    {%- capture t_mai -%}Gekocht shirt{%- endcapture -%}
+    {%- capture t_txt -%}Jouw review{%- endcapture -%}
+    {%- capture t_env -%}Review versturen{%- endcapture -%}
+    {%- capture t_ok -%}Bedankt! Je review is verzonden. We controleren je bestelling en plaatsen hem daarna.{%- endcapture -%}
+    {%- capture t_law -%}Je voornaam en review komen op de site. Je e-mail en bestelnummer blijven privé.{%- endcapture -%}
+    {%- capture t_reg -%}Elke review wordt vóór plaatsing gecontroleerd met het bestelnummer.{%- endcapture -%}
+  {%- else -%}
+    {%- capture t_h -%}Vos <span>avis</span>{%- endcapture -%}
+    {%- capture t_i -%}Des clients qui ont reçu leur maillot.{%- endcapture -%}
+    {%- capture t_cta -%}Laisser un avis{%- endcapture -%}
+    {%- capture t_voir -%}Voir tous les avis{%- endcapture -%}
+    {%- capture t_tous -%}Tous les avis{%- endcapture -%}
+    {%- capture t_vide -%}Pas encore d’avis. Sois le premier à donner le tien.{%- endcapture -%}
+    {%- capture t_f_h -%}Ton <span>avis</span>{%- endcapture -%}
+    {%- capture t_f_i -%}Tu as reçu ta commande ? Dis-nous ce que tu en penses.{%- endcapture -%}
+    {%- capture t_note -%}Ta note{%- endcapture -%}
+    {%- capture t_nom -%}Prénom{%- endcapture -%}
+    {%- capture t_mail -%}E-mail{%- endcapture -%}
+    {%- capture t_cmd -%}Numéro de commande{%- endcapture -%}
+    {%- capture t_mai -%}Maillot acheté{%- endcapture -%}
+    {%- capture t_txt -%}Ton avis{%- endcapture -%}
+    {%- capture t_env -%}Envoyer mon avis{%- endcapture -%}
+    {%- capture t_ok -%}Merci ! Ton avis est bien envoyé. On vérifie ta commande, puis on le publie.{%- endcapture -%}
+    {%- capture t_law -%}Ton prénom et ton avis seront affichés sur le site. Ton e-mail et ton numéro de commande restent privés.{%- endcapture -%}
+    {%- capture t_reg -%}Chaque avis est vérifié avec le numéro de commande avant d’être publié.{%- endcapture -%}
+{%- endcase -%}
+{%- liquid
+  assign url_avis = pages['avis'].url
+  if nb > 0
+    assign moy = total | times: 1.0 | divided_by: nb | round: 1
+    assign moy_txt = moy | append: ''
+    unless request.locale.iso_code == 'en'
+      assign moy_txt = moy_txt | replace: '.', ','
+    endunless
+  endif
+-%}
+{%- capture etoile -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1l1.3-7L1.8 9.2l7.1-.9z"/></svg>{%- endcapture -%}
+{%- capture liste -%}
+  {%- for tour in (1..2) -%}
+  {%- for a in metaobjects.avis_client.values -%}
+    {%- liquid
+      assign p = a.maillot.value
+      assign ici = false
+      if request.page_type == 'product' and p.handle == product.handle
+        assign ici = true
+      endif
+      if tour == 1 and ici == false
+        continue
+      endif
+      if tour == 2 and ici
+        continue
+      endif
+      assign n = a.note.value | plus: 0
+    -%}
+    <article class="mfa__avis">
+      <div class="mfa__et" role="img" aria-label="{{ n }}/5">{%- for i in (1..5) -%}<i{% if i <= n %} class="on"{% endif %}>{{ etoile }}</i>{%- endfor -%}</div>
+      <blockquote>{{ a.texte.value | escape | newline_to_br }}</blockquote>
+      {%- if a.photo.value -%}<img class="mfa__photo" src="{{ a.photo.value | image_url: width: 480 }}" alt="" width="240" height="240" loading="lazy">{%- endif -%}
+      <p class="mfa__qui"><b>{{ a.prenom.value | escape }}</b>{%- if a.date.value -%}<time>{{ a.date.value | date: '%d.%m.%Y' }}</time>{%- endif -%}</p>
+      {%- if p -%}<a class="mfa__prod" href="{{ p.url }}">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 96 }}" alt="" width="40" height="40" loading="lazy">{%- endif -%}<span>{{ p.title }}</span></a>{%- endif -%}
+    </article>
+  {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<style>
+  .mfa{--ink:#0a0f1a;--muted:#5b6474;--line:#dfe3ea;--or:#ff6a2b;padding:clamp(32px,4.5vw,80px) clamp(16px,3.8vw,96px);font-family:Montserrat,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .mfa *{box-sizing:border-box}
+  .mfa :is(h1,h2,p,blockquote,article){margin:0}
+  .mfa__h{font:italic 900 clamp(34px,5vw,76px)/1 Montserrat,sans-serif;letter-spacing:-.025em;text-transform:uppercase;color:inherit}
+  .mfa__h span{padding:0 .06em;background:linear-gradient(transparent 72%,var(--or) 72% 92%,transparent 92%)}
+  .mfa__i{margin-top:14px !important;color:var(--muted);font:500 clamp(15px,1.1vw,18px)/1.5 Montserrat,sans-serif}
+  .mfa__tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+  .mfa__moy{display:flex;align-items:center;gap:14px;margin-top:22px}
+  .mfa__moy b{font:italic 900 34px/1 Montserrat,sans-serif;letter-spacing:-.02em}
+  .mfa__moy small{color:var(--muted);font:600 14px/1 Montserrat,sans-serif}
+  .mfa__et{display:flex;gap:3px}
+  .mfa__et i{width:20px;height:20px;color:#d5dae3}
+  .mfa__et i.on{color:var(--or)}
+  .mfa__et svg{display:block;width:100%;height:100%;fill:currentColor}
+  .mfa__btns{display:flex;flex-wrap:wrap;gap:10px}
+  .mfa__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:800 14px/1.2 Montserrat,sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:background-color .2s}
+  .mfa__btn--b{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .mfa__btn:focus-visible{outline:3px solid #1487f5;outline-offset:3px}
+  @media (hover:hover){.mfa__btn:hover{background:#273044}.mfa__btn--b:hover{background:var(--ink);color:#fff}}
+  .mfa__rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*clamp(28px,3vw,56px))/3);gap:clamp(28px,3vw,56px);margin-top:clamp(28px,3.5vw,60px);padding-bottom:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .mfa__rail::-webkit-scrollbar{display:none}
+  .mfa__avis{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0;padding-top:22px;border-top:3px solid var(--ink);scroll-snap-align:start}
+  .mfa__avis blockquote{padding:0;border:0;color:var(--ink);font:600 clamp(17px,1.35vw,23px)/1.45 Montserrat,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .mfa__photo{width:min(100%,240px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
+  .mfa__qui{display:flex;align-items:baseline;gap:10px;margin-top:auto !important;font:500 14px/1.3 Montserrat,sans-serif;color:var(--muted)}
+  .mfa__qui b{color:var(--ink);font-weight:800;font-size:15px}
+  .mfa__prod{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--muted);font:600 13px/1.3 Montserrat,sans-serif;text-decoration:none}
+  .mfa__prod:hover span{text-decoration:underline;text-underline-offset:3px}
+  .mfa__prod img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+  @media (max-width:999px){.mfa__rail{grid-auto-columns:calc((100% - 28px)/2)}}
+  @media (max-width:699px){.mfa__rail{grid-auto-columns:84%;gap:22px;margin-inline:-16px;padding-inline:16px;scroll-padding:16px}.mfa__btns{width:100%}.mfa__btn{flex:1;padding:0 12px;white-space:nowrap}}
+</style>
+{%- if mode == 'bande' -%}
+<div class="mfa">
+  <div class="mfa__tete">
+    <div>
+      <h2 class="mfa__h">{{ t_h }}</h2>
+      <div class="mfa__moy"><b>{{ moy_txt }}/5</b><small>({{ nb }})</small></div>
+    </div>
+    <div class="mfa__btns"><a class="mfa__btn mfa__btn--b" href="{{ url_avis }}">{{ t_voir }}</a><a class="mfa__btn" href="{{ url_avis }}#mfa-form">{{ t_cta }}</a></div>
+  </div>
+  <div class="mfa__rail" tabindex="0" role="region" aria-label="{{ t_tous }}">{{ liste }}</div>
+</div>
+{%- else -%}
+<style>
+  .shopify-section--main-page{display:none}
+  .mfa--page{max-width:1500px;margin:0 auto}
+  .mfa__mur{columns:2;column-gap:clamp(28px,4vw,72px);margin-top:clamp(28px,3.5vw,60px)}
+  .mfa__mur .mfa__avis{break-inside:avoid;margin-bottom:clamp(32px,3.5vw,56px)}
+  .mfa__vide{margin-top:32px !important;padding-top:22px;border-top:3px solid var(--ink);font:600 clamp(17px,1.35vw,23px)/1.45 Montserrat,sans-serif}
+  .mfa__law{margin-top:16px !important;color:var(--muted);font:500 13.5px/1.5 Montserrat,sans-serif}
+  .mfa__form{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);margin-top:clamp(40px,5vw,88px);padding-top:clamp(32px,4vw,64px);border-top:1.5px solid var(--line);scroll-margin-top:120px}
+  .mfa__form form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+  .mfa__form :is(.w,fieldset,.mfa__btn){grid-column:1/-1}
+  .mfa__form label,.mfa__form legend{display:block;margin:0 0 7px;padding:0;color:var(--ink);font:700 14px/1.3 Montserrat,sans-serif}
+  .mfa__form :is(input[type=text],input[type=email],textarea){display:block;width:100%;margin:0;padding:15px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:500 16px/1.4 Montserrat,sans-serif;-webkit-appearance:none;appearance:none}
+  .mfa__form textarea{min-height:140px;resize:vertical}
+  .mfa__form :is(input,textarea):focus{outline:none;border-color:var(--ink)}
+  .mfa__form fieldset{min-width:0;margin:0;padding:0;border:0}
+  .mfa__choix{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+  .mfa__choix input{position:absolute;width:1px;height:1px;opacity:0}
+  .mfa__form .mfa__choix label{width:46px;height:46px;margin:0;padding:4px;color:#d5dae3;cursor:pointer;transition:color .15s}
+  .mfa__choix svg{display:block;width:100%;height:100%;fill:currentColor}
+  .mfa__form .mfa__choix input:checked ~ label{color:var(--or)}
+  @media (hover:hover){.mfa__form .mfa__choix label:hover,.mfa__form .mfa__choix label:hover ~ label{color:var(--or)}}
+  .mfa__choix input:focus-visible + label{outline:3px solid #1487f5;border-radius:10px}
+  .mfa__ok{display:none;grid-column:1/-1;padding:18px 20px;border-radius:14px;background:var(--ink);color:#fff;font:600 15px/1.5 Montserrat,sans-serif}
+  .mfa__ok.on{display:block}
+  @media (max-width:899px){.mfa__mur{columns:1}.mfa__form{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:499px){.mfa__form form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="mfa mfa--page" id="mfa-page">
+  <div class="mfa__tete">
+    <div>
+      <h1 class="mfa__h">{{ t_h }}</h1>
+      <p class="mfa__i">{{ t_i }}</p>
+      {%- if nb > 0 -%}<div class="mfa__moy"><b>{{ moy_txt }}/5</b><small>({{ nb }})</small></div>{%- endif -%}
+    </div>
+    <a class="mfa__btn" href="#mfa-form">{{ t_cta }}</a>
+  </div>
+  {%- if nb > 0 -%}<div class="mfa__mur">{{ liste }}</div>{%- else -%}<p class="mfa__vide">{{ t_vide }}</p>{%- endif -%}
+  <p class="mfa__law">{{ t_reg }}</p>
+  <div class="mfa__form" id="mfa-form">
+    <div><h2 class="mfa__h">{{ t_f_h }}</h2><p class="mfa__i">{{ t_f_i }}</p></div>
+    <form method="post" action="/contact#mfa-form" accept-charset="UTF-8">
+      <input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="contact[Type]" value="Avis client">
+      <p class="mfa__ok" role="status">{{ t_ok }}</p>
+      <fieldset><legend>{{ t_note }}</legend><div class="mfa__choix">{%- for i in (1..5) reversed -%}<input type="radio" id="mfa-n{{ i }}" name="contact[Note]" value="{{ i }}/5" required><label for="mfa-n{{ i }}" title="{{ i }}/5"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">{{ i }}/5</span>{{ etoile }}</label>{%- endfor -%}</div></fieldset>
+      <div><label for="mfa-nom">{{ t_nom }}</label><input id="mfa-nom" type="text" name="contact[name]" autocomplete="given-name" required></div>
+      <div><label for="mfa-mail">{{ t_mail }}</label><input id="mfa-mail" type="email" name="contact[email]" autocomplete="email" dir="ltr" required></div>
+      <div><label for="mfa-cmd">{{ t_cmd }}</label><input id="mfa-cmd" type="text" name="contact[Commande]" placeholder="1001" required></div>
+      <div><label for="mfa-mai">{{ t_mai }}</label><input id="mfa-mai" type="text" name="contact[Maillot]" required></div>
+      <div class="w"><label for="mfa-txt">{{ t_txt }}</label><textarea id="mfa-txt" name="contact[body]" maxlength="800" required></textarea></div>
+      <p class="mfa__law w" style="margin:0 !important">{{ t_law }}</p>
+      <button class="mfa__btn" type="submit">{{ t_env }}</button>
+    </form>
+  </div>
+</div>
+<script>
+(() => {
+  if (!/[?&]contact_posted=true/.test(location.search)) return;
+  const f = document.getElementById('mfa-form');
+  f.querySelector('.mfa__ok').classList.add('on');
+  setTimeout(() => f.scrollIntoView({ block: 'start' }), 300);
+})();
+</script>
+{%- endif -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "MF – Avis clients",
+  "tag": "section",
+  "class": "mf-avis",
+  "settings": [ { "type": "paragraph", "content": "À mettre une seule fois dans le pied de page. S'affiche sur l'accueil et les fiches produit dès qu'il y a un avis, et toujours sur la page Avis clients." } ],
+  "presets": [ { "name": "MF – Avis clients" } ]
+}
+{% endschema %}
