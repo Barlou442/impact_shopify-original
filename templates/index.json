@@ -576,6 +576,63 @@
         "accordion_background": "#000000",
         "accordion_text_color": "#ffffff"
       }
+    },
+    "mf_clubs_reMJJn": {
+      "type": "mf-clubs",
+      "blocks": {
+        "club_FJrepD": {
+          "type": "club",
+          "settings": {
+            "collection": "real-madrid",
+            "nom": "Real",
+            "image": "shopify://shop_images/feea2622-040b-4cf9-853b-796d9df21498.png",
+            "couleur": "#d9dde6",
+            "couleur2": "#3a3f4a"
+          }
+        },
+        "club_FRwY9H": {
+          "type": "club",
+          "settings": {
+            "collection": "fc-barcelone",
+            "nom": "Barça",
+            "image": "shopify://shop_images/c8824fb3-7576-43d5-b463-c35636bd0173.png",
+            "couleur": "#f2b630",
+            "couleur2": "#7a3a06"
+          }
+        },
+        "club_WDcJgH": {
+          "type": "club",
+          "settings": {
+            "collection": "bayern-munich",
+            "nom": "Bayern",
+            "image": "shopify://shop_images/008d2b78-fe6e-4ab0-ad16-77714e780942.png",
+            "couleur": "#e2284a",
+            "couleur2": "#5c0a1c"
+          }
+        },
+        "club_LFNMer": {
+          "type": "club",
+          "settings": {
+            "collection": "paris-saint-germain",
+            "nom": "PSG",
+            "image": "shopify://shop_images/0df7b352-5436-465e-8ba6-c097d6bb491a.png",
+            "couleur": "#2f6bff",
+            "couleur2": "#0a1a4a"
+          }
+        }
+      },
+      "block_order": [
+        "club_FJrepD",
+        "club_FRwY9H",
+        "club_WDcJgH",
+        "club_LFNMer"
+      ],
+      "name": "MF – Cartes clubs",
+      "settings": {
+        "titre": "",
+        "marge_haut": 40,
+        "marge_bas": 40
+      }
     }
   },
   "order": [
@@ -593,6 +650,7 @@
     "featured_collection_nKEbh9",
     "media-grid",
     "press",
-    "faq"
+    "faq",
+    "mf_clubs_reMJJn"
   ]
 }
