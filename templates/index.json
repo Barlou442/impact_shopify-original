@@ -94,10 +94,12 @@
       "name": "Le vestiaire (roue 3D)",
       "settings": {
         "products": [
+          "mailot-fc-barcelone-special-rose",
           "maillot-france-2026-vert",
           "maillot-bresil-panthere",
           "maillot-real-madrid-rose",
-          "maillot-fc-barcelone-26-27-exterieur"
+          "maillot-fc-barcelone-26-27-exterieur",
+          "maillot-inter-miami-special-gta-6"
         ],
         "collection": "best-sellers",
         "limit": 10,
