@@ -93,32 +93,32 @@
   #mfo-{{ section.id }}{padding:{{ section.settings.marge_haut }}px clamp(16px,3.8vw,96px) {{ section.settings.marge_bas }}px;font-family:Montserrat,sans-serif}
   .mfo__titre{margin:0 0 28px;text-align:center;font:italic 900 clamp(32px,5vw,64px)/1 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#0a0f1a}
   .mfo__rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(14px,1.2vw,28px)}
-  .mfo__carte{--a:#1487f5;--b:#0a56c2;container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:1/1.12;margin:0;padding:0;overflow:hidden;isolation:isolate;border:0;border-radius:clamp(22px,1.6vw,36px);background:linear-gradient(160deg,var(--a),var(--b));color:#fff;text-align:left;text-decoration:none;font-family:inherit;cursor:pointer}
+  .mfo__carte{--a:#e3f5ff;--b:#b4deff;--v:#0a62c9;container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:1/1.12;margin:0;padding:0;overflow:hidden;isolation:isolate;border:0;border-radius:clamp(22px,1.6vw,36px);background:radial-gradient(75% 80% at 0 0,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),linear-gradient(145deg,var(--a),var(--b));color:#0a0f1a;text-align:left;text-decoration:none;font-family:inherit;cursor:pointer}
   .mfo__carte[hidden]{display:none}
   .mfo__carte:focus-visible{outline:3px solid #0a0f1a;outline-offset:3px}
-  .mfo__carte--livraison{--a:#1f92ff;--b:#0a56c2}
-  .mfo__carte--flocage{--a:#ff6a2b;--b:#cf3d08}
-  .mfo__carte--badges{--a:#8467ff;--b:#5130d6}
-  .mfo__carte--noel{--a:#f2375f;--b:#b00d38}
+  .mfo__carte--livraison{--a:#e3f3ff;--b:#acd9ff;--v:#0a5fc4}
+  .mfo__carte--flocage{--a:#fff0e6;--b:#ffcba6;--v:#b83a06}
+  .mfo__carte--badges{--a:#f1ecff;--b:#cfc0ff;--v:#5a38d6}
+  .mfo__carte--noel{--a:#ffe9ee;--b:#ffb9c8;--v:#c01440}
   .mfo__txt{position:absolute;left:7cqw;right:7cqw;top:7.5cqw;display:block}
   .mfo__t{display:block;font:italic 900 11.4cqw/.95 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
   .mfo__carte--noel .mfo__t{font-size:23cqw;line-height:.86;white-space:nowrap}
   .mfo__carte--flocage .mfo__t{font-size:{% if nom contains 'DEIN' or nom contains 'IL TUO' or nom contains 'JOUW' %}8.8{% else %}10.4{% endif %}cqw}
-  .mfo__s{display:block;margin-top:3.2cqw;font:800 max(14px,5.6cqw)/1.2 Montserrat,sans-serif}
-  .mfo__bas{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:inline-flex;align-items:center;gap:2.4cqw;min-height:max(40px,12cqw);padding:0 max(15px,4.8cqw);border-radius:99px;background:#fff;color:#0a0f1a;font:italic 900 max(13px,4.6cqw)/1 Montserrat,sans-serif;white-space:nowrap;transition:background-color .2s,color .2s}
+  .mfo__s{display:block;margin-top:3.2cqw;font:800 max(14px,5.6cqw)/1.2 Montserrat,sans-serif;color:var(--v)}
+  .mfo__bas{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:inline-flex;align-items:center;gap:2.4cqw;min-height:max(40px,12cqw);padding:0 max(15px,4.8cqw);border-radius:99px;background:#0a0f1a;color:#fff;font:italic 900 max(13px,4.6cqw)/1 Montserrat,sans-serif;white-space:nowrap;transition:background-color .2s,color .2s}
   .mfo__bas svg{flex:none;width:1.15em;height:1.15em}
-  .mfo__fl{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:grid;place-items:center;width:max(40px,13cqw);height:max(40px,13cqw);border-radius:50%;background:#fff;color:#0a0f1a;transition:background-color .2s,color .2s}
+  .mfo__fl{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:grid;place-items:center;width:max(40px,13cqw);height:max(40px,13cqw);border-radius:50%;background:#0a0f1a;color:#fff;transition:background-color .2s,color .2s}
   .mfo__fl svg{width:46%;height:46%}
   .mfo__art{position:absolute;right:-6cqw;bottom:-11cqw;z-index:-1;width:80cqw;height:auto;transform-origin:70% 80%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
   .mfo__carte--livraison .mfo__art{width:80cqw;right:-9cqw;bottom:-6cqw}
   .mfo__carte--badges .mfo__art{width:78cqw;height:66cqw;right:-3cqw;bottom:0}
-  .mfo__photos img{position:absolute;width:35cqw;height:35cqw;object-fit:contain;filter:drop-shadow(0 1.6cqw 2.2cqw rgba(20,5,80,.42))}
+  .mfo__photos img{position:absolute;width:35cqw;height:35cqw;object-fit:contain;filter:drop-shadow(0 1.6cqw 2.2cqw rgba(40,20,110,.3))}
   .mfo__photos img:nth-child(1){left:10cqw;top:3cqw;transform:rotate(-9deg)}
   .mfo__photos img:nth-child(2){right:3cqw;top:0;transform:rotate(8deg)}
   .mfo__photos img:nth-child(3){left:14cqw;bottom:-1cqw;transform:rotate(-7deg)}
   .mfo__photos img:nth-child(4){right:2cqw;bottom:0;width:37cqw;height:37cqw;transform:rotate(7deg)}
   .mfo__carte--noel .mfo__art{width:62cqw;right:-6cqw;bottom:-4cqw}
-  @media (hover:hover){.mfo__carte:hover .mfo__art{transform:scale(1.05) rotate(-2deg)}.mfo__carte:hover :is(.mfo__bas,.mfo__fl){background:#0a0f1a;color:#fff}}
+  @media (hover:hover){.mfo__carte:hover .mfo__art{transform:scale(1.05) rotate(-2deg)}.mfo__carte:hover :is(.mfo__bas,.mfo__fl){background:var(--v);color:#fff}}
   @media (max-width:999px){
     #mfo-{{ section.id }}{padding-left:0;padding-right:0}
     .mfo__rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none;padding:0 16px}
@@ -142,10 +142,10 @@
             <rect x="52" y="138" width="196" height="146" rx="14" fill="#fff"/><path d="M52 176h196v18H52z" fill="#8f0a2d" opacity=".12"/>
             <path d="M200 138h34a14 14 0 0 1 14 14v118a14 14 0 0 1-14 14h-34z" fill="#8f0a2d" opacity=".1"/>
             <rect x="38" y="104" width="224" height="56" rx="14" fill="#fff"/>
-            <rect x="130" y="104" width="40" height="180" fill="#ffc9d6"/><rect x="130" y="160" width="40" height="12" fill="#8f0a2d" opacity=".18"/>
-            <path d="M150 104C120 104 78 96 78 66c0-22 26-30 44-14 14 12 24 32 28 52z" fill="#ffc9d6"/><path d="M150 104c30 0 72-8 72-38 0-22-26-30-44-14-14 12-24 32-28 52z" fill="#ffc9d6"/>
-            <path d="M142 98c-20-3-46-12-46-30 0-9 10-12 18-5 12 9 22 22 28 35zM158 98c20-3 46-12 46-30 0-9-10-12-18-5-12 9-22 22-28 35z" fill="#c21645"/>
-            <rect x="134" y="86" width="32" height="30" rx="9" fill="#fff"/>
+            <rect x="130" y="104" width="40" height="180" fill="#f2375f"/><rect x="130" y="160" width="40" height="12" fill="#8f0a2d" opacity=".18"/>
+            <path d="M150 104C120 104 78 96 78 66c0-22 26-30 44-14 14 12 24 32 28 52z" fill="#f2375f"/><path d="M150 104c30 0 72-8 72-38 0-22-26-30-44-14-14 12-24 32-28 52z" fill="#f2375f"/>
+            <path d="M142 98c-20-3-46-12-46-30 0-9 10-12 18-5 12 9 22 22 28 35zM158 98c20-3 46-12 46-30 0-9-10-12-18-5-12 9-22 22-28 35z" fill="#a50f36"/>
+            <rect x="134" y="86" width="32" height="30" rx="9" fill="#d21c49"/>
           </g>
         </svg>
         <span class="mfo__txt"><span class="mfo__t">-10 %</span><span class="mfo__s">{{ n_s }}</span></span>
@@ -156,12 +156,12 @@
       <a class="mfo__carte mfo__carte--livraison" href="{{ lien }}" {{ block.shopify_attributes }}>
         <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
           <path d="M150 92 268 142v104l-118 48L32 246V142z" fill="#fff"/>
-          <path d="M150 190 268 142v104l-118 48z" fill="#bcdcff"/><path d="M150 190 32 142v104l118 48z" fill="#e6f2ff"/>
-          <path d="M32 142l118 48-26 32L4 172z" fill="#fff"/><path d="M268 142l-118 48 26 32 120-50z" fill="#fff"/>
-          <path d="M32 142l118-50 118 50-118 48z" fill="#08408f"/>
+          <path d="M150 190 268 142v104l-118 48z" fill="#1273dd"/><path d="M150 190 32 142v104l118 48z" fill="#2b97ff"/>
+          <path d="M32 142l118 48-26 32L4 172z" fill="#6fb9ff"/><path d="M268 142l-118 48 26 32 120-50z" fill="#4ea6fa"/>
+          <path d="M32 142l118-50 118 50-118 48z" fill="#0a4fa8"/>
           <g><path d="M92 146 104 60l30-18c8 12 34 12 42 0l30 18 6 90-62 26z" fill="#ff6a2b"/><path d="M134 42c8 12 34 12 42 0l8 5c-12 18-46 18-58 0z" fill="#fff"/><path d="M104 60 80 92l16 22zM206 60l24 32-18 24z" fill="#e2500f"/></g>
           <g transform="translate(-30 26)"><path d="M88 128 104 60l30-18c8 12 34 12 42 0l30 18 10 72-66 32z" fill="#0a0f1a"/><path d="M134 42c8 12 34 12 42 0l8 5c-12 18-46 18-58 0z" fill="#fff"/><path d="M104 60 76 90l16 24z" fill="#1d2536"/></g>
-          <path d="M32 142l118 48-26 32L4 172z" fill="#fff"/><path d="M268 142l-118 48 26 32 120-50z" fill="#fff"/><path d="M150 190v104l-118-48v-92l92 68z" fill="#e6f2ff"/><path d="M150 190v104l118-48v-92l-92 68z" fill="#bcdcff"/>
+          <path d="M32 142l118 48-26 32L4 172z" fill="#6fb9ff"/><path d="M268 142l-118 48 26 32 120-50z" fill="#4ea6fa"/><path d="M150 190v104l-118-48v-92l92 68z" fill="#2b97ff"/><path d="M150 190v104l118-48v-92l-92 68z" fill="#1273dd"/>
         </svg>
         <span class="mfo__txt"><span class="mfo__t">{{ l_t }}</span><span class="mfo__s">{{ l_s }}</span></span>
         <span class="mfo__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -170,12 +170,12 @@
       <a class="mfo__carte mfo__carte--flocage" href="{{ lien }}" {{ block.shopify_attributes }}>
         <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
           <g transform="rotate(-7 150 160)">
-            <path d="M104 34 44 62 6 132l44 26 20-28v170h160V130l20 28 44-26-38-70-60-28c-16 18-76 18-92 0z" fill="#fff"/>
+            <path d="M104 34 44 62 6 132l44 26 20-28v170h160V130l20 28 44-26-38-70-60-28c-16 18-76 18-92 0z" fill="#ff6420"/>
             <path d="M104 34c16 18 76 18 92 0l12 6c-20 28-96 28-116 0z" fill="#0a0f1a"/>
             <path d="M6 132l44 26 7-10L12 121zM294 132l-44 26-7-10 45-27z" fill="#0a0f1a"/>
-            <path d="M70 130c6 40 4 110 0 170h22c4-60 2-130-22-170zM230 130c-6 40-4 110 0 170h-22c-4-60-2-130 22-170z" fill="#cf3d08" opacity=".13"/>
-            <text x="150" y="112" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="{% if nom.size > 9 %}19{% else %}23{% endif %}" letter-spacing="1" fill="#0a0f1a">{{ nom }}</text>
-            <text x="150" y="222" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="112" letter-spacing="-5" fill="#0a0f1a">10</text>
+            <path d="M70 130c6 40 4 110 0 170h22c4-60 2-130-22-170zM230 130c-6 40-4 110 0 170h-22c-4-60-2-130 22-170z" fill="#a82f00" opacity=".22"/>
+            <text x="150" y="112" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="{% if nom.size > 9 %}19{% else %}23{% endif %}" letter-spacing="1" fill="#fff">{{ nom }}</text>
+            <text x="150" y="222" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="112" letter-spacing="-5" fill="#fff">10</text>
           </g>
         </svg>
         <span class="mfo__txt"><span class="mfo__t">{{ f_t | replace: "|", "<br>" }}</span><span class="mfo__s">{% if eur %}{{ f_p }}{% else %}{{ f_s }}{% endif %}</span></span>
