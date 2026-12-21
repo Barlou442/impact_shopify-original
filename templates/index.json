@@ -108,6 +108,7 @@
         "mode": "scroll",
         "scroll_length": 350,
         "autoplay": true,
+        "card_size": 400,
         "speed": 2,
         "background": "#ffffff",
         "text_color": "#111111",
