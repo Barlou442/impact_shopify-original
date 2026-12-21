@@ -17,10 +17,10 @@
   #mfc-{{ section.id }}{padding:{{ section.settings.marge_haut }}px 0 {{ section.settings.marge_bas }}px;font-family:Montserrat,sans-serif}
   #mfc-{{ section.id }} .mfc__titre{margin:0 0 28px;text-align:center;font:italic 900 clamp(32px,5vw,64px)/1 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#0a0f1a}
   #mfc-{{ section.id }} .mfc__rail{display:grid;align-items:end;grid-template-columns:repeat({{ section.blocks.size | at_most: 4 | at_least: 1 }},minmax(0,1fr));gap:clamp(14px,1.2vw,28px);margin:0 auto;padding:0 clamp(16px,3.8vw,96px)}
-  .mfc__carte{--c1:#1d4ed8;--c2:#0a0f1a;--haut:9%;position:relative;display:block;aspect-ratio:4/5.4;color:#fff;text-decoration:none;isolation:isolate;container-type:inline-size;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-  .mfc__carte:hover{transform:translateY(-6px)}
+  .mfc__carte{--c1:#1d4ed8;--c2:#0a0f1a;--haut:9%;--r:clamp(22px,7cqw,36px);position:relative;display:block;aspect-ratio:4/5.4;color:#fff;text-decoration:none;isolation:isolate;container-type:inline-size;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  @media (hover:hover){.mfc__carte:hover{transform:translateY(-6px)}.mfc__carte:hover .mfc__img{transform:scale(1.04)}}
   .mfc__carte:focus-visible{outline:3px solid #0a0f1a;outline-offset:4px;border-radius:28px}
-  .mfc__fond{position:absolute;inset:var(--haut) 0 0;z-index:-3;overflow:hidden;border-radius:clamp(22px,7cqw,36px);box-shadow:0 22px 44px -10px color-mix(in srgb,var(--c2) 70%,transparent);
+  .mfc__fond{position:absolute;inset:var(--haut) 0 0;z-index:-3;overflow:hidden;border-radius:var(--r);box-shadow:0 14px 28px -10px color-mix(in srgb,var(--c2) 70%,transparent);
     background:
       radial-gradient(34% 22% at 50% 18%,rgba(255,255,255,.75),rgba(255,255,255,0) 72%),
       radial-gradient(70% 45% at 50% 22%,color-mix(in srgb,var(--c1) 60%,#fff),rgba(255,255,255,0) 70%),
@@ -35,18 +35,18 @@
       radial-gradient(2% 1.5% at 72% 15%,rgba(255,255,255,.9),rgba(255,255,255,0)),
       radial-gradient(2% 1.5% at 30% 6%,rgba(255,255,255,.8),rgba(255,255,255,0))}
   .mfc__fond::after{content:"";position:absolute;inset:0;opacity:.85;mix-blend-mode:overlay;background-size:cover;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='540'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .014' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.8 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
-  .mfc__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2;clip-path:inset(-40% 0 0 0 round 0 0 28px 28px);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-  .mfc__carte:hover .mfc__img{transform:scale(1.035)}
+  .mfc__joueur{position:absolute;inset:0;z-index:-2;clip-path:inset(-40% 0 0 0 round 0 0 var(--r) var(--r))}
+  .mfc__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .mfc__ecu{position:absolute;left:50%;top:42%;width:46%;height:auto;transform:translate(-50%,-50%);z-index:-2;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
-  .mfc__ombre{position:absolute;inset:auto 0 0;height:42%;z-index:-1;border-radius:0 0 28px 28px;background:linear-gradient(to top,color-mix(in srgb,var(--c2) 85%,#000) 0%,rgba(0,0,0,0) 100%);pointer-events:none}
-  .mfc__marque{position:absolute;top:calc(var(--haut) + 5cqw);left:6cqw;font:italic 900 clamp(14px,6.5cqw,34px)/.9 Montserrat,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35);z-index:1}
-  .mfc__marque small{display:block;font-size:.62em;letter-spacing:.06em;margin-left:14px}
+  .mfc__ombre{position:absolute;inset:auto 0 0;height:42%;z-index:-1;border-radius:0 0 var(--r) var(--r);background:linear-gradient(to top,color-mix(in srgb,var(--c2) 85%,#000) 0%,rgba(0,0,0,0) 100%);pointer-events:none}
+  .mfc__marque{position:absolute;top:calc(var(--haut) + 4.5cqw);left:5cqw;font:italic 900 4.1cqw/.9 Montserrat,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35);z-index:1}
+  .mfc__marque small{display:block;font-size:.62em;letter-spacing:.06em;margin-left:.9em}
   .mfc__bas{position:absolute;left:0;right:0;bottom:6cqw;display:grid;justify-items:center;gap:4cqw;padding:0 10px}
   .mfc__nom{margin:0;max-width:100%;font:900 min(26cqw,calc(122cqw / var(--len,4)))/.84 Montserrat,sans-serif;letter-spacing:-.035em;text-transform:uppercase;text-align:center;white-space:nowrap;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.45)}
   .mfc__btn{display:inline-flex;align-items:center;height:clamp(38px,11cqw,58px);padding:0 clamp(20px,6.5cqw,36px);border:2px solid #fff;border-radius:99px;font:900 clamp(12px,3.6cqw,18px)/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.18);transition:background-color .2s,color .2s}
   .mfc__carte:hover .mfc__btn{background:#fff;color:#0a0f1a}
   @media (max-width:999px){
-    #mfc-{{ section.id }} .mfc__rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:16px}
+    #mfc-{{ section.id }} .mfc__rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:24px;padding-bottom:44px;margin-top:-24px;margin-bottom:-28px}
     #mfc-{{ section.id }} .mfc__rail::-webkit-scrollbar{display:none}
     .mfc__carte{flex:0 0 min(72%,320px);scroll-snap-align:center}
   }
@@ -61,7 +61,7 @@
       <a class="mfc__carte" href="{% if col %}{{ col.url }}{% else %}#{% endif %}" style="--c1:{{ block.settings.couleur }};--c2:{{ block.settings.couleur2 }};--len:{{ nom.size | at_least: 3 }}" {{ block.shopify_attributes }}>
         <span class="mfc__fond"></span>
         {%- if block.settings.image -%}
-          {{ block.settings.image | image_url: width: 900 | image_tag: class: 'mfc__img', loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900', alt: nom }}
+          <span class="mfc__joueur">{{ block.settings.image | image_url: width: 900 | image_tag: class: 'mfc__img', loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900', alt: nom }}</span>
         {%- elsif col.metafields.custom.ecusson -%}
           {{ col.metafields.custom.ecusson | image_url: width: 400 | image_tag: class: 'mfc__ecu', loading: 'lazy', alt: nom }}
         {%- endif -%}
