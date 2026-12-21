@@ -1,0 +1,94 @@
+{%- comment -%} Cartes clubs – Maillot Factory {%- endcomment -%}
+{%- liquid
+  case request.locale.iso_code
+    when 'en'
+      assign t_voir = 'Discover'
+    when 'es'
+      assign t_voir = 'Descubrir'
+    when 'de'
+      assign t_voir = 'Entdecken'
+    when 'it'
+      assign t_voir = 'Scopri'
+    else
+      assign t_voir = 'Découvrir'
+  endcase
+-%}
+<style>
+  #mfc-{{ section.id }}{padding:{{ section.settings.marge_haut }}px 0 {{ section.settings.marge_bas }}px;font-family:Montserrat,sans-serif}
+  #mfc-{{ section.id }} .mfc__titre{margin:0 0 28px;text-align:center;font:italic 900 clamp(32px,5vw,64px)/1 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#0a0f1a}
+  #mfc-{{ section.id }} .mfc__rail{display:grid;grid-template-columns:repeat({{ section.blocks.size | at_most: 4 | at_least: 1 }},minmax(0,1fr));gap:20px;max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
+  .mfc__carte{--c1:#1d4ed8;--c2:#0a0f1a;position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:28px;background:radial-gradient(120% 90% at 50% 30%,var(--c1) 0%,var(--c2) 78%);color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 40px rgba(10,15,26,.16);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;container-type:inline-size}
+  .mfc__carte:hover{transform:translateY(-4px);box-shadow:0 26px 50px rgba(10,15,26,.24)}
+  .mfc__carte:focus-visible{outline:3px solid #0a0f1a;outline-offset:3px}
+  .mfc__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:-1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .mfc__carte:hover .mfc__img{transform:scale(1.04)}
+  .mfc__ecu{position:absolute;left:50%;top:38%;width:46%;height:auto;transform:translate(-50%,-50%);z-index:-1;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
+  .mfc__carte::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));z-index:-1;pointer-events:none}
+  .mfc__bas{position:absolute;left:0;right:0;bottom:22px;display:grid;justify-items:center;gap:14px;padding:0 12px}
+  .mfc__nom{margin:0;max-width:100%;font:900 min(24cqw,calc(118cqw / var(--len,4)))/.86 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;text-align:center;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .mfc__btn{display:inline-flex;align-items:center;height:38px;padding:0 20px;border:1.5px solid rgba(255,255,255,.9);border-radius:99px;font:800 12.5px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,15,26,.25);backdrop-filter:blur(4px);transition:background-color .2s,color .2s}
+  .mfc__carte:hover .mfc__btn{background:#fff;color:#0a0f1a}
+  @media (max-width:999px){
+    #mfc-{{ section.id }} .mfc__rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:16px}
+    #mfc-{{ section.id }} .mfc__rail::-webkit-scrollbar{display:none}
+    .mfc__carte{flex:0 0 min(72%,320px);scroll-snap-align:center;border-radius:24px}
+  }
+  @media (prefers-reduced-motion:reduce){.mfc__carte,.mfc__img,.mfc__btn{transition:none}.mfc__carte:hover{transform:none}.mfc__carte:hover .mfc__img{transform:none}}
+</style>
+<div id="mfc-{{ section.id }}">
+  {%- if section.settings.titre != blank -%}<h2 class="mfc__titre">{{ section.settings.titre }}</h2>{%- endif -%}
+  <div class="mfc__rail">
+    {%- for block in section.blocks -%}
+      {%- assign col = block.settings.collection -%}
+      {%- assign nom = block.settings.nom | default: col.title -%}
+      <a class="mfc__carte" href="{% if col %}{{ col.url }}{% else %}#{% endif %}" style="--c1:{{ block.settings.couleur }};--c2:{{ block.settings.couleur2 }};--len:{{ nom.size | at_least: 3 }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}
+          {{ block.settings.image | image_url: width: 900 | image_tag: class: 'mfc__img', loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900', alt: nom }}
+        {%- elsif col.metafields.custom.ecusson -%}
+          {{ col.metafields.custom.ecusson | image_url: width: 400 | image_tag: class: 'mfc__ecu', loading: 'lazy', alt: nom }}
+        {%- endif -%}
+        <div class="mfc__bas">
+          <p class="mfc__nom">{{ nom }}</p>
+          <span class="mfc__btn">{{ t_voir }}</span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "MF – Cartes clubs",
+  "tag": "section",
+  "class": "mf-clubs",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre (laisser vide pour aucun)" },
+    { "type": "range", "id": "marge_haut", "label": "Espace au-dessus", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "marge_bas", "label": "Espace en dessous", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "club",
+      "name": "Club",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection du club" },
+        { "type": "text", "id": "nom", "label": "Nom affiché (ex. REAL)", "info": "Vide = nom de la collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Format portrait 3:4. Sans image, l'écusson de la collection s'affiche." },
+        { "type": "color", "id": "couleur", "label": "Couleur de la lumière", "default": "#1d4ed8" },
+        { "type": "color", "id": "couleur2", "label": "Couleur des bords", "default": "#0a0f1a" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "MF – Cartes clubs",
+      "blocks": [
+        { "type": "club", "settings": { "nom": "Real", "couleur": "#d9dde6", "couleur2": "#3a3f4a" } },
+        { "type": "club", "settings": { "nom": "Barça", "couleur": "#f2b630", "couleur2": "#7a3a06" } },
+        { "type": "club", "settings": { "nom": "Bayern", "couleur": "#e2284a", "couleur2": "#5c0a1c" } },
+        { "type": "club", "settings": { "nom": "PSG", "couleur": "#2f6bff", "couleur2": "#0a1a4a" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
