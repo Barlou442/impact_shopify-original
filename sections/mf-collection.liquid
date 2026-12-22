@@ -323,7 +323,7 @@
   {%- paginate collection.products by 250 -%}
   {%- liquid
     assign page_club = false
-    if groupe or est_nation
+    if groupe or est_nation or collection.handle contains 'saison-'
       assign page_club = true
     endif
     assign ranger = page_club
@@ -685,7 +685,7 @@
      "id": "produits",
      "label": "Articles à mettre en premier",
      "limit": 50,
-     "info": "Mélange tous les clubs : chaque page prend seulement les siens, dans cet ordre. Les shorts passent devant sur la page Shorts seulement. Best-sellers et Nouveautés ne changent pas. Plus de 50 ? Ajoute un 2e bloc."
+     "info": "Mélange tous les clubs : chaque page prend seulement les siens, dans cet ordre. Les shorts passent devant sur la page Shorts seulement. Best-sellers ne change pas. Plus de 50 ? Ajoute un 2e bloc."
     }
    ]
   },
