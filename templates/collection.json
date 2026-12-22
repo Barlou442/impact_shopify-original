@@ -1,1 +1,143 @@
-{"sections":{"banner":{"type":"collection-banner","settings":{}},"main":{"type":"main-collection","settings":{}}},"order":["banner","main"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": true,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "collection_title_size": "h0",
+        "image_size": "auto",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 24,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "filter_layout": "sidebar",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_filter_values_count": true,
+        "open_first_filter_group": false
+      }
+    },
+    "mf_collection_DaHBBG": {
+      "type": "mf-collection",
+      "blocks": {
+        "club_enfant_TznDd8": {
+          "type": "club_enfant",
+          "settings": {}
+        },
+        "club_domicile_LxANqP": {
+          "type": "club_domicile",
+          "settings": {}
+        },
+        "club_exterieur_hWUNpy": {
+          "type": "club_exterieur",
+          "settings": {}
+        },
+        "club_third_rMRPJt": {
+          "type": "club_third",
+          "settings": {}
+        },
+        "club_avantmatch_bxnWwh": {
+          "type": "club_avantmatch",
+          "settings": {}
+        },
+        "club_concept_rXtY9x": {
+          "type": "club_concept",
+          "settings": {}
+        },
+        "club_gardien_bykTLb": {
+          "type": "club_gardien",
+          "settings": {}
+        },
+        "club_manches_pqnGtJ": {
+          "type": "club_manches",
+          "settings": {}
+        },
+        "club_retro_g6tTE8": {
+          "type": "club_retro",
+          "settings": {}
+        },
+        "club_veste_pm4UKJ": {
+          "type": "club_veste",
+          "settings": {}
+        },
+        "pays_veste_Mmthgq": {
+          "type": "pays_veste",
+          "settings": {}
+        },
+        "pays_domicile_JKhLej": {
+          "type": "pays_domicile",
+          "settings": {}
+        },
+        "pays_exterieur_g4JQmb": {
+          "type": "pays_exterieur",
+          "settings": {}
+        },
+        "pays_gardien_Tt73yt": {
+          "type": "pays_gardien",
+          "settings": {}
+        },
+        "pays_concept_rmiBjW": {
+          "type": "pays_concept",
+          "settings": {}
+        },
+        "pays_enfant_nUMKDp": {
+          "type": "pays_enfant",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "club_enfant_TznDd8",
+        "club_domicile_LxANqP",
+        "club_exterieur_hWUNpy",
+        "club_third_rMRPJt",
+        "club_avantmatch_bxnWwh",
+        "club_concept_rXtY9x",
+        "club_gardien_bykTLb",
+        "club_manches_pqnGtJ",
+        "club_retro_g6tTE8",
+        "club_veste_pm4UKJ",
+        "pays_veste_Mmthgq",
+        "pays_domicile_JKhLej",
+        "pays_exterieur_g4JQmb",
+        "pays_gardien_Tt73yt",
+        "pays_concept_rmiBjW",
+        "pays_enfant_nUMKDp"
+      ],
+      "name": "MF – Page collection",
+      "settings": {
+        "saison_avant": false
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main",
+    "mf_collection_DaHBBG"
+  ]
+}
