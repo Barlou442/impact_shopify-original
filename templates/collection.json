@@ -143,18 +143,21 @@
         "noel_FWchkc": {
           "type": "noel",
           "settings": {
+            "image": "shopify://shop_images/carte-noel-boite-grande.webp",
             "code": "NOEL10"
           }
         },
         "livraison_QWk7Lw": {
           "type": "livraison",
           "settings": {
+            "image": "shopify://shop_images/carte-livraison-barca-noir-3.webp",
             "lien": ""
           }
         },
         "flocage_xiKpRn": {
           "type": "flocage",
           "settings": {
+            "image": "shopify://shop_images/carte-flocage-grande.webp",
             "lien": ""
           }
         },
