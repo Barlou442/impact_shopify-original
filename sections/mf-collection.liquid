@@ -2,7 +2,6 @@
 {%- case request.locale.iso_code -%}
   {%- when 'en' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
-    {%- capture t_type -%}Type{%- endcapture -%}
     {%- capture t_version -%}Version{%- endcapture -%}
     {%- capture t_saison -%}Season{%- endcapture -%}
     {%- capture t_club -%}Club or national team{%- endcapture -%}
@@ -13,7 +12,6 @@
     {%- capture t_asc -%}Price: low to high{%- endcapture -%}
     {%- capture t_desc -%}Price: high to low{%- endcapture -%}
     {%- capture t_filtrer -%}Filter{%- endcapture -%}
-    {%- capture t_voir -%}See the full page{%- endcapture -%}
     {%- capture t_plus -%}Show more{%- endcapture -%}
     {%- capture t_vu -%}You’ve seen{%- endcapture -%}
     {%- capture t_sur -%}of{%- endcapture -%}
@@ -21,7 +19,6 @@
     {%- capture t_arts -%}items{%- endcapture -%}
     {%- capture t_effacer -%}Clear all{%- endcapture -%}
     {%- capture t_rien -%}No items match these filters.{%- endcapture -%}
-    {%- capture t_autres -%}Other{%- endcapture -%}
     {%- capture t_fermer -%}Close{%- endcapture -%}
     {%- capture t_resultats -%}See results{%- endcapture -%}
     {%- capture t_vide -%}No items here yet.{%- endcapture -%}
@@ -31,7 +28,6 @@
     {%- assign vers = 'Domicile:Home|Extérieur:Away|Third:Third|Avant-match:Pre-match|Concept:Concept|Gardien:Goalkeeper|Manches longues:Long sleeves|Rétro:Retro' | split: '|' -%}
   {%- when 'es' -%}
     {%- capture t_accueil -%}Inicio{%- endcapture -%}
-    {%- capture t_type -%}Tipo{%- endcapture -%}
     {%- capture t_version -%}Versión{%- endcapture -%}
     {%- capture t_saison -%}Temporada{%- endcapture -%}
     {%- capture t_club -%}Club o selección{%- endcapture -%}
@@ -42,7 +38,6 @@
     {%- capture t_asc -%}Precio ascendente{%- endcapture -%}
     {%- capture t_desc -%}Precio descendente{%- endcapture -%}
     {%- capture t_filtrer -%}Filtrar{%- endcapture -%}
-    {%- capture t_voir -%}Ver toda la página{%- endcapture -%}
     {%- capture t_plus -%}Ver más{%- endcapture -%}
     {%- capture t_vu -%}Has visto{%- endcapture -%}
     {%- capture t_sur -%}de{%- endcapture -%}
@@ -50,7 +45,6 @@
     {%- capture t_arts -%}artículos{%- endcapture -%}
     {%- capture t_effacer -%}Borrar todo{%- endcapture -%}
     {%- capture t_rien -%}No hay artículos con estos filtros.{%- endcapture -%}
-    {%- capture t_autres -%}Otros{%- endcapture -%}
     {%- capture t_fermer -%}Cerrar{%- endcapture -%}
     {%- capture t_resultats -%}Ver resultados{%- endcapture -%}
     {%- capture t_vide -%}Aún no hay artículos aquí.{%- endcapture -%}
@@ -60,7 +54,6 @@
     {%- assign vers = 'Domicile:Local|Extérieur:Visitante|Third:Tercera|Avant-match:Prepartido|Concept:Concepto|Gardien:Portero|Manches longues:Manga larga|Rétro:Retro' | split: '|' -%}
   {%- when 'de' -%}
     {%- capture t_accueil -%}Start{%- endcapture -%}
-    {%- capture t_type -%}Art{%- endcapture -%}
     {%- capture t_version -%}Version{%- endcapture -%}
     {%- capture t_saison -%}Saison{%- endcapture -%}
     {%- capture t_club -%}Verein oder Nationalteam{%- endcapture -%}
@@ -71,7 +64,6 @@
     {%- capture t_asc -%}Preis aufsteigend{%- endcapture -%}
     {%- capture t_desc -%}Preis absteigend{%- endcapture -%}
     {%- capture t_filtrer -%}Filtern{%- endcapture -%}
-    {%- capture t_voir -%}Ganze Seite ansehen{%- endcapture -%}
     {%- capture t_plus -%}Mehr anzeigen{%- endcapture -%}
     {%- capture t_vu -%}Gesehen:{%- endcapture -%}
     {%- capture t_sur -%}von{%- endcapture -%}
@@ -79,7 +71,6 @@
     {%- capture t_arts -%}Artikel{%- endcapture -%}
     {%- capture t_effacer -%}Alles löschen{%- endcapture -%}
     {%- capture t_rien -%}Keine Artikel mit diesen Filtern.{%- endcapture -%}
-    {%- capture t_autres -%}Weitere{%- endcapture -%}
     {%- capture t_fermer -%}Schließen{%- endcapture -%}
     {%- capture t_resultats -%}Ergebnisse ansehen{%- endcapture -%}
     {%- capture t_vide -%}Hier gibt es noch keine Artikel.{%- endcapture -%}
@@ -89,7 +80,6 @@
     {%- assign vers = 'Domicile:Heim|Extérieur:Auswärts|Third:Third|Avant-match:Pre-Match|Concept:Konzept|Gardien:Torwart|Manches longues:Langarm|Rétro:Retro' | split: '|' -%}
   {%- when 'it' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
-    {%- capture t_type -%}Tipo{%- endcapture -%}
     {%- capture t_version -%}Versione{%- endcapture -%}
     {%- capture t_saison -%}Stagione{%- endcapture -%}
     {%- capture t_club -%}Club o nazionale{%- endcapture -%}
@@ -100,7 +90,6 @@
     {%- capture t_asc -%}Prezzo crescente{%- endcapture -%}
     {%- capture t_desc -%}Prezzo decrescente{%- endcapture -%}
     {%- capture t_filtrer -%}Filtra{%- endcapture -%}
-    {%- capture t_voir -%}Vedi tutta la pagina{%- endcapture -%}
     {%- capture t_plus -%}Mostra altri{%- endcapture -%}
     {%- capture t_vu -%}Hai visto{%- endcapture -%}
     {%- capture t_sur -%}di{%- endcapture -%}
@@ -108,7 +97,6 @@
     {%- capture t_arts -%}articoli{%- endcapture -%}
     {%- capture t_effacer -%}Cancella tutto{%- endcapture -%}
     {%- capture t_rien -%}Nessun articolo con questi filtri.{%- endcapture -%}
-    {%- capture t_autres -%}Altri{%- endcapture -%}
     {%- capture t_fermer -%}Chiudi{%- endcapture -%}
     {%- capture t_resultats -%}Vedi risultati{%- endcapture -%}
     {%- capture t_vide -%}Ancora nessun articolo qui.{%- endcapture -%}
@@ -118,7 +106,6 @@
     {%- assign vers = 'Domicile:Casa|Extérieur:Trasferta|Third:Terza|Avant-match:Pre-partita|Concept:Concept|Gardien:Portiere|Manches longues:Maniche lunghe|Rétro:Retro' | split: '|' -%}
   {%- when 'nl' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
-    {%- capture t_type -%}Soort{%- endcapture -%}
     {%- capture t_version -%}Versie{%- endcapture -%}
     {%- capture t_saison -%}Seizoen{%- endcapture -%}
     {%- capture t_club -%}Club of landenteam{%- endcapture -%}
@@ -129,7 +116,6 @@
     {%- capture t_asc -%}Prijs oplopend{%- endcapture -%}
     {%- capture t_desc -%}Prijs aflopend{%- endcapture -%}
     {%- capture t_filtrer -%}Filteren{%- endcapture -%}
-    {%- capture t_voir -%}Bekijk de hele pagina{%- endcapture -%}
     {%- capture t_plus -%}Meer tonen{%- endcapture -%}
     {%- capture t_vu -%}Gezien:{%- endcapture -%}
     {%- capture t_sur -%}van{%- endcapture -%}
@@ -137,7 +123,6 @@
     {%- capture t_arts -%}artikelen{%- endcapture -%}
     {%- capture t_effacer -%}Alles wissen{%- endcapture -%}
     {%- capture t_rien -%}Geen artikelen met deze filters.{%- endcapture -%}
-    {%- capture t_autres -%}Andere{%- endcapture -%}
     {%- capture t_fermer -%}Sluiten{%- endcapture -%}
     {%- capture t_resultats -%}Bekijk resultaten{%- endcapture -%}
     {%- capture t_vide -%}Hier staan nog geen artikelen.{%- endcapture -%}
@@ -147,7 +132,6 @@
     {%- assign vers = 'Domicile:Thuis|Extérieur:Uit|Third:Derde|Avant-match:Pre-match|Concept:Concept|Gardien:Keeper|Manches longues:Lange mouwen|Rétro:Retro' | split: '|' -%}
   {%- else -%}
     {%- capture t_accueil -%}Accueil{%- endcapture -%}
-    {%- capture t_type -%}Type{%- endcapture -%}
     {%- capture t_version -%}Version{%- endcapture -%}
     {%- capture t_saison -%}Saison{%- endcapture -%}
     {%- capture t_club -%}Club ou sélection{%- endcapture -%}
@@ -158,7 +142,6 @@
     {%- capture t_asc -%}Prix croissant{%- endcapture -%}
     {%- capture t_desc -%}Prix décroissant{%- endcapture -%}
     {%- capture t_filtrer -%}Filtrer{%- endcapture -%}
-    {%- capture t_voir -%}Voir toute la page{%- endcapture -%}
     {%- capture t_plus -%}Voir plus{%- endcapture -%}
     {%- capture t_vu -%}Tu as vu{%- endcapture -%}
     {%- capture t_sur -%}sur{%- endcapture -%}
@@ -166,7 +149,6 @@
     {%- capture t_arts -%}articles{%- endcapture -%}
     {%- capture t_effacer -%}Tout effacer{%- endcapture -%}
     {%- capture t_rien -%}Aucun article avec ces filtres.{%- endcapture -%}
-    {%- capture t_autres -%}Autres{%- endcapture -%}
     {%- capture t_fermer -%}Fermer{%- endcapture -%}
     {%- capture t_resultats -%}Voir les résultats{%- endcapture -%}
     {%- capture t_vide -%}Aucun article ici pour l’instant.{%- endcapture -%}
@@ -183,6 +165,7 @@
   assign rayon = nil
   assign carte = '|'
   assign ordre = ''
+  assign url_drapeau = 'https://flagcdn.com/'
   for l1 in menu.links
     for l2 in l1.links
       if l2.links.size > 0
@@ -332,7 +315,7 @@
         endif
       endfor
     -%}
-    {%- if ecu != blank or code != '' or ca != '' -%}<span class="mfk__ins" aria-hidden="true">{%- if ecu != blank -%}<img class="ecu" src="{{ ecu.preview_image | image_url: width: 200 }}" alt="">{%- elsif code != '' -%}<img src="https://flagcdn.com/w160/{{ code }}.png" alt="">{%- else -%}<i style="--a:{{ ca }};--b:{{ cb }}"></i>{%- endif -%}</span>{%- endif -%}
+    {%- if ecu != blank or code != '' or ca != '' -%}<span class="mfk__ins" aria-hidden="true">{%- if ecu != blank -%}<img class="ecu" src="{{ ecu.preview_image | image_url: width: 200 }}" alt="" width="200" height="200">{%- elsif code != '' -%}<img src="{{ url_drapeau }}w160/{{ code }}.png" alt="" width="160" height="107">{%- else -%}<i style="--a:{{ ca }};--b:{{ cb }}"></i>{%- endif -%}</span>{%- endif -%}
     <h1>{{ collection.title }}</h1>
   </div>
   {%- paginate collection.products by 250 -%}
@@ -413,7 +396,7 @@
                 endif
               endfor
             -%}
-            <a href="{{ g.url }}"{% if h == collection.handle %} aria-current="page"{% endif %}><span class="mfk__ins" aria-hidden="true">{%- if e2 != blank -%}<img class="ecu" src="{{ e2.preview_image | image_url: width: 80 }}" alt="" loading="lazy">{%- elsif code != '' -%}<img src="https://flagcdn.com/w80/{{ code }}.png" alt="" loading="lazy">{%- elsif ca != '' -%}<i style="--a:{{ ca }};--b:{{ cb }}"></i>{%- endif -%}</span><span>{{ g.title }}</span></a>
+            <a href="{{ g.url }}"{% if h == collection.handle %} aria-current="page"{% endif %}><span class="mfk__ins" aria-hidden="true">{%- if e2 != blank -%}<img class="ecu" src="{{ e2.preview_image | image_url: width: 80 }}" alt="" width="80" height="80" loading="lazy">{%- elsif code != '' -%}<img src="{{ url_drapeau }}w80/{{ code }}.png" alt="" width="80" height="53" loading="lazy">{%- elsif ca != '' -%}<i style="--a:{{ ca }};--b:{{ cb }}"></i>{%- endif -%}</span><span>{{ g.title }}</span></a>
           {%- endfor -%}
           </div>
         </div>
