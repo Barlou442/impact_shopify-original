@@ -25,6 +25,7 @@
     {%- capture t_vieux -%}Past seasons{%- endcapture -%}
     {%- capture t_enfant -%}Kids{%- endcapture -%}
     {%- capture t_veste -%}Jacket{%- endcapture -%}
+    {%- capture t_aussi -%}You’ll also like{%- endcapture -%}
     {%- assign vers = 'Domicile:Home|Extérieur:Away|Third:Third|Avant-match:Pre-match|Concept:Concept|Gardien:Goalkeeper|Manches longues:Long sleeves|Rétro:Retro' | split: '|' -%}
   {%- when 'es' -%}
     {%- capture t_accueil -%}Inicio{%- endcapture -%}
@@ -51,6 +52,7 @@
     {%- capture t_vieux -%}Temporadas anteriores{%- endcapture -%}
     {%- capture t_enfant -%}Niños{%- endcapture -%}
     {%- capture t_veste -%}Chaqueta{%- endcapture -%}
+    {%- capture t_aussi -%}También te gustará{%- endcapture -%}
     {%- assign vers = 'Domicile:Local|Extérieur:Visitante|Third:Tercera|Avant-match:Prepartido|Concept:Concepto|Gardien:Portero|Manches longues:Manga larga|Rétro:Retro' | split: '|' -%}
   {%- when 'de' -%}
     {%- capture t_accueil -%}Start{%- endcapture -%}
@@ -77,6 +79,7 @@
     {%- capture t_vieux -%}Frühere Saisons{%- endcapture -%}
     {%- capture t_enfant -%}Kinder{%- endcapture -%}
     {%- capture t_veste -%}Jacke{%- endcapture -%}
+    {%- capture t_aussi -%}Das gefällt dir auch{%- endcapture -%}
     {%- assign vers = 'Domicile:Heim|Extérieur:Auswärts|Third:Third|Avant-match:Pre-Match|Concept:Konzept|Gardien:Torwart|Manches longues:Langarm|Rétro:Retro' | split: '|' -%}
   {%- when 'it' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
@@ -103,6 +106,7 @@
     {%- capture t_vieux -%}Stagioni passate{%- endcapture -%}
     {%- capture t_enfant -%}Bambino{%- endcapture -%}
     {%- capture t_veste -%}Giacca{%- endcapture -%}
+    {%- capture t_aussi -%}Ti piacerà anche{%- endcapture -%}
     {%- assign vers = 'Domicile:Casa|Extérieur:Trasferta|Third:Terza|Avant-match:Pre-partita|Concept:Concept|Gardien:Portiere|Manches longues:Maniche lunghe|Rétro:Retro' | split: '|' -%}
   {%- when 'nl' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
@@ -129,6 +133,7 @@
     {%- capture t_vieux -%}Eerdere seizoenen{%- endcapture -%}
     {%- capture t_enfant -%}Kinderen{%- endcapture -%}
     {%- capture t_veste -%}Jas{%- endcapture -%}
+    {%- capture t_aussi -%}Dit vind je ook leuk{%- endcapture -%}
     {%- assign vers = 'Domicile:Thuis|Extérieur:Uit|Third:Derde|Avant-match:Pre-match|Concept:Concept|Gardien:Keeper|Manches longues:Lange mouwen|Rétro:Retro' | split: '|' -%}
   {%- else -%}
     {%- capture t_accueil -%}Accueil{%- endcapture -%}
@@ -155,6 +160,7 @@
     {%- capture t_vieux -%}Anciennes saisons{%- endcapture -%}
     {%- capture t_enfant -%}Enfant{%- endcapture -%}
     {%- capture t_veste -%}Veste{%- endcapture -%}
+    {%- capture t_aussi -%}Tu vas aussi aimer{%- endcapture -%}
     {%- assign vers = '' | split: '|' -%}
 {%- endcase -%}
 {%- liquid
@@ -264,6 +270,8 @@
   .mfk__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:800 14px/1.2 Montserrat,sans-serif}
   .mfk__suite{margin-top:clamp(32px,4vw,64px);text-align:center}
   .mfk__suite p{margin-bottom:14px;color:var(--muted);font:500 14px/1.4 Montserrat,sans-serif}
+  .mfk__aussi{margin-top:clamp(36px,3.4vw,64px);padding-top:clamp(26px,2.4vw,44px);border-top:1.5px solid var(--line)}
+  .mfk .mfk__aussi h2{margin-bottom:clamp(16px,1.4vw,26px);color:var(--ink);font:italic 900 clamp(21px,1.7vw,32px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
   .mfk__sh,.mfk__sb,.mfk__barre,.mfk__voile{display:none}
   @media (max-width:1249px){.mfk__grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:999px){
@@ -366,6 +374,43 @@
     {%- endfor -%}
   {%- endcapture -%}
   {%- endpaginate -%}
+  {%- capture aussi -%}
+    {%- liquid
+      assign pris = 0
+      assign vus = '|'
+      for p in collection.products
+        assign vus = vus | append: p.handle | append: '|'
+      endfor
+      if section.settings.aussi and collection.products_count < 8 and collection.handle != 'best-sellers'
+        assign sources = ''
+        for g in groupe.links
+          if g.object.handle != collection.handle and g.object.products_count > 0
+            assign sources = sources | append: g.object.handle | append: ','
+          endif
+        endfor
+        assign sources = sources | append: 'best-sellers,all' | split: ','
+      endif
+    -%}
+    {%- for h in sources -%}
+      {%- for p in collections[h].products limit: 12 -%}
+        {%- assign cle = '|' | append: p.handle | append: '|' -%}
+        {%- if pris < 4 -%}
+          {%- unless vus contains cle -%}
+          {%- assign pris = pris | plus: 1 -%}
+          {%- assign vus = vus | append: p.handle | append: '|' -%}
+      <a class="mfk__p" href="{{ p.url }}">
+        <span class="mfk__img">
+          {%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 600 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="600" height="600" loading="lazy">{%- endif -%}
+          {%- if p.images[1] -%}<img src="{{ p.images[1] | image_url: width: 600 }}" alt="" width="600" height="600" loading="lazy">{%- endif -%}
+        </span>
+        <span class="mfk__nom">{{ p.title }}</span>
+        <span class="mfk__prix">{{ p.price | money }}{% if p.compare_at_price > p.price %} <s>{{ p.compare_at_price | money }}</s>{% endif %}</span>
+      </a>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
   <div class="mfk__voile" data-fermer></div>
   <div class="mfk__corps">
     <aside class="mfk__cote" aria-label="{{ t_filtrer }}">
@@ -411,6 +456,9 @@
       <div class="mfk__rien" data-rien hidden><p>{% if collection.products_count == 0 %}{{ t_vide }}{% else %}{{ t_rien }}{% endif %}</p>{% if collection.products_count > 0 %}<button type="button" class="mfk__btn" data-raz>{{ t_effacer }}</button>{% endif %}</div>
       <div class="mfk__suite" data-suite hidden><p>{{ t_vu }} <span data-vu></span> {{ t_sur }} <span data-n></span></p><button type="button" class="mfk__btn" data-plus>{{ t_plus }}</button></div>
       <div class="mfk__barre"><button type="button" data-ouvrir><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>{{ t_filtrer }}<b data-actifs hidden></b></button><select data-tri aria-label="{{ t_trier }}"><option value="">{{ t_trier }}</option><option value="new">{{ t_new }}</option><option value="asc">{{ t_asc }}</option><option value="desc">{{ t_desc }}</option></select></div>
+      {%- if pris > 0 %}
+      <div class="mfk__aussi"><h2>{{ t_aussi }}</h2><div class="mfk__grille">{{ aussi }}</div></div>
+      {%- endif %}
     </div>
   </div>
 </div>
@@ -427,7 +475,7 @@
   if (!cles.length) cles = {% if est_nation %}['veste', 'domicile', 'exterieur', 'gardien', 'concept', 'enfant']{% else %}Object.keys(CLES){% endif %};
   const ORDRE = cles.map(x => NOM[CLES[x]] || CLES[x]);
   const G = [['club', {{ t_club | json }}], {% if section.settings.saison_avant %}['saison', {{ t_saison | json }}], ['version', {{ t_version | json }}]{% else %}['version', {{ t_version | json }}], ['saison', {{ t_saison | json }}]{% endif %}];
-  const P = $$('.mfk__p').map((el, i) => ({ el, i, prix: +el.dataset.prix, date: +el.dataset.date, v: Object.fromEntries(G.map(([k]) => [k, (el.dataset[k] || '').split('|').map(x => x.trim()).filter(Boolean)])) }));
+  const P = $$('[data-grille] .mfk__p').map((el, i) => ({ el, i, prix: +el.dataset.prix, date: +el.dataset.date, v: Object.fromEntries(G.map(([k]) => [k, (el.dataset[k] || '').split('|').map(x => x.trim()).filter(Boolean)])) }));
   const choix = Object.fromEntries(G.map(([k]) => [k, new Set()]));
   let tri = '', max = PAS;
   // les saisons d’avant l’an dernier vont ensemble dans « Anciennes saisons »
@@ -512,6 +560,13 @@
    "id": "saison_avant",
    "label": "Mettre Saison au-dessus de Version",
    "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "aussi",
+   "label": "Afficher « Tu vas aussi aimer »",
+   "info": "Seulement sur les pages avec moins de 8 articles.",
+   "default": true
   }
  ],
  "blocks": [
