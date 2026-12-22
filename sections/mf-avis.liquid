@@ -1,25 +1,51 @@
-{%- comment -%} Avis clients – Maillot Factory. À mettre une fois dans le pied de page : accueil, fiches produit et page « Avis clients ». Les avis viennent de Contenu > Métaobjets > Avis client. {%- endcomment -%}
+{%- comment -%} Avis clients – Maillot Factory. Pied de page : fiches produit et page « Avis clients ». Accueil : ajouter la même section où tu veux. Les avis viennent de Contenu > Métaobjets > Avis client. {%- endcomment -%}
 {%- liquid
   assign mode = ''
-  if request.page_type == 'index' or request.page_type == 'product'
-    assign mode = 'bande'
+  if request.page_type == 'index' and section.location != 'footer'
+    assign mode = 'accueil'
+  elsif request.page_type == 'product'
+    assign mode = 'fiche'
   elsif request.page_type == 'page' and page.handle == 'avis'
     assign mode = 'page'
   endif
+-%}
+{%- if mode == '' -%}
+<style>#shopify-section-{{ section.id }}{display:none}</style>
+{%- else -%}
+{%- paginate metaobjects.avis_client.values by 250 -%}
+{%- liquid
   assign nb = 0
   assign total = 0
-  if mode != ''
-    for a in metaobjects.avis_client.values
+  assign notes = ''
+  for a in metaobjects.avis_client.values
+    assign garde = true
+    if mode == 'fiche'
+      assign p = a.maillot.value
+      if p == blank or p.handle != product.handle
+        assign garde = false
+      endif
+    endif
+    if garde
       assign nb = nb | plus: 1
       assign n = a.note.value | plus: 0
       assign total = total | plus: n
-    endfor
+      assign notes = notes | append: n | append: ','
+    endif
+  endfor
+  assign exemple = false
+  if mode == 'accueil' and nb == 0 and request.design_mode
+    assign exemple = true
   endif
-  if mode == 'bande' and nb == 0
-    assign mode = ''
+  assign visible = true
+  if nb == 0 and mode != 'page' and exemple == false
+    assign visible = false
+  endif
+  assign maxi = 250
+  if mode == 'accueil'
+    assign maxi = section.settings.maxi
   endif
 -%}
-{%- if mode == '' -%}
+{%- if visible == false -%}
 <style>#shopify-section-{{ section.id }}{display:none}</style>
 {%- else -%}
 {%- case request.locale.iso_code -%}
@@ -42,6 +68,12 @@
     {%- capture t_ok -%}Thank you! Your review has been sent. We check your order, then publish it.{%- endcapture -%}
     {%- capture t_law -%}Your first name and review will be shown on the site. Your email and order number stay private.{%- endcapture -%}
     {%- capture t_reg -%}Every review is checked against the order number before it is published.{%- endcapture -%}
+    {%- capture t_lire -%}Play the video{%- endcapture -%}
+    {%- capture t_agr -%}Enlarge the photo{%- endcapture -%}
+    {%- capture t_fer -%}Close{%- endcapture -%}
+    {%- capture t_prec -%}Previous{%- endcapture -%}
+    {%- capture t_suiv -%}Next{%- endcapture -%}
+    {%- capture t_hint -%}Got a photo or video of your shirt? Send it to <a href="mailto:contact@maillotfactory.fr" style="color:inherit">contact@maillotfactory.fr</a> with your order number and we’ll add it to your review.{%- endcapture -%}
   {%- when 'es' -%}
     {%- capture t_h -%}Vuestras <span>opiniones</span>{%- endcapture -%}
     {%- capture t_i -%}De clientes que ya recibieron su camiseta.{%- endcapture -%}
@@ -61,6 +93,12 @@
     {%- capture t_ok -%}¡Gracias! Tu opinión se ha enviado. Comprobamos tu pedido y la publicamos.{%- endcapture -%}
     {%- capture t_law -%}Tu nombre y tu opinión aparecerán en la web. Tu e-mail y tu número de pedido son privados.{%- endcapture -%}
     {%- capture t_reg -%}Cada opinión se comprueba con el número de pedido antes de publicarse.{%- endcapture -%}
+    {%- capture t_lire -%}Ver el vídeo{%- endcapture -%}
+    {%- capture t_agr -%}Ampliar la foto{%- endcapture -%}
+    {%- capture t_fer -%}Cerrar{%- endcapture -%}
+    {%- capture t_prec -%}Anterior{%- endcapture -%}
+    {%- capture t_suiv -%}Siguiente{%- endcapture -%}
+    {%- capture t_hint -%}¿Tienes una foto o un vídeo de tu camiseta? Envíalo a <a href="mailto:contact@maillotfactory.fr" style="color:inherit">contact@maillotfactory.fr</a> con tu número de pedido y lo añadimos a tu opinión.{%- endcapture -%}
   {%- when 'de' -%}
     {%- capture t_h -%}Eure <span>Bewertungen</span>{%- endcapture -%}
     {%- capture t_i -%}Von Kunden, die ihr Trikot erhalten haben.{%- endcapture -%}
@@ -80,6 +118,12 @@
     {%- capture t_ok -%}Danke! Deine Bewertung wurde gesendet. Wir prüfen deine Bestellung und veröffentlichen sie dann.{%- endcapture -%}
     {%- capture t_law -%}Dein Vorname und deine Bewertung erscheinen auf der Seite. E-Mail und Bestellnummer bleiben privat.{%- endcapture -%}
     {%- capture t_reg -%}Jede Bewertung wird vor der Veröffentlichung mit der Bestellnummer geprüft.{%- endcapture -%}
+    {%- capture t_lire -%}Video abspielen{%- endcapture -%}
+    {%- capture t_agr -%}Foto vergrößern{%- endcapture -%}
+    {%- capture t_fer -%}Schließen{%- endcapture -%}
+    {%- capture t_prec -%}Zurück{%- endcapture -%}
+    {%- capture t_suiv -%}Weiter{%- endcapture -%}
+    {%- capture t_hint -%}Hast du ein Foto oder Video von deinem Trikot? Schick es mit deiner Bestellnummer an <a href="mailto:contact@maillotfactory.fr" style="color:inherit">contact@maillotfactory.fr</a> und wir fügen es deiner Bewertung hinzu.{%- endcapture -%}
   {%- when 'it' -%}
     {%- capture t_h -%}Le vostre <span>recensioni</span>{%- endcapture -%}
     {%- capture t_i -%}Da clienti che hanno ricevuto la loro maglia.{%- endcapture -%}
@@ -99,6 +143,12 @@
     {%- capture t_ok -%}Grazie! La tua recensione è stata inviata. Verifichiamo l’ordine e poi la pubblichiamo.{%- endcapture -%}
     {%- capture t_law -%}Il tuo nome e la recensione saranno visibili sul sito. E-mail e numero d’ordine restano privati.{%- endcapture -%}
     {%- capture t_reg -%}Ogni recensione viene verificata con il numero d’ordine prima della pubblicazione.{%- endcapture -%}
+    {%- capture t_lire -%}Guarda il video{%- endcapture -%}
+    {%- capture t_agr -%}Ingrandisci la foto{%- endcapture -%}
+    {%- capture t_fer -%}Chiudi{%- endcapture -%}
+    {%- capture t_prec -%}Precedente{%- endcapture -%}
+    {%- capture t_suiv -%}Successivo{%- endcapture -%}
+    {%- capture t_hint -%}Hai una foto o un video della tua maglia? Invialo a <a href="mailto:contact@maillotfactory.fr" style="color:inherit">contact@maillotfactory.fr</a> con il numero d’ordine e lo aggiungiamo alla tua recensione.{%- endcapture -%}
   {%- when 'nl' -%}
     {%- capture t_h -%}Jullie <span>reviews</span>{%- endcapture -%}
     {%- capture t_i -%}Van klanten die hun shirt hebben ontvangen.{%- endcapture -%}
@@ -118,6 +168,12 @@
     {%- capture t_ok -%}Bedankt! Je review is verzonden. We controleren je bestelling en plaatsen hem daarna.{%- endcapture -%}
     {%- capture t_law -%}Je voornaam en review komen op de site. Je e-mail en bestelnummer blijven privé.{%- endcapture -%}
     {%- capture t_reg -%}Elke review wordt vóór plaatsing gecontroleerd met het bestelnummer.{%- endcapture -%}
+    {%- capture t_lire -%}Video afspelen{%- endcapture -%}
+    {%- capture t_agr -%}Foto vergroten{%- endcapture -%}
+    {%- capture t_fer -%}Sluiten{%- endcapture -%}
+    {%- capture t_prec -%}Vorige{%- endcapture -%}
+    {%- capture t_suiv -%}Volgende{%- endcapture -%}
+    {%- capture t_hint -%}Heb je een foto of video van je shirt? Stuur die met je bestelnummer naar <a href="mailto:contact@maillotfactory.fr" style="color:inherit">contact@maillotfactory.fr</a> en we voegen hem toe aan je review.{%- endcapture -%}
   {%- else -%}
     {%- capture t_h -%}Vos <span>avis</span>{%- endcapture -%}
     {%- capture t_i -%}Des clients qui ont reçu leur maillot.{%- endcapture -%}
@@ -137,9 +193,16 @@
     {%- capture t_ok -%}Merci ! Ton avis est bien envoyé. On vérifie ta commande, puis on le publie.{%- endcapture -%}
     {%- capture t_law -%}Ton prénom et ton avis seront affichés sur le site. Ton e-mail et ton numéro de commande restent privés.{%- endcapture -%}
     {%- capture t_reg -%}Chaque avis est vérifié avec le numéro de commande avant d’être publié.{%- endcapture -%}
+    {%- capture t_lire -%}Lire la vidéo{%- endcapture -%}
+    {%- capture t_agr -%}Agrandir la photo{%- endcapture -%}
+    {%- capture t_fer -%}Fermer{%- endcapture -%}
+    {%- capture t_prec -%}Précédent{%- endcapture -%}
+    {%- capture t_suiv -%}Suivant{%- endcapture -%}
+    {%- capture t_hint -%}Tu as une photo ou une vidéo de ton maillot ? Envoie-la à <a href="mailto:contact@maillotfactory.fr" style="color:inherit">contact@maillotfactory.fr</a> avec ton numéro de commande et on l’ajoute à ton avis.{%- endcapture -%}
 {%- endcase -%}
 {%- liquid
   assign url_avis = pages['avis'].url
+  assign moy_txt = ''
   if nb > 0
     assign moy = total | times: 1.0 | divided_by: nb | round: 1
     assign moy_txt = moy | append: ''
@@ -149,32 +212,67 @@
   endif
 -%}
 {%- capture etoile -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1l1.3-7L1.8 9.2l7.1-.9z"/></svg>{%- endcapture -%}
+{%- capture lecture -%}<span class="mfa__lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.800a.8.8 0 0 0 0-1.4L9.2 4.500a.8.8 0 0 0-1.2.7z"/></svg></span>{%- endcapture -%}
+{%- assign fait = 0 -%}
 {%- capture liste -%}
   {%- for tour in (1..2) -%}
   {%- for a in metaobjects.avis_client.values -%}
     {%- liquid
       assign p = a.maillot.value
-      assign ici = false
-      if request.page_type == 'product' and p.handle == product.handle
-        assign ici = true
+      if mode == 'fiche'
+        if p == blank or p.handle != product.handle
+          continue
+        endif
       endif
-      if tour == 1 and ici == false
+      assign vid = a.video.value
+      assign pho = a.photo.value
+      assign vis = pho
+      if pho == blank and vid != blank
+        assign vis = vid.preview_image
+      endif
+      if tour == 1 and vis == blank
         continue
       endif
-      if tour == 2 and ici
+      if tour == 2 and vis != blank
         continue
       endif
+      if fait >= maxi
+        break
+      endif
+      assign fait = fait | plus: 1
       assign n = a.note.value | plus: 0
     -%}
+    {%- capture et -%}<span class="mfa__et" role="img" aria-label="{{ n }}/5">{%- for i in (1..5) -%}<i{% if i <= n %} class="on"{% endif %}>{{ etoile }}</i>{%- endfor -%}</span>{%- endcapture -%}
+    {%- if mode == 'accueil' -%}
+    <button type="button" class="mfa__c{% if vis != blank %} mfa__c--img{% endif %}" data-ouvrir>
+      {%- if vis != blank -%}<img src="{{ vis | image_url: width: 700 }}" alt="" width="700" height="980" loading="lazy">{%- endif -%}
+      {%- if vid != blank -%}{{ lecture }}{%- endif -%}
+      <span class="mfa__bas">{{ et }}<span class="mfa__mot">{{ a.texte.value | escape }}</span><span class="mfa__sig"><b>{{ a.prenom.value | escape }}</b>{%- if p -%}<span>{{ p.title }}</span>{%- endif -%}</span></span>
+    </button>
+    {%- else -%}
     <article class="mfa__avis">
-      <div class="mfa__et" role="img" aria-label="{{ n }}/5">{%- for i in (1..5) -%}<i{% if i <= n %} class="on"{% endif %}>{{ etoile }}</i>{%- endfor -%}</div>
+      {{ et }}
       <blockquote>{{ a.texte.value | escape | newline_to_br }}</blockquote>
-      {%- if a.photo.value -%}<img class="mfa__photo" src="{{ a.photo.value | image_url: width: 480 }}" alt="" width="240" height="240" loading="lazy">{%- endif -%}
+      {%- if vis != blank -%}<button type="button" class="mfa__vig" data-ouvrir aria-label="{% if vid != blank %}{{ t_lire }}{% else %}{{ t_agr }}{% endif %}"><img src="{{ vis | image_url: width: 480 }}" alt="" width="240" height="300" loading="lazy">{%- if vid != blank -%}{{ lecture }}{%- endif -%}</button>{%- endif -%}
       <p class="mfa__qui"><b>{{ a.prenom.value | escape }}</b>{%- if a.date.value -%}<time>{{ a.date.value | date: '%d.%m.%Y' }}</time>{%- endif -%}</p>
-      {%- if p -%}<a class="mfa__prod" href="{{ p.url }}">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 96 }}" alt="" width="40" height="40" loading="lazy">{%- endif -%}<span>{{ p.title }}</span></a>{%- endif -%}
+      {%- if p and mode == 'page' -%}<a class="mfa__prod" href="{{ p.url }}">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 96 }}" alt="" width="40" height="40" loading="lazy">{%- endif -%}<span>{{ p.title }}</span></a>{%- endif -%}
     </article>
+    {%- endif -%}
+    {%- if mode == 'accueil' or vis != blank -%}
+    <template data-fiche>
+      {%- if vid != blank -%}<div class="mfa__media"><video controls playsinline preload="metadata"{% if vis != blank %} poster="{{ vis | image_url: width: 1000 }}"{% endif %}>{%- for so in vid.sources -%}{%- if so.mime_type == 'video/mp4' -%}<source src="{{ so.url }}" type="video/mp4">{%- endif -%}{%- endfor -%}</video></div>
+      {%- elsif vis != blank -%}<div class="mfa__media"><img src="{{ vis | image_url: width: 1200 }}" alt="" width="1200" height="1200"></div>{%- endif -%}
+      <div class="mfa__dit">{{ et }}<p class="mfa__txt">{{ a.texte.value | escape | newline_to_br }}</p><p class="mfa__qui"><b>{{ a.prenom.value | escape }}</b>{%- if a.date.value -%}<time>{{ a.date.value | date: '%d.%m.%Y' }}</time>{%- endif -%}</p>
+      {%- if p and mode != 'fiche' -%}<a class="mfa__prod" href="{{ p.url }}">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 120 }}" alt="" width="56" height="56">{%- endif -%}<span>{{ p.title }}</span></a>{%- endif -%}</div>
+    </template>
+    {%- endif -%}
   {%- endfor -%}
   {%- endfor -%}
+  {%- if exemple -%}
+    {%- for i in (1..4) -%}
+    <button type="button" class="mfa__c"><span class="mfa__bas"><span class="mfa__et">{%- for k in (1..5) -%}<i class="on">{{ etoile }}</i>{%- endfor -%}</span><span class="mfa__mot">Exemple. Toi seul vois ces cartes, dans l’éditeur. Elles laisseront la place à tes vrais avis.</span><span class="mfa__sig"><b>Exemple {{ i }}</b></span></span></button>
+    {%- endfor -%}
+  {%- endif -%}
 {%- endcapture -%}
 <style>
   .mfa{--ink:#0a0f1a;--muted:#5b6474;--line:#dfe3ea;--or:#ff6a2b;padding:clamp(32px,4.5vw,80px) clamp(16px,3.8vw,96px);font-family:Montserrat,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -196,36 +294,129 @@
   .mfa__btn--b{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
   .mfa__btn:focus-visible{outline:3px solid #1487f5;outline-offset:3px}
   @media (hover:hover){.mfa__btn:hover{background:#273044}.mfa__btn--b:hover{background:var(--ink);color:#fff}}
-  .mfa__rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*clamp(28px,3vw,56px))/3);gap:clamp(28px,3vw,56px);margin-top:clamp(28px,3.5vw,60px);padding-bottom:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .mfa__rail::-webkit-scrollbar{display:none}
-  .mfa__avis{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0;padding-top:22px;border-top:3px solid var(--ink);scroll-snap-align:start}
-  .mfa__avis blockquote{padding:0;border:0;color:var(--ink);font:600 clamp(17px,1.35vw,23px)/1.45 Montserrat,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
-  .mfa__photo{width:min(100%,240px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
-  .mfa__qui{display:flex;align-items:baseline;gap:10px;margin-top:auto !important;font:500 14px/1.3 Montserrat,sans-serif;color:var(--muted)}
+  .mfa button{font-family:inherit;cursor:pointer}
+  .mfa :is(a,button):focus-visible{outline:3px solid #0d66d9;outline-offset:3px}
+  .mfa__lire{position:absolute;z-index:1;left:50%;top:50%;display:grid;place-items:center;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#fff;color:var(--ink);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+  .mfa__lire svg{width:28px;height:28px;margin-left:3px}
+  .mfa__qui{display:flex;align-items:baseline;gap:10px;font:500 14px/1.3 Montserrat,sans-serif;color:var(--muted)}
   .mfa__qui b{color:var(--ink);font-weight:800;font-size:15px}
-  .mfa__prod{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--muted);font:600 13px/1.3 Montserrat,sans-serif;text-decoration:none}
+  .mfa__prod{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);font:600 14px/1.3 Montserrat,sans-serif;text-decoration:none}
   .mfa__prod:hover span{text-decoration:underline;text-underline-offset:3px}
-  .mfa__prod img{width:40px;height:40px;border-radius:10px;object-fit:cover}
-  @media (max-width:999px){.mfa__rail{grid-auto-columns:calc((100% - 28px)/2)}}
-  @media (max-width:699px){.mfa__rail{grid-auto-columns:84%;gap:22px;margin-inline:-16px;padding-inline:16px;scroll-padding:16px}.mfa__btns{width:100%}.mfa__btn{flex:1;padding:0 12px;white-space:nowrap}}
+  .mfa__prod img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+  /* fenêtre d’un avis */
+  .mfa__fen{width:min(1000px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:26px;overflow:hidden;background:#fff;color:var(--ink)}
+  .mfa__fen::backdrop{background:rgba(10,15,26,.72)}
+  .mfa__fen[open]{animation:mfa-o .28s cubic-bezier(.2,.7,.2,1)}
+  @keyframes mfa-o{from{opacity:0;transform:translateY(16px)}}
+  .mfa__cont{display:flex;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+  .mfa__media{flex:1.15;min-width:0;background:var(--ink)}
+  .mfa__media :is(img,video){display:block;width:100%;height:100%;max-height:calc(100dvh - 32px);object-fit:contain}
+  .mfa__dit{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;min-width:0;padding:clamp(28px,4vw,56px)}
+  .mfa__txt{font:600 clamp(17px,1.4vw,22px)/1.5 Montserrat,sans-serif;overflow-wrap:anywhere}
+  .mfa__x{position:absolute;top:14px;right:14px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 16px rgba(10,15,26,.2)}
+  @media (max-width:759px){.mfa__cont{flex-direction:column}.mfa__media{flex:none}.mfa__media :is(img,video){height:auto;max-height:58dvh}.mfa__dit{flex:none;gap:14px;padding:22px 20px 26px}}
+  @media (prefers-reduced-motion:reduce){.mfa *,.mfa__fen[open]{animation:none !important;transition:none !important}}
 </style>
-{%- if mode == 'bande' -%}
-<div class="mfa">
+{%- if mode == 'accueil' -%}
+<style>
+  .mfa__fl{display:flex;gap:8px}
+  .mfa__fl button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--ink);color:#fff;transition:opacity .2s}
+  .mfa__fl button:disabled{opacity:.25;cursor:default}
+  .mfa__rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;margin-top:clamp(24px,2.6vw,48px);padding:4px;margin-inline:-4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .mfa__rail::-webkit-scrollbar{display:none}
+  .mfa__c{position:relative;display:flex;align-items:stretch;aspect-ratio:5/7;min-width:0;padding:0;border:0;border-radius:clamp(18px,1.5vw,26px);overflow:hidden;background:#0d66d9;color:#fff;text-align:left;scroll-snap-align:start}
+  .mfa__c:nth-of-type(2n){background:var(--ink)}
+  .mfa__c > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .mfa__c--img::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(10,15,26,.88))}
+  .mfa__c--img .mfa__lire{top:40%}
+  .mfa__bas{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;width:100%;padding:clamp(18px,1.6vw,30px)}
+  .mfa__c--img .mfa__bas{justify-content:flex-end;gap:10px}
+  .mfa__c .mfa__et i{color:rgba(255,255,255,.35)}.mfa__c .mfa__et i.on{color:#fff}
+  .mfa__c--img .mfa__et i.on{color:var(--or)}
+  .mfa__mot{display:-webkit-box;overflow:hidden;font:700 clamp(18px,1.45vw,27px)/1.34 Montserrat,sans-serif;letter-spacing:-.01em;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow-wrap:anywhere}
+  .mfa__c--img .mfa__mot{font-weight:600;font-size:clamp(15px,1vw,18px);line-height:1.45;letter-spacing:0;-webkit-line-clamp:3}
+  .mfa__sig{display:grid;gap:3px;margin-top:auto;font:500 14px/1.35 Montserrat,sans-serif}
+  .mfa__c--img .mfa__sig{margin-top:2px}
+  .mfa__sig b{font-weight:800;font-size:16px}
+  @media (hover:hover){.mfa__c:hover > img{transform:scale(1.04)}.mfa__c:hover .mfa__lire{transform:scale(1.1)}}
+  @media (max-width:1199px){.mfa__rail{grid-auto-columns:calc((100% - 40px)/3)}}
+  @media (max-width:899px){.mfa__rail{grid-auto-columns:calc((100% - 14px)/2);gap:14px}}
+  @media (max-width:699px){.mfa__rail{grid-auto-columns:76%;gap:12px;margin-inline:-16px;padding-inline:16px;scroll-padding:16px}.mfa__fl{display:none}.mfa__btns{width:100%}.mfa__btn{flex:1;padding:0 12px;white-space:nowrap}}
+</style>
+<div class="mfa" id="mfa-{{ section.id }}">
   <div class="mfa__tete">
     <div>
       <h2 class="mfa__h">{{ t_h }}</h2>
-      <div class="mfa__moy"><b>{{ moy_txt }}/5</b><small>({{ nb }})</small></div>
+      {%- if nb > 0 -%}<div class="mfa__moy"><b>{{ moy_txt }}/5</b><small>({{ nb }})</small></div>{%- endif -%}
     </div>
-    <div class="mfa__btns"><a class="mfa__btn mfa__btn--b" href="{{ url_avis }}">{{ t_voir }}</a><a class="mfa__btn" href="{{ url_avis }}#mfa-form">{{ t_cta }}</a></div>
+    <div class="mfa__btns"><a class="mfa__btn mfa__btn--b" href="{{ url_avis }}">{{ t_voir }}</a><a class="mfa__btn" href="{{ url_avis }}#mfa-form">{{ t_cta }}</a>
+      <div class="mfa__fl" hidden><button type="button" data-sens="-1" aria-label="{{ t_prec }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-sens="1" aria-label="{{ t_suiv }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
   </div>
   <div class="mfa__rail" tabindex="0" role="region" aria-label="{{ t_tous }}">{{ liste }}</div>
 </div>
 {%- else -%}
 <style>
-  .shopify-section--main-page{display:none}
-  .mfa--page{max-width:1500px;margin:0 auto}
+  .mfa__avis{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0;padding-top:22px;border-top:3px solid var(--ink)}
+  .mfa__avis blockquote{padding:0;border:0;color:var(--ink);font:600 clamp(16px,1.15vw,20px)/1.5 Montserrat,sans-serif;overflow-wrap:anywhere}
+  .mfa__vig{position:relative;width:min(100%,200px);aspect-ratio:4/5;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--ink)}
+  .mfa__vig img{display:block;width:100%;height:100%;object-fit:cover}
+  .mfa__vig .mfa__lire{width:52px;height:52px;margin:-26px 0 0 -26px}.mfa__vig .mfa__lire svg{width:22px;height:22px}
   .mfa__mur{columns:2;column-gap:clamp(28px,4vw,72px);margin-top:clamp(28px,3.5vw,60px)}
   .mfa__mur .mfa__avis{break-inside:avoid;margin-bottom:clamp(32px,3.5vw,56px)}
+  .mfa__f{display:grid;grid-template-columns:minmax(260px,.42fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start}
+  .mfa__f .mfa__mur{margin-top:0}
+  .mfa__cote{position:sticky;top:110px}
+  .mfa__cote .mfa__moy b{font-size:clamp(54px,5vw,88px)}
+  .mfa__barres{display:grid;gap:9px;max-width:340px;margin:24px 0 28px}
+  .mfa__barres div{display:grid;grid-template-columns:14px 1fr 26px;align-items:center;gap:12px;font:700 14px/1 Montserrat,sans-serif}
+  .mfa__barres span{height:8px;border-radius:9px;background:linear-gradient(var(--or),var(--or)) 0/var(--p) 100% no-repeat #e6e9ef}
+  .mfa__barres small{color:var(--muted);font:600 13px/1 Montserrat,sans-serif;text-align:right}
+  @media (max-width:899px){.mfa__mur{columns:1}.mfa__f{grid-template-columns:minmax(0,1fr)}.mfa__cote{position:static}}
+</style>
+{%- if mode == 'fiche' -%}
+<div class="mfa" id="mfa-{{ section.id }}" style="scroll-margin-top:110px">
+  <div class="mfa__f">
+    <div class="mfa__cote">
+      <h2 class="mfa__h">{{ t_h }}</h2>
+      <div class="mfa__moy"><b>{{ moy_txt }}/5</b><small>({{ nb }})</small></div>
+      <div class="mfa__barres" aria-hidden="true">
+        {%- assign ln = notes | split: ',' -%}
+        {%- for i in (1..5) reversed -%}
+          {%- liquid
+            assign q = 0
+            for x in ln
+              assign xn = x | plus: 0
+              if xn == i
+                assign q = q | plus: 1
+              endif
+            endfor
+            assign pc = q | times: 100 | divided_by: nb
+          -%}
+          <div>{{ i }}<span style="--p:{{ pc }}%"></span><small>{{ q }}</small></div>
+        {%- endfor -%}
+      </div>
+      <a class="mfa__btn" href="{{ url_avis }}#mfa-form">{{ t_cta }}</a>
+    </div>
+    <div class="mfa__mur">{{ liste }}</div>
+  </div>
+</div>
+<style>.mfa-note{display:inline-flex;align-items:center;gap:9px;min-height:32px;margin-top:8px;color:#0a0f1a;font:700 14px/1 Montserrat,sans-serif;text-decoration:none}.mfa-note i{position:relative;display:block;width:104px;height:20px;background:#d5dae3}.mfa-note i::before{content:"";position:absolute;inset:0;width:var(--p);background:#ff6a2b}.mfa-note i{-webkit-mask:var(--m) 0/20.8px 20px repeat-x;mask:var(--m) 0/20.8px 20px repeat-x;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1l1.3-7L1.8 9.2l7.1-.9z'/%3E%3C/svg%3E")}.mfa-note:hover span{text-decoration:underline;text-underline-offset:3px}</style>
+<script>
+(() => {
+  const h = document.querySelector('.product-info__title');
+  if (!h || document.querySelector('.mfa-note')) return;
+  const a = document.createElement('a');
+  a.className = 'mfa-note'; a.href = '#mfa-{{ section.id }}';
+  a.setAttribute('aria-label', {{ moy_txt | append: '/5 (' | append: nb | append: ')' | json }});
+  a.innerHTML = '<i style="--p:{{ total | times: 20.0 | divided_by: nb | round: 1 }}%"></i><span>{{ moy_txt }} ({{ nb }})</span>';
+  h.after(a);
+})();
+</script>
+{%- else -%}
+<style>
+  .shopify-section--main-page{display:none}
+  .mfa--page{max-width:1500px;margin:0 auto}
   .mfa__vide{margin-top:32px !important;padding-top:22px;border-top:3px solid var(--ink);font:600 clamp(17px,1.35vw,23px)/1.45 Montserrat,sans-serif}
   .mfa__law{margin-top:16px !important;color:var(--muted);font:500 13.5px/1.5 Montserrat,sans-serif}
   .mfa__form{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);margin-top:clamp(40px,5vw,88px);padding-top:clamp(32px,4vw,64px);border-top:1.5px solid var(--line);scroll-margin-top:120px}
@@ -245,10 +436,10 @@
   .mfa__choix input:focus-visible + label{outline:3px solid #1487f5;border-radius:10px}
   .mfa__ok{display:none;grid-column:1/-1;padding:18px 20px;border-radius:14px;background:var(--ink);color:#fff;font:600 15px/1.5 Montserrat,sans-serif}
   .mfa__ok.on{display:block}
-  @media (max-width:899px){.mfa__mur{columns:1}.mfa__form{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:899px){.mfa__form{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:499px){.mfa__form form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="mfa mfa--page" id="mfa-page">
+<div class="mfa mfa--page" id="mfa-{{ section.id }}">
   <div class="mfa__tete">
     <div>
       <h1 class="mfa__h">{{ t_h }}</h1>
@@ -271,6 +462,7 @@
       <div><label for="mfa-mai">{{ t_mai }}</label><input id="mfa-mai" type="text" name="contact[Maillot]" required></div>
       <div class="w"><label for="mfa-txt">{{ t_txt }}</label><textarea id="mfa-txt" name="contact[body]" maxlength="800" required></textarea></div>
       <p class="mfa__law w" style="margin:0 !important">{{ t_law }}</p>
+      <p class="mfa__law w" style="margin:0 !important">{{ t_hint }}</p>
       <button class="mfa__btn" type="submit">{{ t_env }}</button>
     </form>
   </div>
@@ -285,12 +477,70 @@
 </script>
 {%- endif -%}
 {%- endif -%}
+<script>
+(() => {
+  const R = document.getElementById('mfa-{{ section.id }}');
+  if (!R) return;
+  // ouvre un avis en grand
+  let D, avant;
+  const ferme = () => { D.querySelectorAll('video').forEach(v => v.pause()); D.querySelector('.mfa__cont').textContent = ''; document.documentElement.style.overflow = ''; if (avant) avant.focus({ preventScroll: true }); };
+  const ouvre = (b) => {
+    let t = b; while (t && !(t.matches && t.matches('template'))) t = t.nextElementSibling || t.parentElement.nextElementSibling;
+    if (!t) return;
+    if (!D) {
+      D = document.createElement('dialog'); D.className = 'mfa__fen'; D.setAttribute('aria-label', {{ t_tous | json }});
+      D.innerHTML = '<button type="button" class="mfa__x"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="mfa__cont"></div>';
+      D.firstChild.setAttribute('aria-label', {{ t_fer | json }});
+      D.firstChild.onclick = () => D.close();
+      D.addEventListener('click', (e) => { if (e.target === D) D.close(); });
+      D.addEventListener('close', ferme);
+      R.append(D);
+    }
+    avant = b;
+    D.querySelector('.mfa__cont').replaceChildren(t.content.cloneNode(true));
+    document.documentElement.style.overflow = 'hidden';
+    D.showModal();
+    const v = D.querySelector('video'); if (v) v.play().catch(() => {});
+  };
+  R.querySelectorAll('[data-ouvrir]').forEach(b => b.addEventListener('click', () => ouvre(b)));
+  // flèches
+  const rail = R.querySelector('.mfa__rail'), fl = R.querySelector('.mfa__fl');
+  if (rail && fl) {
+    const bs = [...fl.children];
+    const maj = () => { const fin = rail.scrollWidth - rail.clientWidth; fl.hidden = fin < 8; bs[0].disabled = rail.scrollLeft < 8; bs[1].disabled = rail.scrollLeft > fin - 8; };
+    bs.forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: b.dataset.sens * rail.clientWidth * .8, behavior: 'smooth' })));
+    rail.addEventListener('scroll', maj, { passive: true }); addEventListener('resize', maj); maj();
+  }
+})();
+</script>
+<style>.mfa [hidden]{display:none !important}</style>
+{%- endif -%}
+{%- endpaginate -%}
+{%- endif -%}
 {% schema %}
 {
   "name": "MF – Avis clients",
   "tag": "section",
   "class": "mf-avis",
-  "settings": [ { "type": "paragraph", "content": "À mettre une seule fois dans le pied de page. S'affiche sur l'accueil et les fiches produit dès qu'il y a un avis, et toujours sur la page Avis clients." } ],
-  "presets": [ { "name": "MF – Avis clients" } ]
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Pied de page : fiches produit (avis du maillot) et page Avis clients. Accueil : ajoute cette section où tu veux. Sans avis, elle reste cachée pour les clients."
+    },
+    {
+      "type": "range",
+      "id": "maxi",
+      "label": "Nombre d’avis sur l’accueil",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "MF – Avis clients"
+    }
+  ]
 }
 {% endschema %}
