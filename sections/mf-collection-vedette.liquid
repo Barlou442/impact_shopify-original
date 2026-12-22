@@ -1,0 +1,362 @@
+{%- comment -%} MF – Collection vedette : met une collection en avant sur l’accueil, en 3 styles (Affiche, Bannière, Défilé) {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign coll = s.collection
+  assign prods = coll.products
+  assign choisis = false
+  if s.produits.count > 0
+    assign prods = s.produits
+    assign choisis = true
+  endif
+  assign combien = s.nombre
+  if choisis
+    assign combien = 50
+  endif
+
+  case request.locale.iso_code
+    when 'en'
+      assign t_des = 'From '
+      assign t_voir = 'See all'
+      assign t_prec = 'Previous'
+      assign t_suiv = 'Next'
+      assign t_affiche = 'Next season’s shirts, already here.'
+      assign t_banniere = 'For match days and every other day.'
+    when 'es'
+      assign t_des = 'Desde '
+      assign t_voir = 'Ver todo'
+      assign t_prec = 'Anterior'
+      assign t_suiv = 'Siguiente'
+      assign t_affiche = 'Las camisetas de la próxima temporada, ya aquí.'
+      assign t_banniere = 'Para los días de partido y todos los demás.'
+    when 'de'
+      assign t_des = 'Ab '
+      assign t_voir = 'Alle ansehen'
+      assign t_prec = 'Zurück'
+      assign t_suiv = 'Weiter'
+      assign t_affiche = 'Die Trikots der nächsten Saison, schon hier.'
+      assign t_banniere = 'Für Spieltage und alle anderen Tage.'
+    when 'it'
+      assign t_des = 'Da '
+      assign t_voir = 'Vedi tutto'
+      assign t_prec = 'Precedente'
+      assign t_suiv = 'Successivo'
+      assign t_affiche = 'Le maglie della prossima stagione, già qui.'
+      assign t_banniere = 'Per i giorni di partita e per tutti gli altri.'
+    when 'nl'
+      assign t_des = 'Vanaf '
+      assign t_voir = 'Alles bekijken'
+      assign t_prec = 'Vorige'
+      assign t_suiv = 'Volgende'
+      assign t_affiche = 'De shirts van volgend seizoen, nu al hier.'
+      assign t_banniere = 'Voor wedstrijddagen en alle andere dagen.'
+    else
+      assign t_des = 'À partir de '
+      assign t_voir = 'Tout voir'
+      assign t_prec = 'Précédent'
+      assign t_suiv = 'Suivant'
+      assign t_affiche = 'Les maillots de la saison prochaine, déjà ici.'
+      assign t_banniere = 'Pour les jours de match et les autres.'
+  endcase
+
+  assign titre = s.titre | default: coll.title
+  assign bouton = s.bouton | default: t_voir
+  assign phrase = s.phrase
+  if phrase == blank
+    if s.style == 'affiche'
+      assign phrase = t_affiche
+    elsif s.style == 'banniere'
+      assign phrase = t_banniere
+    endif
+  endif
+  unless s.phrase_oui
+    assign phrase = ''
+  endunless
+
+  assign grand = s.image
+  if grand == blank
+    assign grand = prods.first.featured_image
+  endif
+
+  assign long = titre | split: ' ' | sort_natural
+  assign mot = 0
+  for m in long
+    if m.size > mot
+      assign mot = m.size
+    endif
+  endfor
+  assign taille = 'l'
+  if mot > 10 or titre.size > 22
+    assign taille = 's'
+  elsif mot > 7 or titre.size > 14
+    assign taille = 'm'
+  endif
+
+  assign liste = false
+  if s.style != 'affiche' or s.affiche_produits
+    if prods.size > 0 or prods.count > 0
+      assign liste = true
+    endif
+  endif
+-%}
+{%- if grand == blank -%}
+  {%- if request.design_mode -%}
+    <div style="padding:40px 24px;text-align:center;font:500 16px/1.5 Montserrat,sans-serif">MF – Collection vedette : choisis une collection à droite. Tant qu’elle est vide, les visiteurs ne voient rien ici.</div>
+  {%- else -%}
+    <style>#shopify-section-{{ section.id }}{display:none}</style>
+  {%- endif -%}
+{%- else -%}
+<style>
+  .mfe{--g:48px;font-family:Montserrat,system-ui,sans-serif;color:#0b1220;padding:var(--haut) 0 var(--bas);overflow:hidden}
+  .mfe *{box-sizing:border-box}
+  .mfe img{display:block;max-width:none}
+  .mfe__in{max-width:1696px;margin:0 auto;padding:0 var(--g)}
+  .mfe h2{margin:0;font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;letter-spacing:-.03em;line-height:.95;color:inherit;text-transform:none;overflow-wrap:break-word}
+  .mfe p{margin:0}
+  .mfe a{color:inherit;text-decoration:none}
+  .mfe .mfe__bt{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;line-height:1.2;background:var(--bt);color:var(--btt);white-space:nowrap;transition:transform .2s ease}
+  .mfe__zone{position:relative;background:var(--fond);color:var(--texte)}
+  .mfe__zone .mfe__bt::after{content:"";position:absolute;inset:0;z-index:4}
+  .mfe__zone:hover .mfe__bt{transform:translateY(-2px)}
+  .mfe__bt:focus-visible::after{outline:3px solid currentColor;outline-offset:-6px;border-radius:inherit}
+  .mfe__p:focus-visible{outline:3px solid #0b63dc;outline-offset:3px;border-radius:20px}
+
+  .mfe__piste{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mfe__piste::-webkit-scrollbar{display:none}
+  .mfe__p{scroll-snap-align:start}
+  .mfe__nom{display:block;font-weight:700;font-size:16px;line-height:1.3}
+  .mfe__prix{display:block;margin-top:5px;font-size:15px;opacity:.72}
+  .mfe__rang{position:relative;min-width:0}
+  .mfe__fl{position:absolute;top:50%;z-index:5;width:48px;height:48px;margin-top:-24px;padding:0;border:0;border-radius:50%;background:#fff;color:#0b1220;box-shadow:0 6px 18px rgba(11,18,32,.24);display:grid;place-items:center;cursor:pointer}
+  .mfe__fl[hidden]{display:none}
+  .mfe__fl--p{left:12px}.mfe__fl--s{right:12px}
+
+  /* Affiche */
+  .mfe__aff{overflow:hidden}
+  .mfe__aff::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(255,255,255,.15),transparent 85%)}
+  .mfe__gros{position:relative;padding-top:3.4vw;text-align:center;font-style:italic;font-weight:900;font-size:25.5vw;line-height:.8;letter-spacing:-.05em;white-space:nowrap}
+  .mfe__photo{position:relative;z-index:1;width:min(76vw,1300px);margin:-13.5vw auto 0}
+  .mfe__photo img{width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+  .mfe__photo--auto{display:flex;justify-content:center;width:auto}
+  .mfe__photo--auto img{width:min(46vw,740px);aspect-ratio:1;object-fit:cover;filter:none;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(ellipse 50% 50%,#000 70%,transparent 100%)}
+  .mfe__aff--auto .mfe__gros{opacity:.14}
+  .mfe__bas{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:28px;padding-bottom:42px}
+  .mfe__bas h2{font-size:clamp(33px,3.75vw,60px)}
+  .mfe__bas p{margin-top:14px;font-size:17px;line-height:1.45;opacity:.86}
+  .mfe__aff + .mfe__in{margin-top:-20px;position:relative;z-index:5}
+
+  /* Défilé */
+  .mfe__def{display:grid;grid-template-columns:480px minmax(0,1fr);gap:24px;padding-left:max(var(--g),calc(50% - 800px))}
+  .mfe__pan{height:640px;border-radius:26px;overflow:hidden;isolation:isolate}
+  .mfe__pan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.36);transform-origin:46% 9%}
+  .mfe__pan--choix>img{transform:none}
+  .mfe__pan>div{position:absolute;inset:auto 0 0;padding:170px 32px 32px;background:linear-gradient(transparent,var(--fond) 66%)}
+  .mfe__pan h2{font-size:56px}
+  .mfe__pan h2.m{font-size:48px}.mfe__pan h2.s{font-size:38px}
+  .mfe__pan p{margin-top:12px;font-size:16px;line-height:1.45;opacity:.86}
+  .mfe__pan .mfe__bt{margin-top:22px}
+  .mfe__def .mfe__piste{gap:20px;padding-right:var(--g)}
+  .mfe__def .mfe__p{flex:0 0 380px}
+  .mfe__def .mfe__im{display:block;height:560px;border-radius:20px;overflow:hidden;margin-bottom:16px;background:#e9ebef}
+  .mfe__def .mfe__im img{width:100%;height:100%;object-fit:cover;object-position:46% 50%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .mfe__def .mfe__p:hover img{transform:scale(1.035)}
+  .mfe__def .mfe__fl{top:280px}
+  .mfe__def .mfe__fl--s{right:var(--g)}
+
+  /* Bannière */
+  .mfe__ban{height:540px;border-radius:26px;overflow:hidden;isolation:isolate}
+  .mfe__ban>img{position:absolute;right:-30px;top:-70px;width:900px;height:900px;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
+  .mfe__ban>div{position:absolute;left:56px;top:84px;width:min(60%,720px)}
+  .mfe__ban h2{font-size:clamp(76px,9.4vw,136px)}
+  .mfe__ban h2.m{font-size:clamp(60px,6.6vw,96px)}.mfe__ban h2.s{font-size:clamp(46px,4.8vw,70px)}
+  .mfe__ban p{margin-top:20px;font-size:18px;line-height:1.45;opacity:.86}
+  .mfe__ban .mfe__bt{margin-top:28px}
+  .mfe__petit .mfe__piste{gap:18px;margin:0 -26px;padding:0 26px 44px;scroll-padding-left:26px}
+  .mfe__ban + .mfe__petit{margin:-58px 56px -44px}
+  .mfe__petit .mfe__p{flex:0 0 388px;max-width:100%;display:flex;align-items:center;gap:16px;padding:12px;border-radius:20px;background:#fff;color:#0b1220;box-shadow:0 10px 26px rgba(11,18,32,.15)}
+  .mfe__petit .mfe__im{flex:none;width:92px;height:92px;border-radius:12px;overflow:hidden;background:#e9ebef}
+  .mfe__petit .mfe__im img{width:100%;height:100%;object-fit:cover}
+  .mfe__petit .mfe__fl{top:58px}
+  .mfe__petit .mfe__fl--p{left:-24px}.mfe__petit .mfe__fl--s{right:-24px}
+
+  @media (min-width:750px) and (max-width:1149px){
+    .mfe{--g:32px}
+    .mfe__def{grid-template-columns:340px minmax(0,1fr)}
+    .mfe__pan{height:520px}.mfe__def .mfe__im{height:440px}.mfe__def .mfe__p{flex-basis:290px}.mfe__def .mfe__fl{top:220px}
+    .mfe__pan h2{font-size:44px}.mfe__pan h2.m{font-size:38px}.mfe__pan h2.s{font-size:30px}
+    .mfe__ban>img{width:680px;height:680px;top:-20px;right:-110px}
+    .mfe__ban>div{left:36px;top:64px;width:54%}
+    .mfe__ban + .mfe__petit{margin-left:32px;margin-right:32px}
+  }
+  @media (max-width:749px){
+    .mfe{--g:16px;padding:calc(var(--haut)*.6) 0 calc(var(--bas)*.6)}
+    .mfe__gros{padding-top:42px;font-size:34vw}
+    .mfe__photo{width:112vw;margin:-9vw 0 0 -6vw}
+    .mfe__photo--auto{width:auto;margin:-9vw 0 0}.mfe__photo--auto img{width:64vw;margin:0 -7vw}
+    .mfe__aff .mfe__bas{display:block;padding:30px 20px 32px}
+    .mfe__bas p{margin-top:10px;font-size:15px}.mfe__bas .mfe__bt{margin-top:20px}
+    .mfe__def{display:block;padding-left:0}
+    .mfe__pan{height:470px;margin:0 var(--g)}
+    .mfe__pan>div{padding:120px 22px 22px}
+    .mfe__pan h2{font-size:42px}.mfe__pan h2.m{font-size:40px}.mfe__pan h2.s{font-size:31px}
+    .mfe__def .mfe__rang{margin-top:16px}
+    .mfe__def .mfe__piste{gap:12px;padding:0 var(--g);scroll-padding-left:var(--g)}
+    .mfe__def .mfe__p{flex-basis:210px}.mfe__def .mfe__im{height:290px;margin-bottom:12px}
+    .mfe__def .mfe__nom,.mfe__petit .mfe__nom{font-size:15px}
+    .mfe__ban{height:560px}
+    .mfe__ban>img{width:560px;height:560px;right:auto;left:50%;top:165px;margin-left:-263px;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+    .mfe__ban>div{left:22px;right:22px;top:28px;width:auto}
+    .mfe__ban h2{font-size:64px}.mfe__ban h2.m{font-size:48px}.mfe__ban h2.s{font-size:33px}
+    .mfe__ban p{margin-top:10px;font-size:15px}.mfe__ban .mfe__bt{margin-top:16px;min-height:46px}
+    .mfe__ban + .mfe__petit{margin:-46px calc(var(--g)*-1) -44px}
+    .mfe__petit .mfe__piste{gap:12px;margin:0;padding:0 30px 44px;scroll-padding-left:30px}
+    .mfe__aff + .mfe__in .mfe__petit{margin:0 calc(var(--g)*-1)}
+    .mfe__aff + .mfe__in .mfe__piste{padding-left:20px;padding-right:20px;scroll-padding-left:20px}
+    .mfe__petit .mfe__p{flex-basis:290px}
+    .mfe__petit .mfe__im{width:76px;height:76px}
+    .mfe__fl{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.mfe *{transition:none!important}}
+</style>
+{%- liquid
+  assign tourne = false
+  if s.style == 'defile' and s.image == blank
+    assign tourne = true
+  endif
+-%}
+{%- capture cartes -%}
+  {%- capture premiere -%}{%- endcapture -%}
+  {%- for p in prods limit: combien -%}
+    {%- capture carte -%}
+    <a class="mfe__p" href="{{ p.url }}">
+      <span class="mfe__im">
+        {%- if p.featured_image -%}
+          {{ p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '200, 400, 600, 900', sizes: '(max-width:749px) 210px, 380px', alt: '' }}
+        {%- endif -%}
+      </span>
+      <span>
+        <span class="mfe__nom">{{ p.title | escape }}</span>
+        <span class="mfe__prix">{% if p.price_varies %}{{ t_des }}{% endif %}{{ p.price_min | money }}</span>
+      </span>
+    </a>
+    {%- endcapture -%}
+    {%- if tourne and forloop.first -%}{%- assign premiere = carte -%}{%- else -%}{{ carte }}{%- endif -%}
+  {%- endfor -%}
+  {{- premiere -}}
+{%- endcapture -%}
+{%- capture fleches -%}
+  <button class="mfe__fl mfe__fl--p" type="button" aria-label="{{ t_prec }}" data-sens="-1" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button>
+  <button class="mfe__fl mfe__fl--s" type="button" aria-label="{{ t_suiv }}" data-sens="1" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button>
+{%- endcapture -%}
+<div class="mfe" id="mfe-{{ section.id }}" style="--haut:{{ s.haut }}px;--bas:{{ s.bas }}px;--fond:{{ s.fond }};--texte:{{ s.texte }};--bt:{{ s.bouton_fond }};--btt:{{ s.bouton_texte }}">
+  {%- case s.style -%}
+  {%- when 'affiche' -%}
+    <div class="mfe__zone mfe__aff{% if s.image == blank %} mfe__aff--auto{% endif %}">
+      <div class="mfe__gros" aria-hidden="true">{{ s.gros | escape }}</div>
+      {%- if s.image != blank -%}
+        <div class="mfe__photo">{{ s.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '600, 900, 1300, 1700, 2000', sizes: '(max-width:749px) 112vw, 76vw', alt: '' }}</div>
+      {%- else -%}
+        <div class="mfe__photo mfe__photo--auto">
+          {%- for p in prods limit: 2 -%}
+            {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '50vw', alt: '' }}{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="mfe__in mfe__bas">
+        <div>
+          <h2>{{ titre | escape }}</h2>
+          {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
+        </div>
+        {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
+      </div>
+    </div>
+    {%- if liste -%}
+      <div class="mfe__in"><div class="mfe__petit mfe__rang"><div class="mfe__piste">{{ cartes }}</div>{{ fleches }}</div></div>
+    {%- endif -%}
+  {%- when 'banniere' -%}
+    <div class="mfe__in">
+      <div class="mfe__zone mfe__ban">
+        {{ grand | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '600, 900, 1300, 1800', sizes: '(max-width:749px) 560px, 900px', alt: '' }}
+        <div>
+          <h2 class="{{ taille }}">{{ titre | escape }}</h2>
+          {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
+          {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
+        </div>
+      </div>
+      {%- if liste -%}
+        <div class="mfe__petit mfe__rang"><div class="mfe__piste">{{ cartes }}</div>{{ fleches }}</div>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <div class="mfe__def">
+      <div class="mfe__zone mfe__pan{% if s.image != blank %} mfe__pan--choix{% endif %}">
+        {{ grand | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(max-width:749px) 640px, 880px', alt: '' }}
+        <div>
+          <h2 class="{{ taille }}">{{ titre | escape }}</h2>
+          {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
+          {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
+        </div>
+      </div>
+      {%- if liste -%}
+        <div class="mfe__rang"><div class="mfe__piste">{{ cartes }}</div>{{ fleches }}</div>
+      {%- endif -%}
+    </div>
+  {%- endcase -%}
+</div>
+{%- if liste -%}
+<script>
+(function(){
+  var r=document.querySelector('#mfe-{{ section.id }} .mfe__rang');
+  if(!r)return;
+  var p=r.querySelector('.mfe__piste'),b=r.querySelectorAll('.mfe__fl');
+  function maj(){var m=p.scrollWidth-p.clientWidth;b[0].hidden=p.scrollLeft<8;b[1].hidden=m<8||p.scrollLeft>m-8}
+  b.forEach(function(x){x.addEventListener('click',function(){var c=p.querySelector('.mfe__p');p.scrollBy({left:x.dataset.sens*(c.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
+  p.addEventListener('scroll',maj,{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(maj).observe(p);
+  maj();
+})();
+</script>
+{%- endif -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "MF – Collection vedette",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "affiche", "label": "Affiche (gros chiffre derrière)" },
+        { "value": "banniere", "label": "Bannière (grande photo large)" },
+        { "value": "defile", "label": "Défilé (photo + produits à côté)" }
+      ],
+      "default": "defile"
+    },
+    { "type": "header", "content": "Produits" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "product_list", "id": "produits", "label": "Produits à afficher", "limit": 12, "info": "Choisis exactement lesquels et dans quel ordre. Vide : ceux de la collection s’affichent tout seuls." },
+    { "type": "range", "id": "nombre", "label": "Combien de produits", "min": 2, "max": 12, "step": 1, "default": 8, "info": "Seulement si tu n’en as pas choisi au-dessus." },
+    { "type": "checkbox", "id": "affiche_produits", "label": "Affiche : montrer aussi les produits en dessous", "default": false },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Grande image", "info": "Affiche : image détourée, sans fond. Autres styles, vide : photo du premier produit." },
+    { "type": "header", "content": "Textes" },
+    { "type": "text", "id": "titre", "label": "Titre", "info": "Vide : nom de la collection, déjà traduit dans les 6 langues." },
+    { "type": "checkbox", "id": "phrase_oui", "label": "Afficher la petite phrase", "default": true },
+    { "type": "text", "id": "phrase", "label": "Petite phrase", "info": "Vide : phrase toute faite, traduite (styles Affiche et Bannière)." },
+    { "type": "text", "id": "bouton", "label": "Texte du bouton", "info": "Vide : « Tout voir », traduit." },
+    { "type": "text", "id": "gros", "label": "Affiche : gros texte derrière", "default": "27/28" },
+    { "type": "header", "content": "Couleurs" },
+    { "type": "color", "id": "fond", "label": "Fond", "default": "#1b1a1c" },
+    { "type": "color", "id": "texte", "label": "Texte", "default": "#ffffff" },
+    { "type": "color", "id": "bouton_fond", "label": "Fond du bouton", "default": "#ffffff" },
+    { "type": "color", "id": "bouton_texte", "label": "Texte du bouton", "default": "#0b1220" },
+    { "type": "header", "content": "Espaces" },
+    { "type": "range", "id": "haut", "label": "Espace au-dessus", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "bas", "label": "Espace en dessous", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [
+    { "name": "MF – Collection vedette" }
+  ]
+}
+{% endschema %}
