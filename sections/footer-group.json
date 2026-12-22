@@ -11,6 +11,13 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
+    "mf_avis_J7Xtxd": {
+      "type": "mf-avis",
+      "name": "MF – Avis clients",
+      "settings": {
+        "maxi": 12
+      }
+    },
     "mf_faq_tzHE9d": {
       "type": "mf-faq",
       "name": "MF – FAQ",
@@ -171,6 +178,7 @@
     }
   },
   "order": [
+    "mf_avis_J7Xtxd",
     "mf_faq_tzHE9d",
     "custom_liquid_YVGiax",
     "custom_liquid_dUVgJy",

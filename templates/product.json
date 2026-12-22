@@ -145,10 +145,18 @@
         "product_card_background": "",
         "product_card_text_color": ""
       }
+    },
+    "mf_avis_ijEbwy": {
+      "type": "mf-avis",
+      "name": "MF – Avis clients",
+      "settings": {
+        "maxi": 12
+      }
     }
   },
   "order": [
     "main",
+    "mf_avis_ijEbwy",
     "related-products"
   ]
 }
