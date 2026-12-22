@@ -321,8 +321,124 @@
     <h1>{{ collection.title }}</h1>
   </div>
   {%- paginate collection.products by 250 -%}
+  {%- liquid
+    assign page_club = false
+    if groupe or est_nation
+      assign page_club = true
+    endif
+    assign ranger = page_club
+    assign page_liste = page_club
+    assign rayons = 'maillots|shorts|vestes|ensembles-enfant|ensembles-adulte|ensembles-adulte-courts|ensembles-adulte-longs' | split: '|'
+    if rayons contains collection.handle
+      assign page_liste = true
+    endif
+    if collection.handle == 'maillots'
+      assign ranger = true
+    endif
+    assign premiers = '|'
+    for block in section.blocks
+      if page_liste and block.type == 'premiers'
+        for p in block.settings.produits
+          assign tpr = p.type | downcase
+          assign garde = true
+          if page_club and tpr contains 'short'
+            assign garde = false
+          endif
+          if garde
+            assign premiers = premiers | append: p.id | append: '|'
+          endif
+        endfor
+      endif
+    endfor
+    assign annee = 'now' | date: '%Y' | plus: 0
+    assign mois = 'now' | date: '%m' | plus: 0
+    if mois < 7
+      assign annee = annee | minus: 1
+    endif
+    assign liste = ''
+    for p in collection.products
+      assign t = p.type | downcase
+      assign r = 9
+      if t contains 'short'
+        assign r = 8
+      elsif t contains 'veste'
+        assign r = 7
+      elsif t contains 'enfant'
+        assign r = 5
+      elsif t contains 'ensemble'
+        assign r = 6
+      elsif t contains 'manches longues'
+        assign r = 3
+        if t contains 'player'
+          assign r = 4
+        endif
+      elsif t contains 'player'
+        assign r = 2
+      elsif t contains 'maillot'
+        assign r = 1
+      endif
+      assign cle = p.handle | remove: '-manches-longues' | remove: '-player'
+      assign pos = forloop.index0 | plus: 1000
+      assign liste = liste | append: r | append: '~' | append: pos | append: '~' | append: cle | append: ','
+    endfor
+    assign liste = liste | split: ',' | sort
+    assign vus = '|'
+    assign rangs_p = ''
+    for x in liste
+      assign m = x | split: '~'
+      assign i = m[1] | minus: 1000
+      assign p = collection.products[i]
+      assign groupe_p = m[0]
+      assign r = m[0] | plus: 0
+      assign repere = '|' | append: m[2] | append: '|'
+      if r < 5
+        unless vus contains repere
+          assign groupe_p = 0
+          assign vus = vus | append: m[2] | append: '|'
+        endunless
+      endif
+      assign an = p.metafields.custom.saison.value | default: '' | slice: 0, 4 | plus: 0
+      assign sr = annee | minus: an
+      if an == 0
+        assign sr = 99
+      elsif sr < 0
+        assign sr = 1
+      elsif sr > 0
+        assign sr = sr | plus: 1
+      endif
+      assign sr = sr | plus: 100
+      assign vr = 7
+      assign v1 = p.metafields.custom.version.value | join: '|'
+      if v1 contains 'Domicile'
+        assign vr = 1
+      elsif v1 contains 'Extérieur'
+        assign vr = 2
+      elsif v1 contains 'Third'
+        assign vr = 3
+      elsif v1 contains 'Fourth'
+        assign vr = 4
+      elsif v1 contains 'Avant-match'
+        assign vr = 5
+      elsif v1 contains 'Concept'
+        assign vr = 6
+      endif
+      assign cid = '|' | append: p.id | append: '|'
+      if premiers contains cid
+        assign place = premiers | split: cid | first | split: '|' | size | plus: 1000
+        assign cr = '0' | append: place
+      elsif ranger == false
+        assign cr = '1' | append: m[1]
+      else
+        assign cr = '1' | append: groupe_p | append: sr | append: vr | append: m[1]
+      endif
+      assign rangs_p = rangs_p | append: cr | append: '~' | append: m[1] | append: ','
+    endfor
+    assign rangs_p = rangs_p | split: ',' | sort
+  -%}
   {%- capture cartes -%}
-    {%- for product in collection.products -%}
+    {%- for x in rangs_p -%}
+      {%- assign i = x | split: '~' | last | minus: 1000 -%}
+      {%- assign product = collection.products[i] -%}
       {%- liquid
         assign club = ''
         unless est_club
@@ -560,6 +676,19 @@
   }
  ],
  "blocks": [
+  {
+   "type": "premiers",
+   "name": "À mettre en premier",
+   "settings": [
+    {
+     "type": "product_list",
+     "id": "produits",
+     "label": "Articles à mettre en premier",
+     "limit": 50,
+     "info": "Mélange tous les clubs : chaque page prend seulement les siens, dans cet ordre. Les shorts passent devant sur la page Shorts seulement. Best-sellers et Nouveautés ne changent pas. Plus de 50 ? Ajoute un 2e bloc."
+    }
+   ]
+  },
   {
    "type": "club_enfant",
    "name": "Club · Enfant",
