@@ -25,7 +25,7 @@
     {%- capture t_vieux -%}Past seasons{%- endcapture -%}
     {%- capture t_enfant -%}Kids{%- endcapture -%}
     {%- capture t_veste -%}Jacket{%- endcapture -%}
-    {%- assign vers = 'Domicile:Home|Extérieur:Away|Third:Third|Avant-match:Pre-match|Concept:Concept|Gardien:Goalkeeper|Manches longues:Long sleeves|Rétro:Retro' | split: '|' -%}
+    {%- assign vers = 'Domicile:Home|Extérieur:Away|Third:Third|Fourth:Fourth|Avant-match:Pre-match|Concept:Concept|Gardien:Goalkeeper|Manches longues:Long sleeves|Rétro:Retro' | split: '|' -%}
   {%- when 'es' -%}
     {%- capture t_accueil -%}Inicio{%- endcapture -%}
     {%- capture t_version -%}Versión{%- endcapture -%}
@@ -51,7 +51,7 @@
     {%- capture t_vieux -%}Temporadas anteriores{%- endcapture -%}
     {%- capture t_enfant -%}Niños{%- endcapture -%}
     {%- capture t_veste -%}Chaqueta{%- endcapture -%}
-    {%- assign vers = 'Domicile:Local|Extérieur:Visitante|Third:Tercera|Avant-match:Prepartido|Concept:Concepto|Gardien:Portero|Manches longues:Manga larga|Rétro:Retro' | split: '|' -%}
+    {%- assign vers = 'Domicile:Local|Extérieur:Visitante|Third:Tercera|Fourth:Cuarta|Avant-match:Prepartido|Concept:Concepto|Gardien:Portero|Manches longues:Manga larga|Rétro:Retro' | split: '|' -%}
   {%- when 'de' -%}
     {%- capture t_accueil -%}Start{%- endcapture -%}
     {%- capture t_version -%}Version{%- endcapture -%}
@@ -77,7 +77,7 @@
     {%- capture t_vieux -%}Frühere Saisons{%- endcapture -%}
     {%- capture t_enfant -%}Kinder{%- endcapture -%}
     {%- capture t_veste -%}Jacke{%- endcapture -%}
-    {%- assign vers = 'Domicile:Heim|Extérieur:Auswärts|Third:Third|Avant-match:Pre-Match|Concept:Konzept|Gardien:Torwart|Manches longues:Langarm|Rétro:Retro' | split: '|' -%}
+    {%- assign vers = 'Domicile:Heim|Extérieur:Auswärts|Third:Third|Fourth:Fourth|Avant-match:Pre-Match|Concept:Konzept|Gardien:Torwart|Manches longues:Langarm|Rétro:Retro' | split: '|' -%}
   {%- when 'it' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
     {%- capture t_version -%}Versione{%- endcapture -%}
@@ -103,7 +103,7 @@
     {%- capture t_vieux -%}Stagioni passate{%- endcapture -%}
     {%- capture t_enfant -%}Bambino{%- endcapture -%}
     {%- capture t_veste -%}Giacca{%- endcapture -%}
-    {%- assign vers = 'Domicile:Casa|Extérieur:Trasferta|Third:Terza|Avant-match:Pre-partita|Concept:Concept|Gardien:Portiere|Manches longues:Maniche lunghe|Rétro:Retro' | split: '|' -%}
+    {%- assign vers = 'Domicile:Casa|Extérieur:Trasferta|Third:Terza|Fourth:Quarta|Avant-match:Pre-partita|Concept:Concept|Gardien:Portiere|Manches longues:Maniche lunghe|Rétro:Retro' | split: '|' -%}
   {%- when 'nl' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
     {%- capture t_version -%}Versie{%- endcapture -%}
@@ -129,7 +129,7 @@
     {%- capture t_vieux -%}Eerdere seizoenen{%- endcapture -%}
     {%- capture t_enfant -%}Kinderen{%- endcapture -%}
     {%- capture t_veste -%}Jas{%- endcapture -%}
-    {%- assign vers = 'Domicile:Thuis|Extérieur:Uit|Third:Derde|Avant-match:Pre-match|Concept:Concept|Gardien:Keeper|Manches longues:Lange mouwen|Rétro:Retro' | split: '|' -%}
+    {%- assign vers = 'Domicile:Thuis|Extérieur:Uit|Third:Derde|Fourth:Vierde|Avant-match:Pre-match|Concept:Concept|Gardien:Keeper|Manches longues:Lange mouwen|Rétro:Retro' | split: '|' -%}
   {%- else -%}
     {%- capture t_accueil -%}Accueil{%- endcapture -%}
     {%- capture t_version -%}Version{%- endcapture -%}
@@ -457,10 +457,12 @@
   const NOM = Object.fromEntries({{ vers | join: '|' | json }}.split('|').filter(Boolean).map(x => x.split(':')));
   // ordre des filtres : clubs, puis sélections
   const ENFANT = {{ t_enfant | json }}, VESTE = {{ t_veste | json }};
-  const CLES = { enfant: ENFANT, domicile: 'Domicile', exterieur: 'Extérieur', third: 'Third', avantmatch: 'Avant-match', concept: 'Concept', gardien: 'Gardien', manches: 'Manches longues', retro: 'Rétro', veste: VESTE };
+  const CLES = { enfant: ENFANT, domicile: 'Domicile', exterieur: 'Extérieur', third: 'Third', fourth: 'Fourth', avantmatch: 'Avant-match', concept: 'Concept', gardien: 'Gardien', manches: 'Manches longues', retro: 'Rétro', veste: VESTE };
   // l’ordre vient des blocs de la section (à glisser dans l’éditeur du thème)
   let cles = {{ ordre | json }}.split('|').filter(Boolean);
   if (!cles.length) cles = {% if est_nation %}['veste', 'domicile', 'exterieur', 'gardien', 'concept', 'enfant']{% else %}Object.keys(CLES){% endif %};
+  // Fourth se met tout seul après Third si son bloc n’est pas là
+  if (!cles.includes('fourth')) cles.splice(cles.includes('third') ? cles.indexOf('third') + 1 : cles.length, 0, 'fourth');
   const ORDRE = cles.map(x => NOM[CLES[x]] || CLES[x]);
   const G = [['club', {{ t_club | json }}], {% if section.settings.saison_avant %}['saison', {{ t_saison | json }}], ['version', {{ t_version | json }}]{% else %}['version', {{ t_version | json }}], ['saison', {{ t_saison | json }}]{% endif %}];
   const P = $$('[data-grille] .mfk__p').map((el, i) => ({ el, i, prix: +el.dataset.prix, date: +el.dataset.date, v: Object.fromEntries(G.map(([k]) => [k, (el.dataset[k] || '').split('|').map(x => x.trim()).filter(Boolean)])) }));
@@ -579,6 +581,11 @@
    "limit": 1
   },
   {
+   "type": "club_fourth",
+   "name": "Club · Fourth",
+   "limit": 1
+  },
+  {
    "type": "club_avantmatch",
    "name": "Club · Avant-match",
    "limit": 1
@@ -629,6 +636,11 @@
    "limit": 1
   },
   {
+   "type": "pays_fourth",
+   "name": "Pays · Fourth",
+   "limit": 1
+  },
+  {
    "type": "pays_avantmatch",
    "name": "Pays · Avant-match",
    "limit": 1
@@ -674,6 +686,9 @@
     },
     {
      "type": "club_third"
+    },
+    {
+     "type": "club_fourth"
     },
     {
      "type": "club_avantmatch"
