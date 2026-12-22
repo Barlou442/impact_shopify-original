@@ -48,10 +48,6 @@
     "mf_collection_DaHBBG": {
       "type": "mf-collection",
       "blocks": {
-        "club_enfant_TznDd8": {
-          "type": "club_enfant",
-          "settings": {}
-        },
         "club_domicile_LxANqP": {
           "type": "club_domicile",
           "settings": {}
@@ -64,12 +60,20 @@
           "type": "club_third",
           "settings": {}
         },
-        "club_avantmatch_bxnWwh": {
-          "type": "club_avantmatch",
-          "settings": {}
-        },
         "club_concept_rXtY9x": {
           "type": "club_concept",
+          "settings": {}
+        },
+        "club_enfant_TznDd8": {
+          "type": "club_enfant",
+          "settings": {}
+        },
+        "club_veste_pm4UKJ": {
+          "type": "club_veste",
+          "settings": {}
+        },
+        "club_avantmatch_bxnWwh": {
+          "type": "club_avantmatch",
           "settings": {}
         },
         "club_gardien_bykTLb": {
@@ -84,24 +88,12 @@
           "type": "club_retro",
           "settings": {}
         },
-        "club_veste_pm4UKJ": {
-          "type": "club_veste",
-          "settings": {}
-        },
-        "pays_veste_Mmthgq": {
-          "type": "pays_veste",
-          "settings": {}
-        },
         "pays_domicile_JKhLej": {
           "type": "pays_domicile",
           "settings": {}
         },
         "pays_exterieur_g4JQmb": {
           "type": "pays_exterieur",
-          "settings": {}
-        },
-        "pays_gardien_Tt73yt": {
-          "type": "pays_gardien",
           "settings": {}
         },
         "pays_concept_rmiBjW": {
@@ -111,25 +103,33 @@
         "pays_enfant_nUMKDp": {
           "type": "pays_enfant",
           "settings": {}
+        },
+        "pays_veste_Mmthgq": {
+          "type": "pays_veste",
+          "settings": {}
+        },
+        "pays_gardien_Tt73yt": {
+          "type": "pays_gardien",
+          "settings": {}
         }
       },
       "block_order": [
-        "club_enfant_TznDd8",
         "club_domicile_LxANqP",
         "club_exterieur_hWUNpy",
         "club_third_rMRPJt",
-        "club_avantmatch_bxnWwh",
         "club_concept_rXtY9x",
+        "club_enfant_TznDd8",
+        "club_veste_pm4UKJ",
+        "club_avantmatch_bxnWwh",
         "club_gardien_bykTLb",
         "club_manches_pqnGtJ",
         "club_retro_g6tTE8",
-        "club_veste_pm4UKJ",
-        "pays_veste_Mmthgq",
         "pays_domicile_JKhLej",
         "pays_exterieur_g4JQmb",
-        "pays_gardien_Tt73yt",
         "pays_concept_rmiBjW",
-        "pays_enfant_nUMKDp"
+        "pays_enfant_nUMKDp",
+        "pays_veste_Mmthgq",
+        "pays_gardien_Tt73yt"
       ],
       "name": "MF – Page collection",
       "settings": {
