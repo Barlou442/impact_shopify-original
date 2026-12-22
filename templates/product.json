@@ -131,32 +131,20 @@
         "maxi": 12
       }
     },
-    "related-products": {
-      "type": "related-products",
+    "mf_autres_maillots_wWnVKV": {
+      "type": "mf-autres-maillots",
+      "name": "MF – Autres maillots",
       "settings": {
-        "recommendations_count": 6,
-        "products": [],
-        "full_width": true,
-        "stack_products": true,
-        "show_progress_bar": true,
-        "products_per_row_mobile": "1",
-        "products_per_row_desktop": 3,
-        "subheading": "",
-        "title": "Vous aimerez sans doute aussi:",
-        "content": "",
-        "background": "#ffffff",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
+        "nombre": 8,
+        "secours": "",
+        "marge_haut": 56,
+        "marge_bas": 56
       }
     }
   },
   "order": [
     "main",
     "mf_avis_ijEbwy",
-    "related-products"
+    "mf_autres_maillots_wWnVKV"
   ]
 }
