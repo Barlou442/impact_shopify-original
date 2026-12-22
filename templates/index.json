@@ -200,32 +200,6 @@
         "product_card_text_color": ""
       }
     },
-    "featured_collection_VWX4fU": {
-      "type": "featured-collection",
-      "disabled": true,
-      "settings": {
-        "collection": "best-sellers",
-        "products": [],
-        "full_width": true,
-        "stack_products": false,
-        "show_progress_bar": true,
-        "products_count": 6,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "subheading": "",
-        "title": "Best-sellers",
-        "content": "",
-        "link_url": "",
-        "link_text": "Tout voir",
-        "background": "#ffffff",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
-      }
-    },
     "impact_text_cXyFCq": {
       "type": "impact-text",
       "blocks": {
@@ -328,42 +302,6 @@
         "background": "#ffffff",
         "background_gradient": "",
         "heading_text_color": "",
-        "heading_gradient": "",
-        "text_color": "",
-        "button_background": "",
-        "button_text_color": ""
-      }
-    },
-    "impact-text": {
-      "type": "impact-text",
-      "blocks": {
-        "1664424181b38582d5-0": {
-          "type": "item",
-          "settings": {
-            "title": "PROMOTION",
-            "subheading": "",
-            "content": "",
-            "button_text": "",
-            "button_url": "",
-            "animate_impact_text": false,
-            "animate_impact_text_duration": 2
-          }
-        }
-      },
-      "block_order": [
-        "1664424181b38582d5-0"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "stack_mobile": true,
-        "text_alignment": "center",
-        "impact_text_style": "fill",
-        "text_divider": "none",
-        "impact_text_size_ratio": 1,
-        "background": "#ffffff",
-        "background_gradient": "",
-        "heading_text_color": "#0b0b0c",
         "heading_gradient": "",
         "text_color": "",
         "button_background": "",
@@ -484,100 +422,6 @@
         "marge_bas": 40
       }
     },
-    "press": {
-      "type": "press",
-      "blocks": {
-        "16644243327ba53d2a-0": {
-          "type": "quote",
-          "settings": {
-            "logo_width": 100,
-            "author": "",
-            "content": "Très bonne qualité, livraison rapide quoi de mieux!",
-            "show_rating": true,
-            "rating": 5
-          }
-        },
-        "16644243327ba53d2a-1": {
-          "type": "quote",
-          "settings": {
-            "logo_width": 100,
-            "author": "",
-            "content": "Livraison offerte, prix convenable et bonne qualité",
-            "show_rating": true,
-            "rating": 4
-          }
-        }
-      },
-      "block_order": [
-        "16644243327ba53d2a-0",
-        "16644243327ba53d2a-1"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "content_size": "medium",
-        "background": "#ffffff",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "logo_item_background": "",
-        "logo_item_border": ""
-      }
-    },
-    "faq": {
-      "type": "faq",
-      "blocks": {
-        "166442457738b23caf-1": {
-          "type": "item",
-          "settings": {
-            "title": "Quel est le délai de livraison?",
-            "content": "<p>Toutes les livraisons sont effectuées en 15 à 20 jours.<br/><br/></p>"
-          }
-        },
-        "166442457738b23caf-0": {
-          "type": "item",
-          "settings": {
-            "title": "Livrez-vous qu’en france?",
-            "content": "<p><br/>Non. Nous livrons en France, en Belgique, en Suisse, en Allemagne, en Espagne, en Italie, au Royaume-Uni et aux États-Unis.<br/><br/></p>"
-          }
-        },
-        "166442457738b23caf-2": {
-          "type": "item",
-          "settings": {
-            "title": "Les flocages tiennent-ils bien?",
-            "content": "<p>Les flocages sont très résistant, il suffit de laver votre maillot à l’envers et de le séché a plat.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "166442457738b23caf-1",
-        "166442457738b23caf-0",
-        "166442457738b23caf-2"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": false,
-        "subheading": "",
-        "title": "FAQ",
-        "content": "",
-        "team_avatar_width": 160,
-        "support_hours": "Notre support est disponible 24/24 à contact@maillotfactory.fr",
-        "answer_time": "Temps de réponse moyen: moins de 24h",
-        "button_text": "",
-        "button_url": "",
-        "text_position": "start",
-        "background": "#ffffff",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "#000000",
-        "heading_gradient": "",
-        "button_background": "",
-        "button_text_color": "",
-        "accordion_background": "#000000",
-        "accordion_text_color": "#ffffff"
-      }
-    },
     "mf_avis_AeF7gw": {
       "type": "mf-avis",
       "name": "MF – Avis clients",
@@ -592,17 +436,13 @@
     "mf_vestiaire_A7FcXC",
     "mf_clubs_reMJJn",
     "featured-collection",
-    "featured_collection_VWX4fU",
     "impact_text_cXyFCq",
     "impact_text_9jeLbi",
     "impact_text_NTL3Ph",
-    "impact-text",
     "scrolling_text_z9VeQg",
     "featured_collection_edWE4m",
     "featured_collection_nKEbh9",
     "mf_offres_6Kw3Nx",
-    "press",
-    "faq",
     "mf_avis_AeF7gw"
   ]
 }
