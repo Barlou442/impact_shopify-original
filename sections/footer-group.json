@@ -136,7 +136,7 @@
         "links": {
           "type": "links",
           "settings": {
-            "menu": "main-menu",
+            "menu": "pied-boutique",
             "show_menu_title": true,
             "menu_title": ""
           }
