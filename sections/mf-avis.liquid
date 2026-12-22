@@ -1,9 +1,9 @@
-{%- comment -%} Avis clients – Maillot Factory. Pied de page : fiches produit et page « Avis clients ». Accueil : ajouter la même section où tu veux. Les avis viennent de Contenu > Métaobjets > Avis client. {%- endcomment -%}
+{%- comment -%} Avis clients – Maillot Factory. Pied de page : page « Avis clients ». Accueil et page produit : ajouter la même section où tu veux. Les avis viennent de Contenu > Métaobjets > Avis client. {%- endcomment -%}
 {%- liquid
   assign mode = ''
   if request.page_type == 'index' and section.location != 'footer'
     assign mode = 'accueil'
-  elsif request.page_type == 'product'
+  elsif request.page_type == 'product' and section.location != 'footer'
     assign mode = 'fiche'
   elsif request.page_type == 'page' and page.handle == 'avis'
     assign mode = 'page'
@@ -33,7 +33,7 @@
     endif
   endfor
   assign exemple = false
-  if mode == 'accueil' and nb == 0 and request.design_mode
+  if mode != 'page' and nb == 0 and request.design_mode
     assign exemple = true
   endif
   assign visible = true
@@ -268,7 +268,9 @@
     {%- endif -%}
   {%- endfor -%}
   {%- endfor -%}
-  {%- if exemple -%}
+  {%- if exemple and mode == 'fiche' -%}
+    <article class="mfa__avis"><span class="mfa__et">{%- for k in (1..5) -%}<i class="on">{{ etoile }}</i>{%- endfor -%}</span><blockquote>Exemple. Toi seul vois ce texte, dans l’éditeur. Il laissera la place aux vrais avis de ce maillot.</blockquote><p class="mfa__qui"><b>Exemple</b></p></article>
+  {%- elsif exemple -%}
     {%- for i in (1..4) -%}
     <button type="button" class="mfa__c"><span class="mfa__bas"><span class="mfa__et">{%- for k in (1..5) -%}<i class="on">{{ etoile }}</i>{%- endfor -%}</span><span class="mfa__mot">Exemple. Toi seul vois ces cartes, dans l’éditeur. Elles laisseront la place à tes vrais avis.</span><span class="mfa__sig"><b>Exemple {{ i }}</b></span></span></button>
     {%- endfor -%}
@@ -379,6 +381,7 @@
   <div class="mfa__f">
     <div class="mfa__cote">
       <h2 class="mfa__h">{{ t_h }}</h2>
+      {%- if nb > 0 -%}
       <div class="mfa__moy"><b>{{ moy_txt }}/5</b><small>({{ nb }})</small></div>
       <div class="mfa__barres" aria-hidden="true">
         {%- assign ln = notes | split: ',' -%}
@@ -396,11 +399,13 @@
           <div>{{ i }}<span style="--p:{{ pc }}%"></span><small>{{ q }}</small></div>
         {%- endfor -%}
       </div>
+      {%- else -%}<div style="height:24px"></div>{%- endif -%}
       <a class="mfa__btn" href="{{ url_avis }}#mfa-form">{{ t_cta }}</a>
     </div>
     <div class="mfa__mur">{{ liste }}</div>
   </div>
 </div>
+{%- if nb > 0 -%}
 <style>.mfa-note{display:inline-flex;align-items:center;gap:9px;min-height:32px;margin-top:8px;color:#0a0f1a;font:700 14px/1 Montserrat,sans-serif;text-decoration:none}.mfa-note i{position:relative;display:block;width:104px;height:20px;background:#d5dae3}.mfa-note i::before{content:"";position:absolute;inset:0;width:var(--p);background:#ff6a2b}.mfa-note i{-webkit-mask:var(--m) 0/20.8px 20px repeat-x;mask:var(--m) 0/20.8px 20px repeat-x;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1l1.3-7L1.8 9.2l7.1-.9z'/%3E%3C/svg%3E")}.mfa-note:hover span{text-decoration:underline;text-underline-offset:3px}</style>
 <script>
 (() => {
@@ -413,6 +418,7 @@
   h.after(a);
 })();
 </script>
+{%- endif -%}
 {%- else -%}
 <style>
   .shopify-section--main-page{display:none}
@@ -525,7 +531,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Pied de page : fiches produit (avis du maillot) et page Avis clients. Accueil : ajoute cette section où tu veux. Sans avis, elle reste cachée pour les clients."
+      "content": "Pied de page : sert à la page Avis clients. Accueil et page produit : ajoute cette section où tu veux. Sans avis, elle reste cachée pour les clients."
     },
     {
       "type": "range",
