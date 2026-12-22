@@ -726,6 +726,20 @@
         "recurring_totals_with_policies": {
           "first_cycles": {
             "many": "Om te beginnen, %{count} betalingen van elk %{total_price}"
+          },
+          "following_cycles_by_interval": {
+            "week": {
+              "many": ", en dan %{total_price} elke %{count} weken"
+            },
+            "year": {
+              "many": ", en dan %{total_price} om de %{count} jaar"
+            },
+            "month": {
+              "many": ", en vervolgens %{total_price} elke %{count} maand"
+            },
+            "day": {
+              "many": ", en dan %{total_price} elke %{count} dagen"
+            }
           }
         },
         "recurring_total_intervals": {
@@ -745,6 +759,20 @@
         "recurring_totals_with_initial_order_shipping_discount_with_policies": {
           "first_cycles": {
             "many": ", gevolgd door %{count} betalingen van elk %{total_price}"
+          }
+        },
+        "recurring_totals_by_interval": {
+          "day": {
+            "many": "%{total_price} om de %{count} dagen"
+          },
+          "week": {
+            "many": "%{total_price} om de %{count} weken"
+          },
+          "year": {
+            "many": "%{total_price} om de %{count} jaar"
+          },
+          "month": {
+            "many": "%{total_price} elke %{count} maanden"
           }
         }
       },
@@ -1060,6 +1088,20 @@
       },
       "discount_order_stacking": {
         "many": "Kortingen op bestellingen"
+      },
+      "due_after_checkout": {
+        "day": {
+          "many": "Te betalen {{count}} dagen na betaling"
+        },
+        "week": {
+          "many": "Te betalen {{count}} weken na betaling"
+        },
+        "month": {
+          "many": "Te betalen {{count}} maanden na betaling"
+        },
+        "year": {
+          "many": "Te betalen {{count}} jaar na betaling"
+        }
       }
     },
     "B2B": {
@@ -1083,6 +1125,26 @@
             },
             "banner_overdue_for_single_fulfillment": {
               "many": "De betaling van {{amount}} is {{count}} dagen te laat. {{link}}"
+            }
+          },
+          "draft": {
+            "submitted": {
+              "balance": {
+                "due_after_checkout": {
+                  "day": {
+                    "many": "Het saldo moet {{count}} dagen na betaling worden voldaan."
+                  },
+                  "week": {
+                    "many": "Het saldo moet {{count}} weken na betaling worden voldaan."
+                  },
+                  "month": {
+                    "many": "Het saldo moet {{count}} maanden na betaling worden voldaan."
+                  },
+                  "year": {
+                    "many": "Het saldo moet {{count}} jaar na betaling worden voldaan."
+                  }
+                }
+              }
             }
           }
         }
