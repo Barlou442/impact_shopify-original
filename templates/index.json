@@ -572,6 +572,13 @@
         "accordion_background": "#000000",
         "accordion_text_color": "#ffffff"
       }
+    },
+    "mf_avis_Wx4bHn": {
+      "type": "mf-avis",
+      "name": "MF – Avis clients",
+      "settings": {
+        "maxi": 12
+      }
     }
   },
   "order": [
@@ -590,6 +597,7 @@
     "featured_collection_nKEbh9",
     "mf_offres_6Kw3Nx",
     "press",
-    "faq"
+    "faq",
+    "mf_avis_Wx4bHn"
   ]
 }
