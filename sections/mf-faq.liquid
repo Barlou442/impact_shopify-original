@@ -6,6 +6,11 @@
       assign mode = 'livraison,delais,retour,flocage'
     when 'product'
       assign mode = 'taille,flocage,badges,livraison'
+    when 'collection'
+      assign mode = 'taille,fan-player,livraison,delais'
+      if collection.handle contains 'veste' or collection.handle contains 'short' or collection.handle contains 'ensemble'
+        assign mode = 'taille,livraison,delais,retour'
+      endif
     when 'page'
       case page.handle
         when 'faq'
