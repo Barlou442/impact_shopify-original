@@ -118,6 +118,11 @@
   .mfo__photos img:nth-child(3){left:14cqw;bottom:-1cqw;transform:rotate(-7deg)}
   .mfo__photos img:nth-child(4){right:2cqw;bottom:0;width:37cqw;height:37cqw;transform:rotate(7deg)}
   .mfo__carte--noel .mfo__art{width:62cqw;right:-6cqw;bottom:-4cqw}
+  .mfo__carte .mfo__img{width:auto;height:auto;max-width:none;transform-origin:60% 80%}
+  .mfo__carte--livraison .mfo__img{width:81cqw;height:auto;right:-9cqw;bottom:-13cqw}
+  .mfo__carte--noel .mfo__img{width:66cqw;height:auto;right:-10cqw;bottom:-15cqw}
+  .mfo__carte--flocage .mfo__img{width:72cqw;height:auto;right:-8cqw;bottom:-14cqw}
+  .mfo__carte--badges .mfo__img{width:72cqw;height:auto;right:-3cqw;bottom:-3cqw}
   @media (hover:hover){.mfo__carte:hover .mfo__art{transform:scale(1.05) rotate(-2deg)}.mfo__carte:hover :is(.mfo__bas,.mfo__fl){background:var(--v);color:#fff}}
   @media (max-width:999px){
     #mfo-{{ section.id }}{padding-left:0;padding-right:0}
@@ -137,6 +142,9 @@
     {%- when 'noel' -%}
       {%- if maintenant < fin -%}
       <button type="button" class="mfo__carte mfo__carte--noel" data-code="{{ block.settings.code | escape }}" data-fin="{{ fin }}" data-ok="{{ n_ok }}" aria-label="-10 % – {{ n_c }} {{ block.settings.code | escape }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        {%- else -%}
         <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
           <g transform="rotate(8 150 170)">
             <rect x="52" y="138" width="196" height="146" rx="14" fill="#fff"/><path d="M52 176h196v18H52z" fill="#8f0a2d" opacity=".12"/>
@@ -148,12 +156,16 @@
             <rect x="134" y="86" width="32" height="30" rx="9" fill="#d21c49"/>
           </g>
         </svg>
+        {%- endif -%}
         <span class="mfo__txt"><span class="mfo__t">-10 %</span><span class="mfo__s">{{ n_s }}</span></span>
         <span class="mfo__bas"><span data-libelle aria-live="polite">{{ block.settings.code }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>
       </button>
       {%- endif -%}
     {%- when 'livraison' -%}
       <a class="mfo__carte mfo__carte--livraison" href="{{ lien }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        {%- else -%}
         <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
           <path d="M150 92 268 142v104l-118 48L32 246V142z" fill="#fff"/>
           <path d="M150 190 268 142v104l-118 48z" fill="#1273dd"/><path d="M150 190 32 142v104l118 48z" fill="#2b97ff"/>
@@ -163,11 +175,15 @@
           <g transform="translate(-30 26)"><path d="M88 128 104 60l30-18c8 12 34 12 42 0l30 18 10 72-66 32z" fill="#0a0f1a"/><path d="M134 42c8 12 34 12 42 0l8 5c-12 18-46 18-58 0z" fill="#fff"/><path d="M104 60 76 90l16 24z" fill="#1d2536"/></g>
           <path d="M32 142l118 48-26 32L4 172z" fill="#6fb9ff"/><path d="M268 142l-118 48 26 32 120-50z" fill="#4ea6fa"/><path d="M150 190v104l-118-48v-92l92 68z" fill="#2b97ff"/><path d="M150 190v104l118-48v-92l-92 68z" fill="#1273dd"/>
         </svg>
+        {%- endif -%}
         <span class="mfo__txt"><span class="mfo__t">{{ l_t }}</span><span class="mfo__s">{{ l_s }}</span></span>
         <span class="mfo__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'flocage' -%}
       <a class="mfo__carte mfo__carte--flocage" href="{{ lien }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        {%- else -%}
         <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
           <g transform="rotate(-7 150 160)">
             <path d="M104 34 44 62 6 132l44 26 20-28v170h160V130l20 28 44-26-38-70-60-28c-16 18-76 18-92 0z" fill="#ff6420"/>
@@ -178,15 +194,20 @@
             <text x="150" y="222" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="112" letter-spacing="-5" fill="#fff">10</text>
           </g>
         </svg>
+        {%- endif -%}
         <span class="mfo__txt"><span class="mfo__t">{{ f_t | replace: "|", "<br>" }}</span><span class="mfo__s">{% if eur %}{{ f_p }}{% else %}{{ f_s }}{% endif %}</span></span>
         <span class="mfo__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'badges' -%}
       <a class="mfo__carte mfo__carte--badges" href="{{ lien }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        {%- else -%}
         <span class="mfo__art mfo__photos" aria-hidden="true">
           {%- assign photos = 'badge-coupe-du-monde.png,badge-ligue-1.png,badge-laliga.png,badge-champions-league.png' | split: ',' -%}
           {%- for ph in photos -%}<img src="{{ ph | file_url }}" alt="" width="320" height="320" loading="lazy" onerror="this.remove()">{%- endfor -%}
         </span>
+        {%- endif -%}
         <span class="mfo__txt"><span class="mfo__t">{{ b_t }}</span><span class="mfo__s">{% if eur %}{{ b_p }}{% else %}{{ b_s }}{% endif %}</span></span>
         <span class="mfo__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
@@ -218,10 +239,10 @@
     { "type": "range", "id": "marge_bas", "label": "Espace en dessous", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
   ],
   "blocks": [
-    { "type": "badges", "name": "Badges", "limit": 1, "settings": [ { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
-    { "type": "flocage", "name": "Flocage", "limit": 1, "settings": [ { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
-    { "type": "livraison", "name": "Livraison offerte", "limit": 1, "settings": [ { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
-    { "type": "noel", "name": "Code de Noël", "limit": 1, "settings": [ { "type": "text", "id": "code", "label": "Code promo", "default": "NOEL10", "info": "La carte disparaît après le 26 décembre 2026" } ] }
+    { "type": "badges", "name": "Badges", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
+    { "type": "flocage", "name": "Flocage", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
+    { "type": "livraison", "name": "Livraison offerte", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
+    { "type": "noel", "name": "Code de Noël", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "text", "id": "code", "label": "Code promo", "default": "NOEL10", "info": "La carte disparaît après le 26 décembre 2026" } ] }
   ],
   "max_blocks": 4,
   "presets": [ { "name": "MF – Cartes d'offre", "blocks": [ { "type": "noel" }, { "type": "livraison" }, { "type": "flocage" }, { "type": "badges" } ] } ]
