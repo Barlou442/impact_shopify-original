@@ -178,7 +178,7 @@
     "featured-collection": {
       "type": "featured-collection",
       "settings": {
-        "collection": "nouveaute",
+        "collection": "saison-2027-2028",
         "products": [],
         "full_width": true,
         "stack_products": false,
