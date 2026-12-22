@@ -11,6 +11,47 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
+    "mf_offres_kFVnQj": {
+      "type": "mf-offres",
+      "blocks": {
+        "noel_8TCEbh": {
+          "type": "noel",
+          "settings": {
+            "code": "NOEL10"
+          }
+        },
+        "livraison_bEQcHc": {
+          "type": "livraison",
+          "settings": {
+            "lien": ""
+          }
+        },
+        "flocage_pchxa7": {
+          "type": "flocage",
+          "settings": {
+            "lien": ""
+          }
+        },
+        "badges_FbLU8m": {
+          "type": "badges",
+          "settings": {
+            "lien": ""
+          }
+        }
+      },
+      "block_order": [
+        "noel_8TCEbh",
+        "livraison_bEQcHc",
+        "flocage_pchxa7",
+        "badges_FbLU8m"
+      ],
+      "name": "MF – Cartes d'offre",
+      "settings": {
+        "titre": "",
+        "marge_haut": 40,
+        "marge_bas": 40
+      }
+    },
     "mf_avis_g4PFxU": {
       "type": "mf-avis",
       "name": "MF – Avis clients",
@@ -176,6 +217,7 @@
     }
   },
   "order": [
+    "mf_offres_kFVnQj",
     "mf_avis_g4PFxU",
     "mf_faq_tzHE9d",
     "custom_liquid_YVGiax",
