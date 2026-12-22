@@ -74,7 +74,12 @@
 
   assign grand = s.image
   if grand == blank
-    assign grand = prods.first.featured_image
+    for p in prods
+      if p.featured_image
+        assign grand = p.featured_image
+        break
+      endif
+    endfor
   endif
 
   assign long = titre | split: ' ' | sort_natural
@@ -149,7 +154,7 @@
   .mfe__pan{height:640px;border-radius:26px;overflow:hidden;isolation:isolate}
   .mfe__pan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.36);transform-origin:46% 9%}
   .mfe__pan--choix>img{transform:none}
-  .mfe__pan>div{position:absolute;inset:auto 0 0;padding:170px 32px 32px;background:linear-gradient(transparent,var(--fond) 66%)}
+  .mfe__pan>div{position:absolute;inset:auto 0 0;padding:170px 32px 32px;background:linear-gradient(transparent,var(--fond) 58%)}
   .mfe__pan h2{font-size:56px}
   .mfe__pan h2.m{font-size:48px}.mfe__pan h2.s{font-size:38px}
   .mfe__pan p{margin-top:12px;font-size:16px;line-height:1.45;opacity:.86}
