@@ -77,6 +77,7 @@
     for p in prods
       if p.featured_image
         assign grand = p.featured_image
+        assign vedette = p
         break
       endif
     endfor
@@ -135,6 +136,12 @@
   .mfe__fl[hidden]{display:none}
   .mfe__fl--p{left:12px}.mfe__fl--s{right:12px}
 
+  .mfe__lien{position:absolute;inset:0;z-index:4}
+  .mfe__lien:focus-visible{outline:3px solid currentColor;outline-offset:-6px;border-radius:26px}
+  .mfe .mfe__lien ~ div{pointer-events:none}
+  .mfe .mfe__lien ~ div .mfe__bt{position:relative;z-index:5;pointer-events:auto}
+  .mfe .mfe__lien ~ div{z-index:5}
+
   /* Affiche */
   .mfe__aff{overflow:hidden}
   .mfe__aff::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(255,255,255,.15),transparent 85%)}
@@ -160,7 +167,7 @@
   .mfe__pan p{margin-top:12px;font-size:16px;line-height:1.45;opacity:.86}
   .mfe__pan .mfe__bt{margin-top:22px}
   .mfe__def .mfe__piste{gap:20px;padding-right:var(--g)}
-  .mfe__def .mfe__p{flex:0 0 380px}
+  .mfe__def .mfe__p{flex:1 0 380px;max-width:480px}
   .mfe__def .mfe__im{display:block;height:560px;border-radius:20px;overflow:hidden;margin-bottom:16px;background:#e9ebef}
   .mfe__def .mfe__im img{width:100%;height:100%;object-fit:cover;object-position:46% 50%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .mfe__def .mfe__p:hover img{transform:scale(1.035)}
@@ -205,7 +212,7 @@
     .mfe__pan h2{font-size:42px}.mfe__pan h2.m{font-size:40px}.mfe__pan h2.s{font-size:31px}
     .mfe__def .mfe__rang{margin-top:16px}
     .mfe__def .mfe__piste{gap:12px;padding:0 var(--g);scroll-padding-left:var(--g)}
-    .mfe__def .mfe__p{flex-basis:210px}.mfe__def .mfe__im{height:290px;margin-bottom:12px}
+    .mfe__def .mfe__p{flex:0 0 210px}.mfe__def .mfe__im{height:290px;margin-bottom:12px}
     .mfe__def .mfe__nom,.mfe__petit .mfe__nom{font-size:15px}
     .mfe__ban{height:560px}
     .mfe__ban>img{width:560px;height:560px;right:auto;left:50%;top:165px;margin-left:-263px;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
@@ -223,15 +230,15 @@
   @media (prefers-reduced-motion:reduce){.mfe *{transition:none!important}}
 </style>
 {%- liquid
-  assign tourne = false
-  if s.style == 'defile' and s.image == blank
-    assign tourne = true
+  assign total = prods.count | default: prods.size
+  assign enleve = false
+  if s.style == 'defile' and vedette != blank and total > 1
+    assign enleve = true
   endif
 -%}
 {%- capture cartes -%}
-  {%- capture premiere -%}{%- endcapture -%}
   {%- for p in prods limit: combien -%}
-    {%- capture carte -%}
+    {%- if enleve and p.id == vedette.id -%}{%- continue -%}{%- endif -%}
     <a class="mfe__p" href="{{ p.url }}">
       <span class="mfe__im">
         {%- if p.featured_image -%}
@@ -243,10 +250,7 @@
         <span class="mfe__prix">{% if p.price_varies %}{{ t_des }}{% endif %}{{ p.price_min | money }}</span>
       </span>
     </a>
-    {%- endcapture -%}
-    {%- if tourne and forloop.first -%}{%- assign premiere = carte -%}{%- else -%}{{ carte }}{%- endif -%}
   {%- endfor -%}
-  {{- premiere -}}
 {%- endcapture -%}
 {%- capture fleches -%}
   <button class="mfe__fl mfe__fl--p" type="button" aria-label="{{ t_prec }}" data-sens="-1" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button>
@@ -294,6 +298,7 @@
   {%- else -%}
     <div class="mfe__def">
       <div class="mfe__zone mfe__pan{% if s.image != blank %} mfe__pan--choix{% endif %}">
+        {%- if enleve -%}<a class="mfe__lien" href="{{ vedette.url }}" aria-label="{{ vedette.title | escape }}"></a>{%- endif -%}
         {{ grand | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(max-width:749px) 640px, 880px', alt: '' }}
         <div>
           <h2 class="{{ taille }}">{{ titre | escape }}</h2>
