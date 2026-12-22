@@ -143,18 +143,25 @@
   .mfe .mfe__lien ~ div{z-index:5}
 
   /* Affiche */
-  .mfe__aff{overflow:hidden}
-  .mfe__aff::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(255,255,255,.15),transparent 85%)}
-  .mfe__gros{position:relative;padding-top:3.4vw;text-align:center;font-style:italic;font-weight:900;font-size:25.5vw;line-height:.8;letter-spacing:-.05em;white-space:nowrap}
-  .mfe__photo{position:relative;z-index:1;width:min(76vw,1300px);margin:-13.5vw auto 0}
-  .mfe__photo img{width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
-  .mfe__photo--auto{display:flex;justify-content:center;width:auto}
-  .mfe__photo--auto img{width:min(46vw,740px);aspect-ratio:1;object-fit:cover;filter:none;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(ellipse 50% 50%,#000 70%,transparent 100%)}
+  .mfe__cq{container-type:inline-size}
+  .mfe__aff{height:38.7cqw;min-height:330px;border-radius:26px;overflow:hidden;isolation:isolate;--gros:#fff;--bas-aff:#1b1a1c}
+  .mfe__aff--fonce{background:radial-gradient(ellipse 70% 90% at 68% 40%,#3a383b,#1b1a1c 80%);--texte:#fff;--bt:#fff;--btt:#0b1220}
+  .mfe__aff--rouge{background:radial-gradient(ellipse 80% 110% at 70% 30%,#ff3b5c,#c30f32 45%,#6d0a22);--bas-aff:#7d0b26;--texte:#fff;--bt:#fff;--btt:#a10d2b}
+  .mfe__aff--clair{background:linear-gradient(120deg,#eef1f6,#dde3ec);--bas-aff:#e2e7ef;--texte:#0b1220;--bt:#0b1220;--btt:#fff;--gros:#d3143a}
+  .mfe__aff--perso{background:radial-gradient(ellipse 80% 110% at 70% 30%,rgba(255,255,255,.2),transparent 70%),var(--fond);--bas-aff:var(--fond);--gros:var(--gros-perso)}
+  .mfe__gros{position:absolute;right:1.5cqw;bottom:15.3cqw;width:67cqw;text-align:center;font-style:italic;font-weight:900;font-size:25cqw;line-height:.8;letter-spacing:-.05em;white-space:nowrap;color:var(--gros)}
+  .mfe__photo{position:absolute;right:6.7cqw;bottom:0;width:56.5cqw;pointer-events:none}
+  .mfe__photo img{width:100%;height:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.4))}
+  .mfe__photo--auto{display:flex}
+  .mfe__photo--auto img{width:50%;aspect-ratio:1;object-fit:cover;filter:none;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(ellipse 50% 50%,#000 70%,transparent 100%)}
   .mfe__aff--auto .mfe__gros{opacity:.14}
-  .mfe__bas{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:28px;padding-bottom:42px}
-  .mfe__bas h2{font-size:clamp(33px,3.75vw,60px)}
-  .mfe__bas p{margin-top:14px;font-size:17px;line-height:1.45;opacity:.86}
-  .mfe__aff + .mfe__in{margin-top:-20px;position:relative;z-index:5}
+  .mfe__txt{position:absolute;left:4.2cqw;bottom:4.2cqw;width:29cqw}
+  .mfe__txt h2{font-size:clamp(28px,4.45cqw,70px)}
+  .mfe__txt h2 span{white-space:nowrap}
+  .mfe__txt h2.s{font-size:clamp(24px,3.7cqw,58px)}
+  .mfe__txt p{margin-top:16px;font-size:clamp(14px,1.35cqw,19px);line-height:1.4;opacity:.88;text-wrap:balance}
+  .mfe__txt .mfe__bt{margin-top:24px}
+  .mfe__cq + .mfe__petit{margin:18px 0 -44px}
 
   /* Défilé */
   .mfe__def{display:grid;grid-template-columns:480px minmax(0,1fr);gap:24px;padding-left:max(var(--g),calc(50% - 800px))}
@@ -201,11 +208,14 @@
   }
   @media (max-width:749px){
     .mfe{--g:16px;padding:calc(var(--haut)*.6) 0 calc(var(--bas)*.6)}
-    .mfe__gros{padding-top:42px;font-size:34vw}
-    .mfe__photo{width:112vw;margin:-9vw 0 0 -6vw}
-    .mfe__photo--auto{width:auto;margin:-9vw 0 0}.mfe__photo--auto img{width:64vw;margin:0 -7vw}
-    .mfe__aff .mfe__bas{display:block;padding:30px 20px 32px}
-    .mfe__bas p{margin-top:10px;font-size:15px}.mfe__bas .mfe__bt{margin-top:20px}
+    .mfe__aff{height:calc(61cqw + 285px)}
+    .mfe__gros{left:0;right:0;bottom:auto;top:7cqw;width:auto;font-size:34.6cqw}
+    .mfe__photo{right:auto;left:-4.5cqw;bottom:auto;top:21.5cqw;width:109cqw}
+    .mfe__txt{left:0;right:0;bottom:0;width:auto;padding:70px 22px 22px;background:linear-gradient(transparent,var(--bas-aff) 45%)}
+    .mfe__txt h2,.mfe__txt h2.s{font-size:min(34px,9.6cqw)}
+    .mfe__txt p{margin-top:8px;font-size:15px}.mfe__txt .mfe__bt{margin-top:16px;min-height:46px}
+    .mfe__cq + .mfe__petit{margin:14px calc(var(--g)*-1) -44px}
+    .mfe__cq + .mfe__petit .mfe__piste{padding-left:16px;padding-right:16px;scroll-padding-left:16px}
     .mfe__def{display:block;padding-left:0}
     .mfe__pan{height:470px;margin:0 var(--g)}
     .mfe__pan>div{padding:120px 22px 22px}
@@ -221,8 +231,6 @@
     .mfe__ban p{margin-top:10px;font-size:15px}.mfe__ban .mfe__bt{margin-top:16px;min-height:46px}
     .mfe__ban + .mfe__petit{margin:-46px calc(var(--g)*-1) -44px}
     .mfe__petit .mfe__piste{gap:12px;margin:0;padding:0 30px 44px;scroll-padding-left:30px}
-    .mfe__aff + .mfe__in .mfe__petit{margin:0 calc(var(--g)*-1)}
-    .mfe__aff + .mfe__in .mfe__piste{padding-left:20px;padding-right:20px;scroll-padding-left:20px}
     .mfe__petit .mfe__p{flex-basis:290px}
     .mfe__petit .mfe__im{width:76px;height:76px}
     .mfe__fl{display:none}
@@ -256,31 +264,35 @@
   <button class="mfe__fl mfe__fl--p" type="button" aria-label="{{ t_prec }}" data-sens="-1" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button>
   <button class="mfe__fl mfe__fl--s" type="button" aria-label="{{ t_suiv }}" data-sens="1" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button>
 {%- endcapture -%}
-<div class="mfe" id="mfe-{{ section.id }}" style="--haut:{{ s.haut }}px;--bas:{{ s.bas }}px;--fond:{{ s.fond }};--texte:{{ s.texte }};--bt:{{ s.bouton_fond }};--btt:{{ s.bouton_texte }}">
+<div class="mfe" id="mfe-{{ section.id }}" style="--haut:{{ s.haut }}px;--bas:{{ s.bas }}px;--fond:{{ s.fond }};--texte:{{ s.texte }};--bt:{{ s.bouton_fond }};--btt:{{ s.bouton_texte }};--gros-perso:{{ s.gros_couleur }}">
   {%- case s.style -%}
   {%- when 'affiche' -%}
-    <div class="mfe__zone mfe__aff{% if s.image == blank %} mfe__aff--auto{% endif %}">
-      <div class="mfe__gros" aria-hidden="true">{{ s.gros | escape }}</div>
-      {%- if s.image != blank -%}
-        <div class="mfe__photo">{{ s.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '600, 900, 1300, 1700, 2000', sizes: '(max-width:749px) 112vw, 76vw', alt: '' }}</div>
-      {%- else -%}
-        <div class="mfe__photo mfe__photo--auto">
-          {%- for p in prods limit: 2 -%}
-            {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '50vw', alt: '' }}{%- endif -%}
-          {%- endfor -%}
+    <div class="mfe__in">
+      <div class="mfe__cq">
+        <div class="mfe__zone mfe__aff mfe__aff--{% if s.image == blank %}fonce mfe__aff--auto{% else %}{{ s.ambiance | default: 'rouge' }}{% endif %}">
+          <div class="mfe__gros" aria-hidden="true">{{ s.gros | escape }}</div>
+          {%- if s.image != blank -%}
+            <div class="mfe__photo">{{ s.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '500, 800, 1200, 1600, 2000', sizes: '(max-width:749px) 105vw, 53vw', alt: '' }}</div>
+          {%- else -%}
+            <div class="mfe__photo mfe__photo--auto">
+              {%- for p in prods limit: 2 -%}
+                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '50vw', alt: '' }}{%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          {%- if coll != blank -%}<a class="mfe__lien" href="{{ coll.url }}" tabindex="-1" aria-hidden="true"></a>{%- endif -%}
+          <div class="mfe__txt">
+            {%- assign mots = titre | split: ' ' -%}
+            <h2 class="{% if mot > 10 or titre.size > 17 %}s{% endif %}">{% for m in mots %}<span>{{ m | escape }}</span>&#32;{% endfor %}</h2>
+            {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
+            {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
+          </div>
         </div>
-      {%- endif -%}
-      <div class="mfe__in mfe__bas">
-        <div>
-          <h2>{{ titre | escape }}</h2>
-          {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
-        </div>
-        {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
       </div>
+      {%- if liste -%}
+        <div class="mfe__petit mfe__rang"><div class="mfe__piste">{{ cartes }}</div>{{ fleches }}</div>
+      {%- endif -%}
     </div>
-    {%- if liste -%}
-      <div class="mfe__in"><div class="mfe__petit mfe__rang"><div class="mfe__piste">{{ cartes }}</div>{{ fleches }}</div></div>
-    {%- endif -%}
   {%- when 'banniere' -%}
     <div class="mfe__in">
       <div class="mfe__zone mfe__ban">
@@ -343,6 +355,19 @@
       ],
       "default": "defile"
     },
+    {
+      "type": "select",
+      "id": "ambiance",
+      "label": "Couleur de l’affiche",
+      "options": [
+        { "value": "fonce", "label": "Foncé" },
+        { "value": "rouge", "label": "Rouge" },
+        { "value": "clair", "label": "Clair" },
+        { "value": "perso", "label": "Mes couleurs" }
+      ],
+      "default": "rouge",
+      "info": "Seulement pour le style Affiche. « Mes couleurs » prend celles choisies plus bas."
+    },
     { "type": "header", "content": "Produits" },
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "product_list", "id": "produits", "label": "Produits à afficher", "limit": 12, "info": "Choisis exactement lesquels et dans quel ordre. Vide : ceux de la collection s’affichent tout seuls." },
@@ -357,10 +382,12 @@
     { "type": "text", "id": "bouton", "label": "Texte du bouton", "info": "Vide : « Tout voir », traduit." },
     { "type": "text", "id": "gros", "label": "Affiche : gros texte derrière", "default": "27/28" },
     { "type": "header", "content": "Couleurs" },
+    { "type": "paragraph", "content": "Pour Bannière, Défilé, et Affiche en « Mes couleurs »." },
     { "type": "color", "id": "fond", "label": "Fond", "default": "#1b1a1c" },
     { "type": "color", "id": "texte", "label": "Texte", "default": "#ffffff" },
     { "type": "color", "id": "bouton_fond", "label": "Fond du bouton", "default": "#ffffff" },
     { "type": "color", "id": "bouton_texte", "label": "Texte du bouton", "default": "#0b1220" },
+    { "type": "color", "id": "gros_couleur", "label": "Affiche : gros texte derrière", "default": "#ffffff" },
     { "type": "header", "content": "Espaces" },
     { "type": "range", "id": "haut", "label": "Espace au-dessus", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
     { "type": "range", "id": "bas", "label": "Espace en dessous", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
