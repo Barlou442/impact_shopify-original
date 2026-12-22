@@ -370,6 +370,28 @@
         "bas": 48
       }
     },
+    "mf_collection_vedette_aWa7e9": {
+      "type": "mf-collection-vedette",
+      "name": "MF – Collection vedette",
+      "settings": {
+        "style": "banniere",
+        "collection": "vestes",
+        "produits": [],
+        "nombre": 8,
+        "affiche_produits": false,
+        "titre": "",
+        "phrase_oui": true,
+        "phrase": "",
+        "bouton": "",
+        "gros": "27/28",
+        "fond": "#1b1a1c",
+        "texte": "#ffffff",
+        "bouton_fond": "#ffffff",
+        "bouton_texte": "#0b1220",
+        "haut": 48,
+        "bas": 48
+      }
+    },
     "featured_collection_edWE4m": {
       "type": "featured-collection",
       "disabled": true,
@@ -476,28 +498,6 @@
       "settings": {
         "maxi": 12
       }
-    },
-    "mf_collection_vedette_aWa7e9": {
-      "type": "mf-collection-vedette",
-      "name": "MF – Collection vedette",
-      "settings": {
-        "style": "banniere",
-        "collection": "vestes",
-        "produits": [],
-        "nombre": 8,
-        "affiche_produits": false,
-        "titre": "",
-        "phrase_oui": true,
-        "phrase": "",
-        "bouton": "",
-        "gros": "27/28",
-        "fond": "#1b1a1c",
-        "texte": "#ffffff",
-        "bouton_fond": "#ffffff",
-        "bouton_texte": "#0b1220",
-        "haut": 48,
-        "bas": 48
-      }
     }
   },
   "order": [
@@ -512,10 +512,10 @@
     "impact_text_NTL3Ph",
     "scrolling_text_z9VeQg",
     "mf_collection_vedette_7eTqq3",
+    "mf_collection_vedette_aWa7e9",
     "featured_collection_edWE4m",
     "featured_collection_nKEbh9",
     "mf_offres_6Kw3Nx",
-    "mf_avis_AeF7gw",
-    "mf_collection_vedette_aWa7e9"
+    "mf_avis_AeF7gw"
   ]
 }
