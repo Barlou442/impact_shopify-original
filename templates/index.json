@@ -460,6 +460,7 @@
         "flocage_3w76r3": {
           "type": "flocage",
           "settings": {
+            "image": "shopify://shop_images/carte-flocage-grande.webp",
             "lien": ""
           }
         },
