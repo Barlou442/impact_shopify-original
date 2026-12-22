@@ -1,0 +1,692 @@
+{%- comment -%} Page collection – Maillot Factory : écusson, filtres à gauche (plusieurs à la fois), autres clubs de la même ligue. Version et Saison se choisissent sur chaque produit dans Shopify. {%- endcomment -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'en' -%}
+    {%- capture t_accueil -%}Home{%- endcapture -%}
+    {%- capture t_type -%}Type{%- endcapture -%}
+    {%- capture t_version -%}Version{%- endcapture -%}
+    {%- capture t_saison -%}Season{%- endcapture -%}
+    {%- capture t_club -%}Club or national team{%- endcapture -%}
+    {%- capture t_tout -%}All{%- endcapture -%}
+    {%- capture t_trier -%}Sort{%- endcapture -%}
+    {%- capture t_pop -%}Popular{%- endcapture -%}
+    {%- capture t_new -%}New in{%- endcapture -%}
+    {%- capture t_asc -%}Price: low to high{%- endcapture -%}
+    {%- capture t_desc -%}Price: high to low{%- endcapture -%}
+    {%- capture t_filtrer -%}Filter{%- endcapture -%}
+    {%- capture t_voir -%}See the full page{%- endcapture -%}
+    {%- capture t_plus -%}Show more{%- endcapture -%}
+    {%- capture t_vu -%}You’ve seen{%- endcapture -%}
+    {%- capture t_sur -%}of{%- endcapture -%}
+    {%- capture t_art -%}item{%- endcapture -%}
+    {%- capture t_arts -%}items{%- endcapture -%}
+    {%- capture t_effacer -%}Clear all{%- endcapture -%}
+    {%- capture t_rien -%}No items match these filters.{%- endcapture -%}
+    {%- capture t_autres -%}Other{%- endcapture -%}
+    {%- capture t_fermer -%}Close{%- endcapture -%}
+    {%- capture t_resultats -%}See results{%- endcapture -%}
+    {%- capture t_vide -%}No items here yet.{%- endcapture -%}
+    {%- capture t_vieux -%}Past seasons{%- endcapture -%}
+    {%- capture t_enfant -%}Kids{%- endcapture -%}
+    {%- capture t_veste -%}Jacket{%- endcapture -%}
+    {%- assign vers = 'Domicile:Home|Extérieur:Away|Third:Third|Avant-match:Pre-match|Concept:Concept|Gardien:Goalkeeper|Manches longues:Long sleeves|Rétro:Retro' | split: '|' -%}
+  {%- when 'es' -%}
+    {%- capture t_accueil -%}Inicio{%- endcapture -%}
+    {%- capture t_type -%}Tipo{%- endcapture -%}
+    {%- capture t_version -%}Versión{%- endcapture -%}
+    {%- capture t_saison -%}Temporada{%- endcapture -%}
+    {%- capture t_club -%}Club o selección{%- endcapture -%}
+    {%- capture t_tout -%}Todo{%- endcapture -%}
+    {%- capture t_trier -%}Ordenar{%- endcapture -%}
+    {%- capture t_pop -%}Popular{%- endcapture -%}
+    {%- capture t_new -%}Novedades{%- endcapture -%}
+    {%- capture t_asc -%}Precio ascendente{%- endcapture -%}
+    {%- capture t_desc -%}Precio descendente{%- endcapture -%}
+    {%- capture t_filtrer -%}Filtrar{%- endcapture -%}
+    {%- capture t_voir -%}Ver toda la página{%- endcapture -%}
+    {%- capture t_plus -%}Ver más{%- endcapture -%}
+    {%- capture t_vu -%}Has visto{%- endcapture -%}
+    {%- capture t_sur -%}de{%- endcapture -%}
+    {%- capture t_art -%}artículo{%- endcapture -%}
+    {%- capture t_arts -%}artículos{%- endcapture -%}
+    {%- capture t_effacer -%}Borrar todo{%- endcapture -%}
+    {%- capture t_rien -%}No hay artículos con estos filtros.{%- endcapture -%}
+    {%- capture t_autres -%}Otros{%- endcapture -%}
+    {%- capture t_fermer -%}Cerrar{%- endcapture -%}
+    {%- capture t_resultats -%}Ver resultados{%- endcapture -%}
+    {%- capture t_vide -%}Aún no hay artículos aquí.{%- endcapture -%}
+    {%- capture t_vieux -%}Temporadas anteriores{%- endcapture -%}
+    {%- capture t_enfant -%}Niños{%- endcapture -%}
+    {%- capture t_veste -%}Chaqueta{%- endcapture -%}
+    {%- assign vers = 'Domicile:Local|Extérieur:Visitante|Third:Tercera|Avant-match:Prepartido|Concept:Concepto|Gardien:Portero|Manches longues:Manga larga|Rétro:Retro' | split: '|' -%}
+  {%- when 'de' -%}
+    {%- capture t_accueil -%}Start{%- endcapture -%}
+    {%- capture t_type -%}Art{%- endcapture -%}
+    {%- capture t_version -%}Version{%- endcapture -%}
+    {%- capture t_saison -%}Saison{%- endcapture -%}
+    {%- capture t_club -%}Verein oder Nationalteam{%- endcapture -%}
+    {%- capture t_tout -%}Alle{%- endcapture -%}
+    {%- capture t_trier -%}Sortieren{%- endcapture -%}
+    {%- capture t_pop -%}Beliebt{%- endcapture -%}
+    {%- capture t_new -%}Neuheiten{%- endcapture -%}
+    {%- capture t_asc -%}Preis aufsteigend{%- endcapture -%}
+    {%- capture t_desc -%}Preis absteigend{%- endcapture -%}
+    {%- capture t_filtrer -%}Filtern{%- endcapture -%}
+    {%- capture t_voir -%}Ganze Seite ansehen{%- endcapture -%}
+    {%- capture t_plus -%}Mehr anzeigen{%- endcapture -%}
+    {%- capture t_vu -%}Gesehen:{%- endcapture -%}
+    {%- capture t_sur -%}von{%- endcapture -%}
+    {%- capture t_art -%}Artikel{%- endcapture -%}
+    {%- capture t_arts -%}Artikel{%- endcapture -%}
+    {%- capture t_effacer -%}Alles löschen{%- endcapture -%}
+    {%- capture t_rien -%}Keine Artikel mit diesen Filtern.{%- endcapture -%}
+    {%- capture t_autres -%}Weitere{%- endcapture -%}
+    {%- capture t_fermer -%}Schließen{%- endcapture -%}
+    {%- capture t_resultats -%}Ergebnisse ansehen{%- endcapture -%}
+    {%- capture t_vide -%}Hier gibt es noch keine Artikel.{%- endcapture -%}
+    {%- capture t_vieux -%}Frühere Saisons{%- endcapture -%}
+    {%- capture t_enfant -%}Kinder{%- endcapture -%}
+    {%- capture t_veste -%}Jacke{%- endcapture -%}
+    {%- assign vers = 'Domicile:Heim|Extérieur:Auswärts|Third:Third|Avant-match:Pre-Match|Concept:Konzept|Gardien:Torwart|Manches longues:Langarm|Rétro:Retro' | split: '|' -%}
+  {%- when 'it' -%}
+    {%- capture t_accueil -%}Home{%- endcapture -%}
+    {%- capture t_type -%}Tipo{%- endcapture -%}
+    {%- capture t_version -%}Versione{%- endcapture -%}
+    {%- capture t_saison -%}Stagione{%- endcapture -%}
+    {%- capture t_club -%}Club o nazionale{%- endcapture -%}
+    {%- capture t_tout -%}Tutto{%- endcapture -%}
+    {%- capture t_trier -%}Ordina{%- endcapture -%}
+    {%- capture t_pop -%}Popolare{%- endcapture -%}
+    {%- capture t_new -%}Novità{%- endcapture -%}
+    {%- capture t_asc -%}Prezzo crescente{%- endcapture -%}
+    {%- capture t_desc -%}Prezzo decrescente{%- endcapture -%}
+    {%- capture t_filtrer -%}Filtra{%- endcapture -%}
+    {%- capture t_voir -%}Vedi tutta la pagina{%- endcapture -%}
+    {%- capture t_plus -%}Mostra altri{%- endcapture -%}
+    {%- capture t_vu -%}Hai visto{%- endcapture -%}
+    {%- capture t_sur -%}di{%- endcapture -%}
+    {%- capture t_art -%}articolo{%- endcapture -%}
+    {%- capture t_arts -%}articoli{%- endcapture -%}
+    {%- capture t_effacer -%}Cancella tutto{%- endcapture -%}
+    {%- capture t_rien -%}Nessun articolo con questi filtri.{%- endcapture -%}
+    {%- capture t_autres -%}Altri{%- endcapture -%}
+    {%- capture t_fermer -%}Chiudi{%- endcapture -%}
+    {%- capture t_resultats -%}Vedi risultati{%- endcapture -%}
+    {%- capture t_vide -%}Ancora nessun articolo qui.{%- endcapture -%}
+    {%- capture t_vieux -%}Stagioni passate{%- endcapture -%}
+    {%- capture t_enfant -%}Bambino{%- endcapture -%}
+    {%- capture t_veste -%}Giacca{%- endcapture -%}
+    {%- assign vers = 'Domicile:Casa|Extérieur:Trasferta|Third:Terza|Avant-match:Pre-partita|Concept:Concept|Gardien:Portiere|Manches longues:Maniche lunghe|Rétro:Retro' | split: '|' -%}
+  {%- when 'nl' -%}
+    {%- capture t_accueil -%}Home{%- endcapture -%}
+    {%- capture t_type -%}Soort{%- endcapture -%}
+    {%- capture t_version -%}Versie{%- endcapture -%}
+    {%- capture t_saison -%}Seizoen{%- endcapture -%}
+    {%- capture t_club -%}Club of landenteam{%- endcapture -%}
+    {%- capture t_tout -%}Alles{%- endcapture -%}
+    {%- capture t_trier -%}Sorteren{%- endcapture -%}
+    {%- capture t_pop -%}Populair{%- endcapture -%}
+    {%- capture t_new -%}Nieuw{%- endcapture -%}
+    {%- capture t_asc -%}Prijs oplopend{%- endcapture -%}
+    {%- capture t_desc -%}Prijs aflopend{%- endcapture -%}
+    {%- capture t_filtrer -%}Filteren{%- endcapture -%}
+    {%- capture t_voir -%}Bekijk de hele pagina{%- endcapture -%}
+    {%- capture t_plus -%}Meer tonen{%- endcapture -%}
+    {%- capture t_vu -%}Gezien:{%- endcapture -%}
+    {%- capture t_sur -%}van{%- endcapture -%}
+    {%- capture t_art -%}artikel{%- endcapture -%}
+    {%- capture t_arts -%}artikelen{%- endcapture -%}
+    {%- capture t_effacer -%}Alles wissen{%- endcapture -%}
+    {%- capture t_rien -%}Geen artikelen met deze filters.{%- endcapture -%}
+    {%- capture t_autres -%}Andere{%- endcapture -%}
+    {%- capture t_fermer -%}Sluiten{%- endcapture -%}
+    {%- capture t_resultats -%}Bekijk resultaten{%- endcapture -%}
+    {%- capture t_vide -%}Hier staan nog geen artikelen.{%- endcapture -%}
+    {%- capture t_vieux -%}Eerdere seizoenen{%- endcapture -%}
+    {%- capture t_enfant -%}Kinderen{%- endcapture -%}
+    {%- capture t_veste -%}Jas{%- endcapture -%}
+    {%- assign vers = 'Domicile:Thuis|Extérieur:Uit|Third:Derde|Avant-match:Pre-match|Concept:Concept|Gardien:Keeper|Manches longues:Lange mouwen|Rétro:Retro' | split: '|' -%}
+  {%- else -%}
+    {%- capture t_accueil -%}Accueil{%- endcapture -%}
+    {%- capture t_type -%}Type{%- endcapture -%}
+    {%- capture t_version -%}Version{%- endcapture -%}
+    {%- capture t_saison -%}Saison{%- endcapture -%}
+    {%- capture t_club -%}Club ou sélection{%- endcapture -%}
+    {%- capture t_tout -%}Tout{%- endcapture -%}
+    {%- capture t_trier -%}Trier{%- endcapture -%}
+    {%- capture t_pop -%}Populaire{%- endcapture -%}
+    {%- capture t_new -%}Nouveautés{%- endcapture -%}
+    {%- capture t_asc -%}Prix croissant{%- endcapture -%}
+    {%- capture t_desc -%}Prix décroissant{%- endcapture -%}
+    {%- capture t_filtrer -%}Filtrer{%- endcapture -%}
+    {%- capture t_voir -%}Voir toute la page{%- endcapture -%}
+    {%- capture t_plus -%}Voir plus{%- endcapture -%}
+    {%- capture t_vu -%}Tu as vu{%- endcapture -%}
+    {%- capture t_sur -%}sur{%- endcapture -%}
+    {%- capture t_art -%}article{%- endcapture -%}
+    {%- capture t_arts -%}articles{%- endcapture -%}
+    {%- capture t_effacer -%}Tout effacer{%- endcapture -%}
+    {%- capture t_rien -%}Aucun article avec ces filtres.{%- endcapture -%}
+    {%- capture t_autres -%}Autres{%- endcapture -%}
+    {%- capture t_fermer -%}Fermer{%- endcapture -%}
+    {%- capture t_resultats -%}Voir les résultats{%- endcapture -%}
+    {%- capture t_vide -%}Aucun article ici pour l’instant.{%- endcapture -%}
+    {%- capture t_vieux -%}Anciennes saisons{%- endcapture -%}
+    {%- capture t_enfant -%}Enfant{%- endcapture -%}
+    {%- capture t_veste -%}Veste{%- endcapture -%}
+    {%- assign vers = '' | split: '|' -%}
+{%- endcase -%}
+{%- liquid
+  assign drapeaux = 'algerie:dz|allemagne:de|angleterre:gb-eng|argentine:ar|belgique:be|bresil:br|cameroun:cm|cote-d-ivoire:ci|croatie:hr|espagne:es|etats-unis:us|france:fr|italie:it|japon:jp|maroc:ma|mexique:mx|nigeria:ng|pays-bas:nl|portugal:pt|senegal:sn|tunisie:tn|uruguay:uy' | split: '|'
+  assign couleurs = 'arsenal:#EF0107:#FFFFFF|chelsea:#034694:#FFFFFF|liverpool:#C8102E:#F6EB61|manchester-city:#6CABDD:#FFFFFF|manchester-united:#DA291C:#111111|lille:#E01E13:#24216A|lyon:#FFFFFF:#1C2E6B|marseille:#FFFFFF:#2FAEE0|monaco:#E7192C:#FFFFFF|paris-saint-germain:#004170:#DA291C|athletic-bilbao:#EE2523:#FFFFFF|atletico-de-madrid:#CB3524:#272E61|fc-barcelone:#A50044:#004D98|real-betis:#0BB363:#FFFFFF|real-madrid:#FFFFFF:#FEBE10|ac-milan:#FB090B:#111111|as-roma:#8E1F2F:#F0BC42|inter-milan:#0068A8:#111111|juventus:#111111:#FFFFFF|naples:#12A0D7:#FFFFFF|bayer-leverkusen:#E32221:#111111|bayern-munich:#DC052D:#FFFFFF|borussia-dortmund:#FDE100:#111111|eintracht-francfort:#111111:#E1000F|rb-leipzig:#FFFFFF:#DD0741|basaksehir:#F37021:#1C2A4D|besiktas:#111111:#FFFFFF|fenerbahce:#FFED00:#163962|galatasaray:#A90432:#FDB912|trabzonspor:#8A1538:#4DAEE3|benfica:#E83030:#FFFFFF|braga:#D7192C:#FFFFFF|fc-porto:#003893:#FFFFFF|sporting-cp:#008057:#FFFFFF|vitoria-guimaraes:#FFFFFF:#111111|al-hilal:#1D4C9C:#FFFFFF|al-nassr:#FFDD00:#1E3A8A|boca-juniors:#103F79:#F3B229|flamengo:#C52613:#111111|inter-miami:#F7B5CD:#231F20' | split: '|'
+  assign menu = linklists['main-menu']
+  assign groupe = nil
+  assign rayon = nil
+  assign carte = '|'
+  assign ordre = ''
+  for l1 in menu.links
+    for l2 in l1.links
+      if l2.links.size > 0
+        if l2.object.handle == collection.handle
+          assign groupe = l2
+          assign rayon = l1
+        endif
+        for l3 in l2.links
+          assign carte = carte | append: l3.object.handle | append: '¦' | append: l3.title | append: '|'
+          if l3.object.handle == collection.handle
+            assign groupe = l2
+            assign rayon = l1
+          endif
+        endfor
+      endif
+    endfor
+  endfor
+  assign est_club = false
+  assign est_nation = false
+  if rayon.object.handle == 'nationalites' or collection.handle == 'nationalites'
+    assign est_nation = true
+  endif
+  for block in section.blocks
+    assign bout = block.type | split: '_'
+    if est_nation and bout[0] == 'pays'
+      assign ordre = ordre | append: bout[1] | append: '|'
+    elsif est_nation == false and bout[0] == 'club'
+      assign ordre = ordre | append: bout[1] | append: '|'
+    endif
+  endfor
+  if groupe and groupe.object.handle != collection.handle
+    assign est_club = true
+  endif
+-%}
+<style>
+  .mfk{--ink:#0a0f1a;--muted:#5b6474;--soft:#f3f5f8;--line:#e3e7ee;--acc:#0d66d9;max-width:1640px;margin:0 auto;padding:clamp(20px,2.2vw,40px) clamp(16px,3.8vw,72px) clamp(48px,6vw,110px);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .mfk *{box-sizing:border-box}
+  .mfk :is(h1,h2,h3,p,ul,fieldset,legend){margin:0;padding:0;border:0}
+  .mfk [hidden]{display:none !important}
+  .mfk ul{list-style:none}
+  .mfk button{font-family:inherit;cursor:pointer}
+  .mfk :is(a,button,input,summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .mfk__fil{display:flex;flex-wrap:wrap;gap:4px 8px;color:var(--muted);font:600 12.5px/1.6 Montserrat,sans-serif}
+  .mfk__fil a{color:inherit;text-decoration:none}.mfk__fil a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .mfk__fil b{color:var(--ink);font-weight:700}
+  .mfk__tete{display:flex;align-items:center;gap:clamp(12px,1.3vw,22px);margin:clamp(12px,1.2vw,20px) 0 clamp(18px,2.2vw,38px)}
+  .mfk__tete h1{color:inherit;font:italic 900 clamp(28px,3.5vw,60px)/1 Montserrat,sans-serif;letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
+  .mfk__ins{flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--soft)}
+  .mfk__ins img{display:block;width:100%;height:100%;object-fit:cover}
+  .mfk__ins img.ecu{width:72%;height:72%;object-fit:contain}
+  .mfk__ins i{display:block;width:100%;height:100%;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%)}
+  .mfk__tete .mfk__ins{width:clamp(54px,5vw,88px);height:clamp(54px,5vw,88px)}
+  .mfk__corps{display:grid;grid-template-columns:minmax(220px,264px) minmax(0,1fr);gap:clamp(28px,3vw,56px);align-items:start}
+  /* filtres */
+  .mfk__cote{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow-y:auto;overscroll-behavior:contain;padding:0 10px 20px 2px;scrollbar-width:thin;scrollbar-color:#cdd3dd transparent}
+  .mfk .mfk__gr{min-width:0;padding:15px 0 13px;border-top:1.5px solid var(--line)}
+  .mfk [data-filtres] .mfk__gr:first-child{padding-top:2px;border-top:0}
+  .mfk .mfk__gr legend{float:left}.mfk .mfk__gr legend + *{clear:both}
+  .mfk .mfk__gr :is(legend,h3){display:block;width:100%;padding-bottom:6px;color:var(--ink);font:italic 900 15px/1.2 Montserrat,sans-serif;text-transform:uppercase}
+  .mfk__o{display:flex;align-items:center;gap:11px;width:100%;min-height:33px;padding:0;border:0;background:none;color:var(--ink);font:500 15px/1.25 Montserrat,sans-serif;text-align:left;cursor:pointer}
+  .mfk__o input{flex:none;display:grid;place-items:center;width:21px;height:21px;margin:0;border:1.8px solid #b7bfcc;border-radius:7px;background:#fff;-webkit-appearance:none;appearance:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+  .mfk__o input::after{content:"";width:10px;height:5px;margin-top:-3px;border:solid #fff;border-width:0 0 2.4px 2.4px;transform:rotate(-45deg) scale(0);transition:transform .15s}
+  .mfk__o input:checked{border-color:var(--ink);background:var(--ink)}
+  .mfk__o input:checked::after{transform:rotate(-45deg) scale(1)}
+  .mfk__o:has(input:checked){font-weight:700}
+  .mfk__o small{margin-left:auto;color:var(--muted);font:600 13px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+  .mfk__o.zero{opacity:.42}
+  @media (hover:hover){.mfk__o:hover input{border-color:var(--ink)}}
+  .mfk__clubs a{display:flex;align-items:center;gap:11px;min-height:38px;padding:3px 12px 3px 6px;border-radius:12px;color:var(--ink);font:500 15px/1.25 Montserrat,sans-serif;text-decoration:none;transition:background-color .15s}
+  .mfk__clubs .mfk__ins{width:30px;height:30px}
+  .mfk__clubs a[aria-current]{background:var(--ink);color:#fff;font-weight:700}
+  .mfk__clubs a[aria-current] .mfk__ins{background:#fff}
+  @media (hover:hover){.mfk__clubs a:not([aria-current]):hover{background:var(--soft)}}
+  .mfk__tous{display:inline-block;margin-top:8px;padding:6px;color:var(--ink);font:700 14px/1.3 Montserrat,sans-serif;text-underline-offset:4px}
+  /* barre du haut */
+  .mfk__haut{display:flex;align-items:center;gap:12px;min-height:46px;margin-bottom:18px}
+  .mfk__nb{flex:none;color:var(--muted);font:500 15px/1.2 Montserrat,sans-serif}.mfk__nb b{color:var(--ink);font-weight:800}
+  .mfk__puces{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+  .mfk__puce{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 14px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:13px}
+  .mfk__puce::after{content:"";width:10px;height:10px;background:linear-gradient(45deg,transparent 43%,currentColor 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,currentColor 43% 57%,transparent 57%)}
+  .mfk__puce--v{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.mfk__puce--v::after{content:none}
+  .mfk__tri{position:relative;flex:none;margin-left:auto}
+  .mfk__tri select{height:46px;margin:0;padding:0 42px 0 20px;border:0;border-radius:99px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230a0f1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 18px center/11px;color:var(--ink);font:700 14px/1 Montserrat,sans-serif;-webkit-appearance:none;appearance:none;cursor:pointer}
+  /* produits */
+  .mfk__grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,2.2vw,40px) clamp(12px,1.1vw,20px)}
+  .mfk__p{display:block;min-width:0;color:var(--ink);text-decoration:none}
+  .mfk__img{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:clamp(14px,1.1vw,20px);background:var(--soft)}
+  .mfk__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .25s}
+  .mfk__img img + img{opacity:0}
+  @media (hover:hover){.mfk__p:hover .mfk__img img{transform:scale(1.04)}.mfk__p:hover .mfk__img img + img{opacity:1}}
+  .mfk__nom{display:block;margin-top:12px;font:600 clamp(14px,.95vw,16px)/1.35 Montserrat,sans-serif;text-wrap:pretty}
+  .mfk__prix{display:flex;align-items:baseline;gap:8px;margin-top:5px;font:800 clamp(15px,1vw,17px)/1.3 Montserrat,sans-serif}
+  .mfk__prix s{color:var(--muted);font-weight:500;font-size:.86em}
+  .mfk__rien{padding:clamp(36px,6vw,90px) 16px;text-align:center;font:600 17px/1.5 Montserrat,sans-serif}
+  .mfk__rien button{margin-top:16px}
+  .mfk__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:800 14px/1.2 Montserrat,sans-serif}
+  .mfk__suite{margin-top:clamp(32px,4vw,64px);text-align:center}
+  .mfk__suite p{margin-bottom:14px;color:var(--muted);font:500 14px/1.4 Montserrat,sans-serif}
+  .mfk__sh,.mfk__sb,.mfk__barre,.mfk__voile{display:none}
+  @media (max-width:1249px){.mfk__grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:999px){
+    .mfk__corps{display:block}
+    .mfk__grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 11px}
+    .mfk__tri--pc{display:none}
+    .mfk__haut{min-height:0;flex-wrap:wrap;margin-bottom:14px}
+    .mfk__puces{flex-basis:100%}
+    .mfk__voile{display:block;position:fixed;inset:0;z-index:2147482000;background:rgba(10,15,26,.5);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+    .mfk__cote{position:fixed;inset:auto 0 0;top:auto;z-index:2147482001;display:flex;flex-direction:column;max-height:86vh;max-height:86dvh;padding:0;overflow:hidden;border-radius:26px 26px 0 0;background:#fff;transform:translateY(102%);visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),visibility .32s}
+    .mfk.ouvert .mfk__cote{transform:none;visibility:visible}
+    .mfk.ouvert .mfk__voile{opacity:1;visibility:visible}
+    .mfk__sh{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px 20px;border-bottom:1.5px solid var(--line);font:italic 900 22px/1 Montserrat,sans-serif;text-transform:uppercase}
+    .mfk__sh button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--ink)}
+    .mfk__sc{overflow-y:auto;overscroll-behavior:contain;padding:14px 20px}
+    .mfk__o{min-height:46px;font-size:16px}.mfk__o input{width:24px;height:24px}
+    .mfk__clubs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.mfk__clubs a{min-height:46px}
+    .mfk__sb{display:block;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1.5px solid var(--line)}
+    .mfk__sb .mfk__btn{width:100%}
+    .mfk__barre{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:4px;width:max-content;margin:24px auto 0;padding:5px;border-radius:99px;background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(10,15,26,.22)}
+    .mfk__barre button,.mfk__barre select{display:inline-flex;align-items:center;gap:9px;height:46px;margin:0;padding:0 20px;border:0;border-radius:99px;font:800 14px/1 Montserrat,sans-serif;-webkit-appearance:none;appearance:none}
+    .mfk__barre button{background:var(--ink);color:#fff}
+    .mfk__barre button b{display:grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:#fff;color:var(--ink);font-size:12px}
+    .mfk__barre select{max-width:170px;background:none;color:var(--ink);text-align:center;text-overflow:ellipsis;field-sizing:content}
+  }
+  @media (prefers-reduced-motion:reduce){.mfk *{transition:none !important}}
+</style>
+<div class="mfk" id="mfk-{{ section.id }}">
+  <nav class="mfk__fil" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">{{ t_accueil }}</a>
+    {%- if groupe %}<span aria-hidden="true">/</span><span>{{ rayon.title }}</span>{% if est_club %}<span aria-hidden="true">/</span>{% if groupe.url != '#' %}<a href="{{ groupe.url }}">{{ groupe.title }}</a>{% else %}<span>{{ groupe.title }}</span>{% endif %}{% endif %}{% endif %}
+    <span aria-hidden="true">/</span><b aria-current="page">{{ collection.title }}</b></nav>
+  <div class="mfk__tete">
+    {%- liquid
+      assign ecu = collection.metafields.custom.ecusson.value
+      assign code = ''
+      assign ca = ''
+      assign cb = ''
+      for d in drapeaux
+        assign p = d | split: ':'
+        if p[0] == collection.handle
+          assign code = p[1]
+        endif
+      endfor
+      for d in couleurs
+        assign p = d | split: ':'
+        if p[0] == collection.handle
+          assign ca = p[1]
+          assign cb = p[2]
+        endif
+      endfor
+    -%}
+    {%- if ecu != blank or code != '' or ca != '' -%}<span class="mfk__ins" aria-hidden="true">{%- if ecu != blank -%}<img class="ecu" src="{{ ecu.preview_image | image_url: width: 200 }}" alt="">{%- elsif code != '' -%}<img src="https://flagcdn.com/w160/{{ code }}.png" alt="">{%- else -%}<i style="--a:{{ ca }};--b:{{ cb }}"></i>{%- endif -%}</span>{%- endif -%}
+    <h1>{{ collection.title }}</h1>
+  </div>
+  {%- paginate collection.products by 250 -%}
+  {%- capture cartes -%}
+    {%- for product in collection.products -%}
+      {%- liquid
+        assign club = ''
+        unless est_club
+          for c in product.collections
+            assign cle = '|' | append: c.handle | append: '¦'
+            if club == '' and carte contains cle
+              assign club = carte | split: cle | last | split: '|' | first
+            endif
+          endfor
+        endunless
+        assign lv = product.metafields.custom.version.value
+        assign vv = ''
+        assign tp = product.metafields.custom.type_produit.value | downcase
+        assign rangs = ''
+        for c in product.collections
+          assign rangs = rangs | append: '|' | append: c.handle | append: '|'
+        endfor
+        if tp contains 'enfant' or rangs contains '|ensembles-enfant|'
+          assign vv = vv | append: t_enfant | append: '|'
+        endif
+        if tp contains 'veste' or rangs contains '|vestes|'
+          assign vv = vv | append: t_veste | append: '|'
+        endif
+        for v in lv
+          assign nom = v
+          for t in vers
+            assign q = t | split: ':'
+            if q[0] == v
+              assign nom = q[1]
+            endif
+          endfor
+          assign vv = vv | append: nom | append: '|'
+        endfor
+      -%}
+      <a class="mfk__p" href="{{ product.url }}" data-club="{{ club | escape }}" data-version="{{ vv | escape }}" data-saison="{{ product.metafields.custom.saison.value | escape }}" data-prix="{{ product.price }}" data-date="{{ product.created_at | date: '%s' }}">
+        <span class="mfk__img">
+          {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 600 }}" srcset="{{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w" sizes="(max-width: 999px) 48vw, 22vw" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="600" height="600" loading="{% if forloop.index > 4 %}lazy{% else %}eager{% endif %}">{%- endif -%}
+          {%- if product.images[1] -%}<img src="{{ product.images[1] | image_url: width: 600 }}" alt="" width="600" height="600" loading="lazy">{%- endif -%}
+        </span>
+        <span class="mfk__nom">{{ product.title }}</span>
+        <span class="mfk__prix">{{ product.price | money }}{% if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</span>
+      </a>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- endpaginate -%}
+  <div class="mfk__voile" data-fermer></div>
+  <div class="mfk__corps">
+    <aside class="mfk__cote" aria-label="{{ t_filtrer }}">
+      <div class="mfk__sh"><span>{{ t_filtrer }}</span><button type="button" data-fermer aria-label="{{ t_fermer }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+      <div class="mfk__sc">
+        <div data-filtres></div>
+        {%- if groupe and groupe.links.size > 1 -%}
+        <div class="mfk__gr"><h3>{{ rayon.title }} · {{ groupe.title }}</h3>
+          <div class="mfk__clubs">
+          {%- for g in groupe.links -%}
+            {%- liquid
+              assign h = g.object.handle
+              assign e2 = g.object.metafields.custom.ecusson.value
+              assign code = ''
+              assign ca = ''
+              assign cb = ''
+              for d in drapeaux
+                assign p = d | split: ':'
+                if p[0] == h
+                  assign code = p[1]
+                endif
+              endfor
+              for d in couleurs
+                assign p = d | split: ':'
+                if p[0] == h
+                  assign ca = p[1]
+                  assign cb = p[2]
+                endif
+              endfor
+            -%}
+            <a href="{{ g.url }}"{% if h == collection.handle %} aria-current="page"{% endif %}><span class="mfk__ins" aria-hidden="true">{%- if e2 != blank -%}<img class="ecu" src="{{ e2.preview_image | image_url: width: 80 }}" alt="" loading="lazy">{%- elsif code != '' -%}<img src="https://flagcdn.com/w80/{{ code }}.png" alt="" loading="lazy">{%- elsif ca != '' -%}<i style="--a:{{ ca }};--b:{{ cb }}"></i>{%- endif -%}</span><span>{{ g.title }}</span></a>
+          {%- endfor -%}
+          </div>
+        </div>
+        {%- endif -%}
+      </div>
+      <div class="mfk__sb"><button type="button" class="mfk__btn" data-fermer><span>{{ t_resultats }} (<span data-n></span>)</span></button></div>
+    </aside>
+    <div>
+      <div class="mfk__haut"><p class="mfk__nb" role="status"><b data-n></b> <span data-mot></span></p><div class="mfk__puces" data-puces></div>
+        <div class="mfk__tri mfk__tri--pc"><select data-tri aria-label="{{ t_trier }}"><option value="">{{ t_trier }} : {{ t_pop }}</option><option value="new">{{ t_new }}</option><option value="asc">{{ t_asc }}</option><option value="desc">{{ t_desc }}</option></select></div></div>
+      <div class="mfk__grille" data-grille>{{ cartes }}</div>
+      <div class="mfk__rien" data-rien hidden><p>{% if collection.products_count == 0 %}{{ t_vide }}{% else %}{{ t_rien }}{% endif %}</p>{% if collection.products_count > 0 %}<button type="button" class="mfk__btn" data-raz>{{ t_effacer }}</button>{% endif %}</div>
+      <div class="mfk__suite" data-suite hidden><p>{{ t_vu }} <span data-vu></span> {{ t_sur }} <span data-n></span></p><button type="button" class="mfk__btn" data-plus>{{ t_plus }}</button></div>
+      <div class="mfk__barre"><button type="button" data-ouvrir><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>{{ t_filtrer }}<b data-actifs hidden></b></button><select data-tri aria-label="{{ t_trier }}"><option value="">{{ t_trier }}</option><option value="new">{{ t_new }}</option><option value="asc">{{ t_asc }}</option><option value="desc">{{ t_desc }}</option></select></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const R = document.getElementById('mfk-{{ section.id }}'), $ = (s) => R.querySelector(s), $$ = (s) => [...R.querySelectorAll(s)];
+  const PAS = 24, T = { tout: {{ t_tout | json }}, un: {{ t_art | json }}, des: {{ t_arts | json }}, raz: {{ t_effacer | json }}, vieux: {{ t_vieux | json }} };
+  const NOM = Object.fromEntries({{ vers | join: '|' | json }}.split('|').filter(Boolean).map(x => x.split(':')));
+  // ordre des filtres : clubs, puis sélections
+  const ENFANT = {{ t_enfant | json }}, VESTE = {{ t_veste | json }};
+  const CLES = { enfant: ENFANT, domicile: 'Domicile', exterieur: 'Extérieur', third: 'Third', avantmatch: 'Avant-match', concept: 'Concept', gardien: 'Gardien', manches: 'Manches longues', retro: 'Rétro', veste: VESTE };
+  // l’ordre vient des blocs de la section (à glisser dans l’éditeur du thème)
+  let cles = {{ ordre | json }}.split('|').filter(Boolean);
+  if (!cles.length) cles = {% if est_nation %}['veste', 'domicile', 'exterieur', 'gardien', 'concept', 'enfant']{% else %}Object.keys(CLES){% endif %};
+  const ORDRE = cles.map(x => NOM[CLES[x]] || CLES[x]);
+  const G = [['club', {{ t_club | json }}], {% if section.settings.saison_avant %}['saison', {{ t_saison | json }}], ['version', {{ t_version | json }}]{% else %}['version', {{ t_version | json }}], ['saison', {{ t_saison | json }}]{% endif %}];
+  const P = $$('.mfk__p').map((el, i) => ({ el, i, prix: +el.dataset.prix, date: +el.dataset.date, v: Object.fromEntries(G.map(([k]) => [k, (el.dataset[k] || '').split('|').map(x => x.trim()).filter(Boolean)])) }));
+  const choix = Object.fromEntries(G.map(([k]) => [k, new Set()]));
+  let tri = '', max = PAS;
+  // les saisons d’avant l’an dernier vont ensemble dans « Anciennes saisons »
+  const auj = new Date(), an = auj.getFullYear() - (auj.getMonth() < 6 ? 1 : 0);
+  P.forEach(p => { p.v.saison = p.v.saison.map(x => (parseInt(x, 10) || an) < an - 1 ? T.vieux : x); });
+  const noms = {};
+  G.forEach(([k]) => {
+    const s = [...new Set(P.flatMap(p => p.v[k]))];
+    s.sort((a, b) => k === 'version' ? ORDRE.indexOf(a) - ORDRE.indexOf(b) : k === 'saison' ? (a === T.vieux) - (b === T.vieux) || b.localeCompare(a, undefined, { numeric: true }) : a.localeCompare(b));
+    noms[k] = s;
+  });
+  // sur Vestes, Enfants… une case qui concerne tous les produits ne sert à rien ; sur un club ou une sélection on la garde
+  const FIXE = {% if groupe %}true{% else %}false{% endif %};
+  if (!FIXE) noms.version = noms.version.filter(x => P.some(p => !p.v.version.includes(x)));
+  noms.version = noms.version.filter(x => ORDRE.includes(x));
+  const utiles = G.filter(([k]) => noms[k].length > (FIXE || k === 'version' ? 0 : 1) || (noms[k].length === 1 && P.some(p => !p.v[k].length)));
+  // lien partageable : ?version=…&saison=…
+  const url = new URLSearchParams(location.search);
+  utiles.forEach(([k]) => (url.get(k) || '').split('|').forEach(x => { if (noms[k].includes(x)) choix[k].add(x); }));
+  if (['new', 'asc', 'desc'].includes(url.get('tri'))) tri = url.get('tri');
+  const passe = (p, sauf) => utiles.every(([k]) => k === sauf || !choix[k].size || p.v[k].some(x => choix[k].has(x)));
+  const F = $('[data-filtres]');
+  const ligne = (k, val, txt) => { const l = document.createElement('label'); l.className = 'mfk__o'; const i = document.createElement('input'); i.type = 'checkbox'; i.dataset.k = k; i.value = val; const s = document.createElement('span'); s.textContent = txt; const n = document.createElement('small'); l.append(i, s, n); return l; };
+  if (P.length && utiles.length) { const d = document.createElement('div'); d.className = 'mfk__gr'; d.append(ligne('*', '', T.tout)); F.append(d); }
+  utiles.forEach(([k, titre]) => { const f = document.createElement('fieldset'); f.className = 'mfk__gr'; const g = document.createElement('legend'); g.textContent = titre; f.append(g, ...noms[k].map(x => ligne(k, x, x))); F.append(f); });
+  const raz = () => { G.forEach(([k]) => choix[k].clear()); max = PAS; };
+  const maj = () => {
+    const vus = P.filter(p => passe(p));
+    vus.sort((a, b) => tri === 'asc' ? a.prix - b.prix : tri === 'desc' ? b.prix - a.prix : tri === 'new' ? b.date - a.date : a.i - b.i);
+    const grille = $('[data-grille]');
+    P.forEach(p => { p.el.hidden = true; });
+    vus.forEach((p, n) => { p.el.hidden = n >= max; grille.append(p.el); });
+    const actifs = G.reduce((n, [k]) => n + choix[k].size, 0);
+    $$('.mfk__o').forEach(l => {
+      const i = l.querySelector('input'), k = i.dataset.k;
+      if (k === '*') { i.checked = !actifs; l.querySelector('small').textContent = P.length; return; }
+      const n = P.filter(p => passe(p, k) && p.v[k].includes(i.value)).length;
+      i.checked = choix[k].has(i.value); l.querySelector('small').textContent = n; l.classList.toggle('zero', !n && !i.checked);
+    });
+    $$('[data-n]').forEach(e => { e.textContent = vus.length; });
+    $('[data-mot]').textContent = vus.length > 1 ? T.des : T.un;
+    $('[data-rien]').hidden = vus.length > 0;
+    $('[data-suite]').hidden = vus.length <= max; $('[data-vu]').textContent = Math.min(max, vus.length);
+    const a = $('[data-actifs]'); a.hidden = !actifs; a.textContent = actifs;
+    $('[data-ouvrir]').hidden = !utiles.length && !$('.mfk__clubs');
+    const z = $('[data-puces]'); z.textContent = '';
+    G.forEach(([k]) => choix[k].forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mfk__puce'; b.textContent = x; b.onclick = () => { choix[k].delete(x); max = PAS; maj(); }; z.append(b); }));
+    if (actifs > 1) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mfk__puce mfk__puce--v'; b.textContent = T.raz; b.onclick = () => { raz(); maj(); }; z.append(b); }
+    $$('[data-tri]').forEach(s => { s.value = tri; });
+    const u = new URL(location.href); G.forEach(([k]) => choix[k].size ? u.searchParams.set(k, [...choix[k]].join('|')) : u.searchParams.delete(k)); tri ? u.searchParams.set('tri', tri) : u.searchParams.delete('tri');
+    history.replaceState(history.state, '', u);
+  };
+  F.addEventListener('change', (e) => { const i = e.target, k = i.dataset.k; if (k === '*') raz(); else { i.checked ? choix[k].add(i.value) : choix[k].delete(i.value); max = PAS; } maj(); });
+  $$('[data-tri]').forEach(s => s.addEventListener('change', () => { tri = s.value; max = PAS; maj(); }));
+  $('[data-plus]').addEventListener('click', () => { max += PAS; maj(); });
+  const r = $('[data-raz]'); r && r.addEventListener('click', () => { raz(); maj(); });
+  const panneau = (on) => { R.classList.toggle('ouvert', on); document.documentElement.style.overflow = on ? 'hidden' : ''; if (on) $('.mfk__sh button').focus({ preventScroll: true }); else $('[data-ouvrir]').focus({ preventScroll: true }); };
+  $('[data-ouvrir]').addEventListener('click', () => panneau(true));
+  $$('[data-fermer]').forEach(b => b.addEventListener('click', () => panneau(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && R.classList.contains('ouvert')) panneau(false); });
+  matchMedia('(min-width:1000px)').addEventListener('change', () => { R.classList.remove('ouvert'); document.documentElement.style.overflow = ''; });
+  maj();
+})();
+</script>
+{% schema %}
+{
+ "name": "MF – Page collection",
+ "tag": "section",
+ "class": "mf-collection",
+ "enabled_on": {
+  "templates": [
+   "collection"
+  ]
+ },
+ "settings": [
+  {
+   "type": "paragraph",
+   "content": "Glisse les blocs pour changer l’ordre des filtres. « Club » : pages des clubs. « Pays » : pages des sélections. L’œil enlève un filtre."
+  },
+  {
+   "type": "checkbox",
+   "id": "saison_avant",
+   "label": "Mettre Saison au-dessus de Version",
+   "default": false
+  }
+ ],
+ "blocks": [
+  {
+   "type": "club_enfant",
+   "name": "Club · Enfant",
+   "limit": 1
+  },
+  {
+   "type": "club_domicile",
+   "name": "Club · Domicile",
+   "limit": 1
+  },
+  {
+   "type": "club_exterieur",
+   "name": "Club · Extérieur",
+   "limit": 1
+  },
+  {
+   "type": "club_third",
+   "name": "Club · Third",
+   "limit": 1
+  },
+  {
+   "type": "club_avantmatch",
+   "name": "Club · Avant-match",
+   "limit": 1
+  },
+  {
+   "type": "club_concept",
+   "name": "Club · Concept",
+   "limit": 1
+  },
+  {
+   "type": "club_gardien",
+   "name": "Club · Gardien",
+   "limit": 1
+  },
+  {
+   "type": "club_manches",
+   "name": "Club · Manches longues",
+   "limit": 1
+  },
+  {
+   "type": "club_retro",
+   "name": "Club · Rétro",
+   "limit": 1
+  },
+  {
+   "type": "club_veste",
+   "name": "Club · Veste",
+   "limit": 1
+  },
+  {
+   "type": "pays_enfant",
+   "name": "Pays · Enfant",
+   "limit": 1
+  },
+  {
+   "type": "pays_domicile",
+   "name": "Pays · Domicile",
+   "limit": 1
+  },
+  {
+   "type": "pays_exterieur",
+   "name": "Pays · Extérieur",
+   "limit": 1
+  },
+  {
+   "type": "pays_third",
+   "name": "Pays · Third",
+   "limit": 1
+  },
+  {
+   "type": "pays_avantmatch",
+   "name": "Pays · Avant-match",
+   "limit": 1
+  },
+  {
+   "type": "pays_concept",
+   "name": "Pays · Concept",
+   "limit": 1
+  },
+  {
+   "type": "pays_gardien",
+   "name": "Pays · Gardien",
+   "limit": 1
+  },
+  {
+   "type": "pays_manches",
+   "name": "Pays · Manches longues",
+   "limit": 1
+  },
+  {
+   "type": "pays_retro",
+   "name": "Pays · Rétro",
+   "limit": 1
+  },
+  {
+   "type": "pays_veste",
+   "name": "Pays · Veste",
+   "limit": 1
+  }
+ ],
+ "presets": [
+  {
+   "name": "MF – Page collection",
+   "blocks": [
+    {
+     "type": "club_enfant"
+    },
+    {
+     "type": "club_domicile"
+    },
+    {
+     "type": "club_exterieur"
+    },
+    {
+     "type": "club_third"
+    },
+    {
+     "type": "club_avantmatch"
+    },
+    {
+     "type": "club_concept"
+    },
+    {
+     "type": "club_gardien"
+    },
+    {
+     "type": "club_manches"
+    },
+    {
+     "type": "club_retro"
+    },
+    {
+     "type": "club_veste"
+    },
+    {
+     "type": "pays_veste"
+    },
+    {
+     "type": "pays_domicile"
+    },
+    {
+     "type": "pays_exterieur"
+    },
+    {
+     "type": "pays_gardien"
+    },
+    {
+     "type": "pays_concept"
+    },
+    {
+     "type": "pays_enfant"
+    }
+   ]
+  }
+ ]
+}
+{% endschema %}
