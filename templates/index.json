@@ -198,32 +198,6 @@
         "marge_bas": 40
       }
     },
-    "featured-collection": {
-      "type": "featured-collection",
-      "disabled": true,
-      "settings": {
-        "collection": "saison-2027-2028",
-        "products": [],
-        "full_width": true,
-        "stack_products": false,
-        "show_progress_bar": true,
-        "products_count": 6,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "subheading": "",
-        "title": "Saison 2027-2028",
-        "content": "",
-        "link_url": "",
-        "link_text": "Tout voir",
-        "background": "#ffffff",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
-      }
-    },
     "impact_text_cXyFCq": {
       "type": "impact-text",
       "blocks": {
@@ -332,22 +306,6 @@
         "button_text_color": ""
       }
     },
-    "scrolling_text_z9VeQg": {
-      "type": "scrolling-text",
-      "name": "Scrolling text",
-      "settings": {
-        "full_width": true,
-        "text": "PROMOS • PROMOS • PROMOS •",
-        "text_size": "xlarge",
-        "text_style": "fill",
-        "scrolling_mode": "auto",
-        "scrolling_speed": 10,
-        "background": "#0b0b0c",
-        "background_gradient": "",
-        "text_color": "#ffffff",
-        "text_gradient": ""
-      }
-    },
     "mf_collection_vedette_7eTqq3": {
       "type": "mf-collection-vedette",
       "name": "MF – Collection vedette",
@@ -396,60 +354,20 @@
         "bas": 48
       }
     },
-    "featured_collection_edWE4m": {
-      "type": "featured-collection",
-      "disabled": true,
-      "name": "Featured collection",
+    "scrolling_text_z9VeQg": {
+      "type": "scrolling-text",
+      "name": "Scrolling text",
       "settings": {
-        "collection": "ensembles-adulte-courts",
-        "products": [],
         "full_width": true,
-        "stack_products": false,
-        "show_progress_bar": true,
-        "products_count": 6,
-        "products_per_row_mobile": "1",
-        "products_per_row_desktop": 3,
-        "subheading": "",
-        "title": "Ensembles court",
-        "content": "",
-        "link_url": "",
-        "link_text": "Tout voir",
-        "background": "#ffffff",
+        "text": "PROMOS • PROMOS • PROMOS •",
+        "text_size": "xlarge",
+        "text_style": "fill",
+        "scrolling_mode": "auto",
+        "scrolling_speed": 10,
+        "background": "#0b0b0c",
         "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
-      }
-    },
-    "featured_collection_nKEbh9": {
-      "type": "featured-collection",
-      "disabled": true,
-      "name": "Featured collection",
-      "settings": {
-        "collection": "veste",
-        "products": [
-          "veste-bresil-noir"
-        ],
-        "full_width": true,
-        "stack_products": false,
-        "show_progress_bar": true,
-        "products_count": 6,
-        "products_per_row_mobile": "1",
-        "products_per_row_desktop": 3,
-        "subheading": "",
-        "title": "Vestes",
-        "content": "",
-        "link_url": "",
-        "link_text": "Tout voir",
-        "background": "#ffffff",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
+        "text_color": "#ffffff",
+        "text_gradient": ""
       }
     },
     "mf_offres_6Kw3Nx": {
@@ -510,15 +428,12 @@
     "mf_vestiaire_A7FcXC",
     "mf_collection_vedette_hfYDXD",
     "mf_clubs_reMJJn",
-    "featured-collection",
     "impact_text_cXyFCq",
     "impact_text_9jeLbi",
     "impact_text_NTL3Ph",
-    "scrolling_text_z9VeQg",
     "mf_collection_vedette_7eTqq3",
     "mf_collection_vedette_aWa7e9",
-    "featured_collection_edWE4m",
-    "featured_collection_nKEbh9",
+    "scrolling_text_z9VeQg",
     "mf_offres_6Kw3Nx",
     "mf_avis_AeF7gw"
   ]
