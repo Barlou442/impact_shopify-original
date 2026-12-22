@@ -48,6 +48,21 @@
     "mf_collection_DaHBBG": {
       "type": "mf-collection",
       "blocks": {
+        "premiers_WcnyXy": {
+          "type": "premiers",
+          "settings": {
+            "produits": [
+              "maillot-bresil-panthere",
+              "maillot-france-2026-vert",
+              "maillot-inter-miami-special-gta-6",
+              "maillot-psg-25-26-night-edition",
+              "maillot-psg-27-28-avant-match-player",
+              "maillot-psg-27-28-third-player",
+              "maillot-real-madrid-rose",
+              "veste-bresil-noir"
+            ]
+          }
+        },
         "club_domicile_LxANqP": {
           "type": "club_domicile",
           "settings": {}
@@ -114,6 +129,7 @@
         }
       },
       "block_order": [
+        "premiers_WcnyXy",
         "club_domicile_LxANqP",
         "club_exterieur_hWUNpy",
         "club_third_rMRPJt",
