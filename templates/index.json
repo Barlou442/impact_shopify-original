@@ -184,6 +184,7 @@
         "produits": [],
         "nombre": 8,
         "affiche_produits": false,
+        "image": "shopify://shop_images/affiche-saison-27-28.webp",
         "titre": "",
         "phrase_oui": true,
         "phrase": "",
