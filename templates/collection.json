@@ -133,13 +133,56 @@
       ],
       "name": "MF – Page collection",
       "settings": {
-        "saison_avant": false
+        "saison_avant": false,
+        "aussi": true
+      }
+    },
+    "mf_offres_KJk73N": {
+      "type": "mf-offres",
+      "blocks": {
+        "noel_FWchkc": {
+          "type": "noel",
+          "settings": {
+            "code": "NOEL10"
+          }
+        },
+        "livraison_QWk7Lw": {
+          "type": "livraison",
+          "settings": {
+            "lien": ""
+          }
+        },
+        "flocage_xiKpRn": {
+          "type": "flocage",
+          "settings": {
+            "lien": ""
+          }
+        },
+        "badges_wAADam": {
+          "type": "badges",
+          "settings": {
+            "lien": ""
+          }
+        }
+      },
+      "block_order": [
+        "noel_FWchkc",
+        "livraison_QWk7Lw",
+        "flocage_xiKpRn",
+        "badges_wAADam"
+      ],
+      "name": "MF – Cartes d'offre",
+      "settings": {
+        "titre": "",
+        "marge_haut": 40,
+        "marge_bas": 40
       }
     }
   },
   "order": [
     "banner",
     "main",
-    "mf_collection_DaHBBG"
+    "mf_collection_DaHBBG",
+    "mf_offres_KJk73N"
   ]
 }
