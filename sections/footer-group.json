@@ -140,11 +140,29 @@
             "show_menu_title": true,
             "menu_title": ""
           }
+        },
+        "links_zEagC4": {
+          "type": "links",
+          "settings": {
+            "menu": "pied-aide",
+            "show_menu_title": true,
+            "menu_title": ""
+          }
+        },
+        "links_Q4Bq9A": {
+          "type": "links",
+          "settings": {
+            "menu": "pied-informations",
+            "show_menu_title": true,
+            "menu_title": ""
+          }
         }
       },
       "block_order": [
         "newsletter",
-        "links"
+        "links",
+        "links_zEagC4",
+        "links_Q4Bq9A"
       ],
       "settings": {
         "show_social_media": true,
