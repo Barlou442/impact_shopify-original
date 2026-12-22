@@ -118,6 +118,29 @@
         "padding_bottom": 64
       }
     },
+    "mf_collection_vedette_hfYDXD": {
+      "type": "mf-collection-vedette",
+      "name": "MF – Collection vedette",
+      "settings": {
+        "style": "affiche",
+        "collection": "saison-2027-2028",
+        "produits": [],
+        "nombre": 8,
+        "affiche_produits": false,
+        "image": "shopify://shop_images/affiche-saison-27-28.webp",
+        "titre": "",
+        "phrase_oui": true,
+        "phrase": "",
+        "bouton": "",
+        "gros": "27/28",
+        "fond": "#1b1a1c",
+        "texte": "#ffffff",
+        "bouton_fond": "#ffffff",
+        "bouton_texte": "#0b1220",
+        "haut": 0,
+        "bas": 0
+      }
+    },
     "mf_clubs_reMJJn": {
       "type": "mf-clubs",
       "blocks": {
@@ -173,29 +196,6 @@
         "titre": "",
         "marge_haut": 40,
         "marge_bas": 40
-      }
-    },
-    "mf_collection_vedette_hfYDXD": {
-      "type": "mf-collection-vedette",
-      "name": "MF – Collection vedette",
-      "settings": {
-        "style": "affiche",
-        "collection": "saison-2027-2028",
-        "produits": [],
-        "nombre": 8,
-        "affiche_produits": false,
-        "image": "shopify://shop_images/affiche-saison-27-28.webp",
-        "titre": "",
-        "phrase_oui": true,
-        "phrase": "",
-        "bouton": "",
-        "gros": "27/28",
-        "fond": "#1b1a1c",
-        "texte": "#ffffff",
-        "bouton_fond": "#ffffff",
-        "bouton_texte": "#0b1220",
-        "haut": 48,
-        "bas": 48
       }
     },
     "featured-collection": {
@@ -354,7 +354,11 @@
       "settings": {
         "style": "defile",
         "collection": "ensembles-enfant",
-        "produits": [],
+        "produits": [
+          "ensemble-enfant-psg-26-27-domicile",
+          "ensemble-enfant-psg-25-26-night-edition",
+          "ensemble-enfant-psg-26-27-exterieur"
+        ],
         "nombre": 8,
         "affiche_produits": false,
         "titre": "",
@@ -504,8 +508,8 @@
     "slideshow",
     "scrolling-text",
     "mf_vestiaire_A7FcXC",
-    "mf_clubs_reMJJn",
     "mf_collection_vedette_hfYDXD",
+    "mf_clubs_reMJJn",
     "featured-collection",
     "impact_text_cXyFCq",
     "impact_text_9jeLbi",
