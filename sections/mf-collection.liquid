@@ -25,7 +25,6 @@
     {%- capture t_vieux -%}Past seasons{%- endcapture -%}
     {%- capture t_enfant -%}Kids{%- endcapture -%}
     {%- capture t_veste -%}Jacket{%- endcapture -%}
-    {%- capture t_aussi -%}You’ll also like{%- endcapture -%}
     {%- assign vers = 'Domicile:Home|Extérieur:Away|Third:Third|Avant-match:Pre-match|Concept:Concept|Gardien:Goalkeeper|Manches longues:Long sleeves|Rétro:Retro' | split: '|' -%}
   {%- when 'es' -%}
     {%- capture t_accueil -%}Inicio{%- endcapture -%}
@@ -52,7 +51,6 @@
     {%- capture t_vieux -%}Temporadas anteriores{%- endcapture -%}
     {%- capture t_enfant -%}Niños{%- endcapture -%}
     {%- capture t_veste -%}Chaqueta{%- endcapture -%}
-    {%- capture t_aussi -%}También te gustará{%- endcapture -%}
     {%- assign vers = 'Domicile:Local|Extérieur:Visitante|Third:Tercera|Avant-match:Prepartido|Concept:Concepto|Gardien:Portero|Manches longues:Manga larga|Rétro:Retro' | split: '|' -%}
   {%- when 'de' -%}
     {%- capture t_accueil -%}Start{%- endcapture -%}
@@ -79,7 +77,6 @@
     {%- capture t_vieux -%}Frühere Saisons{%- endcapture -%}
     {%- capture t_enfant -%}Kinder{%- endcapture -%}
     {%- capture t_veste -%}Jacke{%- endcapture -%}
-    {%- capture t_aussi -%}Das gefällt dir auch{%- endcapture -%}
     {%- assign vers = 'Domicile:Heim|Extérieur:Auswärts|Third:Third|Avant-match:Pre-Match|Concept:Konzept|Gardien:Torwart|Manches longues:Langarm|Rétro:Retro' | split: '|' -%}
   {%- when 'it' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
@@ -106,7 +103,6 @@
     {%- capture t_vieux -%}Stagioni passate{%- endcapture -%}
     {%- capture t_enfant -%}Bambino{%- endcapture -%}
     {%- capture t_veste -%}Giacca{%- endcapture -%}
-    {%- capture t_aussi -%}Ti piacerà anche{%- endcapture -%}
     {%- assign vers = 'Domicile:Casa|Extérieur:Trasferta|Third:Terza|Avant-match:Pre-partita|Concept:Concept|Gardien:Portiere|Manches longues:Maniche lunghe|Rétro:Retro' | split: '|' -%}
   {%- when 'nl' -%}
     {%- capture t_accueil -%}Home{%- endcapture -%}
@@ -133,7 +129,6 @@
     {%- capture t_vieux -%}Eerdere seizoenen{%- endcapture -%}
     {%- capture t_enfant -%}Kinderen{%- endcapture -%}
     {%- capture t_veste -%}Jas{%- endcapture -%}
-    {%- capture t_aussi -%}Dit vind je ook leuk{%- endcapture -%}
     {%- assign vers = 'Domicile:Thuis|Extérieur:Uit|Third:Derde|Avant-match:Pre-match|Concept:Concept|Gardien:Keeper|Manches longues:Lange mouwen|Rétro:Retro' | split: '|' -%}
   {%- else -%}
     {%- capture t_accueil -%}Accueil{%- endcapture -%}
@@ -160,7 +155,6 @@
     {%- capture t_vieux -%}Anciennes saisons{%- endcapture -%}
     {%- capture t_enfant -%}Enfant{%- endcapture -%}
     {%- capture t_veste -%}Veste{%- endcapture -%}
-    {%- capture t_aussi -%}Tu vas aussi aimer{%- endcapture -%}
     {%- assign vers = '' | split: '|' -%}
 {%- endcase -%}
 {%- liquid
@@ -382,13 +376,7 @@
         assign vus = vus | append: p.handle | append: '|'
       endfor
       if section.settings.aussi and collection.products_count < 8 and collection.handle != 'best-sellers'
-        assign sources = ''
-        for g in groupe.links
-          if g.object.handle != collection.handle and g.object.products_count > 0
-            assign sources = sources | append: g.object.handle | append: ','
-          endif
-        endfor
-        assign sources = sources | append: 'best-sellers,all' | split: ','
+        assign sources = 'best-sellers' | split: ','
       endif
     -%}
     {%- for h in sources -%}
@@ -457,7 +445,7 @@
       <div class="mfk__suite" data-suite hidden><p>{{ t_vu }} <span data-vu></span> {{ t_sur }} <span data-n></span></p><button type="button" class="mfk__btn" data-plus>{{ t_plus }}</button></div>
       <div class="mfk__barre"><button type="button" data-ouvrir><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>{{ t_filtrer }}<b data-actifs hidden></b></button><select data-tri aria-label="{{ t_trier }}"><option value="">{{ t_trier }}</option><option value="new">{{ t_new }}</option><option value="asc">{{ t_asc }}</option><option value="desc">{{ t_desc }}</option></select></div>
       {%- if pris > 0 %}
-      <div class="mfk__aussi"><h2>{{ t_aussi }}</h2><div class="mfk__grille">{{ aussi }}</div></div>
+      <div class="mfk__aussi"><h2>{{ collections['best-sellers'].title }}</h2><div class="mfk__grille">{{ aussi }}</div></div>
       {%- endif %}
     </div>
   </div>
@@ -564,7 +552,7 @@
   {
    "type": "checkbox",
    "id": "aussi",
-   "label": "Afficher « Tu vas aussi aimer »",
+   "label": "Afficher les best-sellers",
    "info": "Seulement sur les pages avec moins de 8 articles.",
    "default": true
   }
