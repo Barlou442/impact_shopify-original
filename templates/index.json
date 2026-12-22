@@ -446,14 +446,14 @@
         "noel_3zQrFj": {
           "type": "noel",
           "settings": {
-            "image": "shopify://shop_images/carte-noel-boite.webp",
+            "image": "shopify://shop_images/carte-noel-boite-grande.webp",
             "code": "NOEL10"
           }
         },
         "livraison_4VBhWx": {
           "type": "livraison",
           "settings": {
-            "image": "shopify://shop_images/carte-livraison.webp",
+            "image": "shopify://shop_images/carte-livraison-grande.webp",
             "lien": ""
           }
         },
