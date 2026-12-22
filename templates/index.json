@@ -123,6 +123,7 @@
       "name": "MF – Collection vedette",
       "settings": {
         "style": "affiche",
+        "ambiance": "rouge",
         "collection": "saison-2027-2028",
         "produits": [],
         "nombre": 8,
@@ -137,6 +138,7 @@
         "texte": "#ffffff",
         "bouton_fond": "#ffffff",
         "bouton_texte": "#0b1220",
+        "gros_couleur": "#ffffff",
         "haut": 0,
         "bas": 0
       }
@@ -311,6 +313,7 @@
       "name": "MF – Collection vedette",
       "settings": {
         "style": "defile",
+        "ambiance": "fonce",
         "collection": "ensembles-enfant",
         "produits": [
           "ensemble-enfant-psg-26-27-domicile",
@@ -328,6 +331,7 @@
         "texte": "#ffffff",
         "bouton_fond": "#ffffff",
         "bouton_texte": "#0b1220",
+        "gros_couleur": "#ffffff",
         "haut": 48,
         "bas": 48
       }
@@ -337,6 +341,7 @@
       "name": "MF – Collection vedette",
       "settings": {
         "style": "banniere",
+        "ambiance": "rouge",
         "collection": "vestes",
         "produits": [],
         "nombre": 8,
@@ -350,6 +355,7 @@
         "texte": "#ffffff",
         "bouton_fond": "#ffffff",
         "bouton_texte": "#0b1220",
+        "gros_couleur": "#ffffff",
         "haut": 48,
         "bas": 48
       }
