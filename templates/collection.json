@@ -166,14 +166,14 @@
         "livraison_QWk7Lw": {
           "type": "livraison",
           "settings": {
-            "image": "shopify://shop_images/carte-livraison-barca-noir-3.webp",
+            "image": "shopify://shop_images/carte-livraison-barca-rose.webp",
             "lien": ""
           }
         },
-        "flocage_xiKpRn": {
-          "type": "flocage",
+        "short_HVHjdF": {
+          "type": "short",
           "settings": {
-            "image": "shopify://shop_images/carte-flocage-grande.webp",
+            "image": "shopify://shop_images/carte-maillot-short.webp",
             "lien": ""
           }
         },
@@ -187,7 +187,7 @@
       "block_order": [
         "noel_FWchkc",
         "livraison_QWk7Lw",
-        "flocage_xiKpRn",
+        "short_HVHjdF",
         "badges_wAADam"
       ],
       "name": "MF – Cartes d'offre",
