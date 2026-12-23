@@ -61,6 +61,7 @@
         "slide-1",
         "slide-2"
       ],
+      "disabled": true,
       "settings": {
         "full_width": true,
         "allow_transparent_header": true,
@@ -88,6 +89,7 @@
             "direct": true,
             "nom": "",
             "numero": "10",
+            "duree": 0,
             "c_texte": "#ffffff",
             "c_bouton": "#ffd483",
             "c_btexte": "#1c1426",
@@ -106,6 +108,7 @@
             "direct": true,
             "nom": "",
             "numero": "10",
+            "duree": 0,
             "c_texte": "#ffffff",
             "c_bouton": "#ffffff",
             "c_btexte": "#0b0f33",
@@ -120,8 +123,7 @@
       ],
       "name": "MF Bannières",
       "settings": {
-        "auto": true,
-        "vitesse": 6
+        "auto": true
       }
     },
     "scrolling-text": {
