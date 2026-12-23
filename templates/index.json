@@ -343,8 +343,15 @@
         "style": "banniere",
         "ambiance": "rouge",
         "collection": "vestes",
-        "produits": [],
-        "nombre": 8,
+        "produits": [
+          "veste-bresil-noir",
+          "veste-bresil-vert-menthe",
+          "veste-bresil-creme",
+          "veste-bresil-bleu-marine",
+          "veste-bresil-blanc-et-vert",
+          "veste-bresil-bleu-clair"
+        ],
+        "nombre": 3,
         "affiche_produits": false,
         "titre": "",
         "phrase_oui": true,
