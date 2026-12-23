@@ -200,6 +200,35 @@
         "marge_bas": 40
       }
     },
+    "mf_collection_vedette_aWa7e9": {
+      "type": "mf-collection-vedette",
+      "name": "MF – Collection vedette",
+      "settings": {
+        "style": "banniere",
+        "ambiance": "rouge",
+        "collection": "vestes",
+        "produits": [
+          "veste-bresil-noir",
+          "veste-bresil-vert-menthe",
+          "veste-bresil-creme",
+          "veste-bresil-bleu-marine"
+        ],
+        "nombre": 3,
+        "affiche_produits": false,
+        "titre": "",
+        "phrase_oui": true,
+        "phrase": "",
+        "bouton": "",
+        "gros": "27/28",
+        "fond": "#1b1a1c",
+        "texte": "#ffffff",
+        "bouton_fond": "#ffffff",
+        "bouton_texte": "#0b1220",
+        "gros_couleur": "#ffffff",
+        "haut": 48,
+        "bas": 48
+      }
+    },
     "impact_text_cXyFCq": {
       "type": "impact-text",
       "blocks": {
@@ -336,35 +365,6 @@
         "bas": 48
       }
     },
-    "mf_collection_vedette_aWa7e9": {
-      "type": "mf-collection-vedette",
-      "name": "MF – Collection vedette",
-      "settings": {
-        "style": "banniere",
-        "ambiance": "rouge",
-        "collection": "vestes",
-        "produits": [
-          "veste-bresil-noir",
-          "veste-bresil-vert-menthe",
-          "veste-bresil-creme",
-          "veste-bresil-bleu-marine"
-        ],
-        "nombre": 3,
-        "affiche_produits": false,
-        "titre": "",
-        "phrase_oui": true,
-        "phrase": "",
-        "bouton": "",
-        "gros": "27/28",
-        "fond": "#1b1a1c",
-        "texte": "#ffffff",
-        "bouton_fond": "#ffffff",
-        "bouton_texte": "#0b1220",
-        "gros_couleur": "#ffffff",
-        "haut": 48,
-        "bas": 48
-      }
-    },
     "scrolling_text_z9VeQg": {
       "type": "scrolling-text",
       "name": "Scrolling text",
@@ -439,11 +439,11 @@
     "mf_vestiaire_A7FcXC",
     "mf_collection_vedette_hfYDXD",
     "mf_clubs_reMJJn",
+    "mf_collection_vedette_aWa7e9",
     "impact_text_cXyFCq",
     "impact_text_9jeLbi",
     "impact_text_NTL3Ph",
     "mf_collection_vedette_7eTqq3",
-    "mf_collection_vedette_aWa7e9",
     "scrolling_text_z9VeQg",
     "mf_offres_6Kw3Nx",
     "mf_avis_AeF7gw"
