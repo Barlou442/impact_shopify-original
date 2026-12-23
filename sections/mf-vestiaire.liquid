@@ -69,15 +69,15 @@
 {%- endcapture -%}
 {%- if n > 0 -%}
 <style>
-  .mfx{position:relative;font-family:Montserrat,sans-serif;color:#fff}
+  .mfx{--h:100vh;--h:100svh;position:relative;font-family:Montserrat,sans-serif;color:#fff}
   .mfx *{box-sizing:border-box}
   .mfx a{color:inherit;text-decoration:none}
-  .mfx__colle{height:100vh;height:100svh;padding:clamp(8px,.8vw,14px)}
+  .mfx__colle{height:var(--h);padding:clamp(8px,.8vw,14px)}
   .mfx__scene{position:relative;height:100%;overflow:hidden;isolation:isolate;border-radius:clamp(24px,1.7vw,34px);background:{{ s.fond }};touch-action:pan-y;user-select:none;-webkit-user-select:none}
   .mfx__f{position:absolute;inset:0;z-index:-3;opacity:0;will-change:opacity}
   .mfx__scene::before{content:"";position:absolute;inset:0;z-index:-1;will-change:transform;background:radial-gradient(60% 62% at 50% 40%,rgba(255,255,255,.2),rgba(255,255,255,0) 75%),linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,0) 45%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.42))}
   .mfx h2{position:absolute;left:0;right:0;top:calc(var(--entete,86px) + 1vh);z-index:0;margin:0;color:#fff;font:italic 900 min(12.1vw,35vh)/.86 Montserrat,sans-serif;letter-spacing:-.045em;text-align:center;text-transform:uppercase;white-space:nowrap}
-  .mfx__m{--t:min(74vh,54vw);position:absolute;left:50%;bottom:7.5vh;z-index:2;width:var(--t);height:var(--t);margin-left:calc(var(--t) / -2);transform-origin:50% 86%;will-change:transform}
+  .mfx__m{--t:min(calc(var(--h) * .74),54vw);position:absolute;left:50%;bottom:calc(var(--h) * .075);z-index:2;width:var(--t);height:var(--t);margin-left:calc(var(--t) / -2);transform-origin:50% 86%;will-change:transform}
   .mfx__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .mfx__ombre{position:absolute;left:14%;right:14%;bottom:0;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
   .mfx__m--photo .mfx__face{inset:14% 14% 12%;width:72%;height:74%;border-radius:26px;object-fit:cover}
@@ -99,6 +99,12 @@
   .mfx__tous{display:block;padding:6px 0 0;font:700 13px/1.2 Montserrat,sans-serif;text-align:center;text-decoration:underline!important;text-underline-offset:4px}
   .mfx :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
   @media (hover:hover){.mfx .mfx__b:hover{transform:scale(1.05)}}
+  /* ordi : hauteur de l'écran moins le menu et moins un cran de molette (100 px), pour qu'il y ait toujours un cran où on voit tout */
+  @media (min-width:750px){
+    .mfx{--h:max(calc(100svh - 151px),480px)}
+    .mfx h2{top:max(44px,calc(var(--h) * .092));font-size:min(12.1vw,calc(var(--h) * .28))}
+    .mfx .mfx__b{min-height:50px}
+  }
   @media (max-width:749px){
     .mfx__colle{height:auto;padding:0 8px 16px}
     .mfx__scene{height:calc(114vw + 232px);max-height:760px;min-height:560px}
@@ -146,7 +152,7 @@
   const P = M.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', m.dataset.nom); b.append(document.createElement('i')); b.onclick = () => aller(i); pts.append(b); return b; });
   const ecart = (d) => { while (d > n / 2) d -= n; while (d < -n / 2) d += n; return d; };
   const placer = () => {
-    const l = scene.clientWidth, t = M[0].offsetWidth, cote = tel.matches ? l * .62 : Math.min(l * .3, t * .84);
+    const l = scene.clientWidth, t = M[0].offsetWidth, cote = tel.matches ? l * .62 : Math.min(l * .3, t);
     M.forEach((m, i) => {
       const d = ecart(i - pos), a = Math.abs(d), u = Math.min(a, 1), v = Math.max(0, Math.min(a - 1, 1)), g = Math.sign(d);
       m.style.transform = `translate3d(${g * (cote * u + cote * .72 * v)}px,${-u * t * (tel.matches ? .04 : .1)}px,0) scale(${1 - .4 * u - .14 * v})`;
