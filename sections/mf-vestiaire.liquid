@@ -113,8 +113,10 @@
   const q = (x) => r.querySelector(x), M = [...r.querySelectorAll('.mfx__m')], n = M.length, scene = q('.mfx__scene'), pts = q('.mfx__pts');
   const tel = matchMedia('(max-width:749px)'), doigt = matchMedia('(max-width:749px),(hover:none) and (pointer:coarse)'), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const temps = +r.dataset.temps || 900, borne = (x, a, b) => Math.max(a, Math.min(b, x));
+  /* deuxième couleur très claire : elle fait une lumière derrière le maillot, et la première reste autour pour que le texte se lise */
+  const clair = (c) => { const h = c.trim().replace('#', ''), v = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); return v[0] * .3 + v[1] * .59 + v[2] * .11 > 165; };
   /* un fond par maillot, on passe de l'un à l'autre en fondu */
-  const F = M.map(m => { const f = document.createElement('span'); f.className = 'mfx__f'; f.style.background = `linear-gradient(172deg,${m.dataset.fond} 18%,${m.dataset.fond2} 78%)`; scene.prepend(f); return f; });
+  const F = M.map(m => { const f = document.createElement('span'); f.className = 'mfx__f'; const a = m.dataset.fond, b = m.dataset.fond2; f.style.background = clair(b) ? `radial-gradient(${tel.matches ? '100% 38% at 50% 50%' : '58% 40% at 50% 60%'},${b} 12%,color-mix(in srgb,${b} 55%,transparent) 48%,transparent),${a}` : `linear-gradient(172deg,${a} 18%,${b} 78%)`; scene.prepend(f); return f; });
   /* pos = où on en est (0 = premier maillot), but = où on va */
   let pos = 0, but = 0, actif = -1, prevu = 0, de = 0, debut = -1, duree = temps;
   const P = M.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', m.dataset.nom); b.append(document.createElement('i')); b.onclick = () => aller(i); pts.append(b); return b; });
