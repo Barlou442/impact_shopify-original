@@ -1,204 +1,200 @@
-{%- comment -%} Maillot Factory – Le vestiaire : carrousel de produits d'une collection {%- endcomment -%}
+{%- comment -%} MF Best-sellers : maillots détourés qui défilent, le fond prend la couleur du maillot. Images : mf-det-<adresse du produit>.webp dans Contenu > Fichiers {%- endcomment -%}
 {%- liquid
-  assign coll = section.settings.collection
-  assign sid = section.id
+  assign s = section.settings
+  case request.locale.iso_code
+    when 'en'
+      assign t_voir = 'See the shirt'
+      assign t_tous = 'All best-sellers'
+    when 'es'
+      assign t_voir = 'Ver la camiseta'
+      assign t_tous = 'Todos los más vendidos'
+    when 'de'
+      assign t_voir = 'Trikot ansehen'
+      assign t_tous = 'Alle Bestseller'
+    when 'it'
+      assign t_voir = 'Vedi la maglia'
+      assign t_tous = 'Tutti i più venduti'
+    when 'nl'
+      assign t_voir = 'Bekijk het shirt'
+      assign t_tous = 'Alle bestsellers'
+    else
+      assign t_voir = 'Voir le maillot'
+      assign t_tous = 'Tous les best-sellers'
+  endcase
+  assign coll = s.collection
+  assign liste = s.products
+  assign maxi = 12
+  if liste.count == 0 or liste == blank
+    assign liste = coll.products
+    assign maxi = s.limit
+  endif
+  assign n = 0
 -%}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;1,900&display=swap" rel="stylesheet">
-<style>
-  #mfv-{{ sid }}{background:{{ section.settings.background }};color:{{ section.settings.text_color }};font-family:Montserrat,system-ui,sans-serif;overflow:hidden;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;text-align:center}
-  #mfv-{{ sid }} .mfv-eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.6}
-  #mfv-{{ sid }} .mfv-title{margin:0;font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:inherit}
-  #mfv-{{ sid }}{--mfv-size:{{ section.settings.card_size | default: 340 }}px}
-  #mfv-{{ sid }} .mfv-scene{position:relative;width:100%;align-self:stretch;height:calc(var(--mfv-size) + 80px);margin-top:24px;touch-action:pan-y;cursor:grab;overflow:hidden}
-  #mfv-{{ sid }} .mfv-ring{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 40%;transform-style:preserve-3d;pointer-events:none}
-  #mfv-{{ sid }} .mfv-item{position:absolute;left:50%;top:28px;width:var(--mfv-size);margin-left:calc(var(--mfv-size) / -2);transform-origin:50% 50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.9,.25,1.08),opacity .6s cubic-bezier(.22,.61,.36,1);will-change:transform,opacity;cursor:pointer}
-  #mfv-{{ sid }} .mfv-item img,#mfv-{{ sid }} .mfv-item svg{display:block;width:var(--mfv-size);height:var(--mfv-size);object-fit:cover;border-radius:22px;background:#f2f2f2;transition:box-shadow .8s,filter .6s;filter:brightness(.82) saturate(.85)}
-  #mfv-{{ sid }} .mfv-item::after{content:"";position:absolute;left:12%;right:12%;bottom:-26px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);opacity:0;transition:opacity .6s;pointer-events:none}
-  #mfv-{{ sid }} .mfv-item.is-active::after{opacity:1}
-  #mfv-{{ sid }} .mfv-item.is-active img,#mfv-{{ sid }} .mfv-item.is-active svg{filter:none}
-  #mfv-{{ sid }} .mfv-item:not(.is-active):hover img{filter:brightness(.95)}
-  #mfv-{{ sid }} .mfv-item.is-active img,#mfv-{{ sid }} .mfv-item.is-active svg{box-shadow:0 30px 60px -18px rgba(0,0,0,.38)}
-  #mfv-{{ sid }} .mfv-controls{display:grid;grid-template-columns:48px minmax(0,360px) 48px;align-items:center;justify-content:center;gap:16px;margin-top:28px;width:100%;padding:0 16px;box-sizing:border-box}
-  #mfv-{{ sid }} .mfv-btn{flex:none;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
-  #mfv-{{ sid }} .mfv-btn:hover{background:{{ section.settings.text_color }};color:{{ section.settings.background }}}
-  #mfv-{{ sid }} .mfv-info{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:58px;text-decoration:none;color:inherit}
-  #mfv-{{ sid }} .mfv-name{margin:0;font-size:20px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #mfv-{{ sid }} .mfv-price{margin:4px 0 0;font-size:15px;opacity:.65}
-  #mfv-{{ sid }} .mfv-cta{display:inline-block;width:auto;max-width:max-content;align-self:center;margin-top:22px;padding:16px 36px;background:{{ section.settings.text_color }};color:{{ section.settings.background }};font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:999px;transition:opacity .2s}
-  #mfv-{{ sid }} .mfv-cta:hover{opacity:.8}
-  #mfv-{{ sid }}.mfv--scroll{padding:0;position:relative;overflow:visible;overflow-x:clip}
-  .shopify-section:has(> #mfv-{{ sid }}.mfv--scroll),.shopify-section:has(#mfv-{{ sid }}.mfv--scroll){overflow:visible !important;contain:none !important;content-visibility:visible !important}
-  #mfv-{{ sid }}.mfv--scroll .mfv-sticky{position:sticky;top:0;width:100%;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;overflow:hidden}
-  #mfv-{{ sid }}.mfv--scroll .mfv-scene{cursor:default}
-  @media (min-width:1000px){
-    #mfv-{{ sid }}.mfv--scroll .mfv-sticky{padding-top:max({{ section.settings.padding_top }}px,112px)}
-  }
-  @media (min-width:1000px) and (max-height:1000px){
-    #mfv-{{ sid }}.mfv--scroll .mfv-title{font-size:clamp(40px,5.2vw,76px)}
-    #mfv-{{ sid }}.mfv--scroll{--mfv-size:{{ section.settings.card_size | default: 340 | times: 0.84 | round }}px}
-    #mfv-{{ sid }}.mfv--scroll .mfv-scene{height:calc(var(--mfv-size) + 60px);margin-top:16px}
-    #mfv-{{ sid }}.mfv--scroll .mfv-controls{margin-top:16px}
-    #mfv-{{ sid }}.mfv--scroll .mfv-cta{margin-top:16px}
-  }
-  #mfv-{{ sid }}.mfv--scroll .mfv-btn{visibility:hidden}
-  @media (max-width:749px){
-    #mfv-{{ sid }}{--mfv-size:min(250px,66vw)}
-    #mfv-{{ sid }}.mfv--swipe{height:auto !important}
-    #mfv-{{ sid }}.mfv--swipe .mfv-sticky{position:static;height:auto;min-height:0;padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px}
-    #mfv-{{ sid }}.mfv--swipe .mfv-scene{height:auto;overflow:visible;cursor:default}
-    #mfv-{{ sid }}.mfv--swipe .mfv-ring{position:relative;inset:auto;display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:12px calc(50% - var(--mfv-size) / 2) 26px;perspective:none;transform-style:flat;pointer-events:auto}
-    #mfv-{{ sid }}.mfv--swipe .mfv-ring::-webkit-scrollbar{display:none}
-    #mfv-{{ sid }}.mfv--swipe .mfv-item{position:relative;left:auto;top:auto;margin:0;flex:none;scroll-snap-align:center;scroll-snap-stop:always;transform:scale(.88);opacity:.55;transition:transform .3s ease,opacity .3s ease;will-change:auto;transform-style:flat;pointer-events:auto}
-    #mfv-{{ sid }}.mfv--swipe .mfv-item.is-active{transform:none;opacity:1}
-    #mfv-{{ sid }}.mfv--swipe .mfv-item img,#mfv-{{ sid }}.mfv--swipe .mfv-item svg{border-radius:18px;filter:none !important;transition:none;box-shadow:none !important}
-    #mfv-{{ sid }}.mfv--swipe .mfv-item.is-active img{box-shadow:0 16px 30px -16px rgba(0,0,0,.4) !important}
-    #mfv-{{ sid }}.mfv--swipe .mfv-item::after{display:none}
-    #mfv-{{ sid }}.mfv--swipe .mfv-btn{display:grid;visibility:visible}
-    #mfv-{{ sid }}.mfv--swipe .mfv-name{font-size:17px}
-    #mfv-{{ sid }}.mfv--swipe .mfv-controls{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px}
-    #mfv-{{ sid }}.mfv--swipe .mfv-btn{width:44px;height:44px;min-width:44px}
-    #mfv-{{ sid }}.mfv--swipe .mfv-controls{margin-top:4px}
-  }
-  @media (prefers-reduced-motion:reduce){#mfv-{{ sid }} .mfv-item{transition:none}}
-</style>
-<section id="mfv-{{ sid }}" class="mfv{% if section.settings.mode == 'scroll' %} mfv--scroll{% endif %}" data-mode="{{ section.settings.mode }}" data-speed="{{ section.settings.speed }}" data-autoplay="{{ section.settings.autoplay }}"{% if section.settings.mode == 'scroll' %} style="height:{{ section.settings.scroll_length }}vh"{% endif %}>
-  <div class="mfv-sticky">
-  {%- if section.settings.eyebrow != blank -%}<p class="mfv-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
-  {%- if section.settings.title != blank -%}<h2 class="mfv-title">{{ section.settings.title }}</h2>{%- endif -%}
-  <div class="mfv-scene">
-    <div class="mfv-ring">
-      {%- liquid
-        assign choisis = section.settings.products
-        if choisis.size > 0
-          assign liste = choisis
-          assign max = 16
-        elsif coll != blank and coll.products_count > 0
-          assign liste = coll.products
-          assign max = section.settings.limit
-        endif
-      -%}
-      {%- if liste -%}
-        {%- for product in liste limit: max -%}
-          <a class="mfv-item" href="{{ product.url }}" data-name="{{ product.title | escape }}" data-price="{{ product.price | money }}" tabindex="-1">
-            {%- if product.featured_image -%}
-              {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title, width: 300, height: 300 }}
-            {%- else -%}
-              {{ 'product-apparel-1' | placeholder_svg_tag }}
-            {%- endif -%}
-          </a>
-        {%- endfor -%}
-      {%- else -%}
-        {%- for i in (1..5) -%}
-          <a class="mfv-item" href="#" data-name="Choisis une collection" data-price="" tabindex="-1">{{ 'product-apparel-1' | placeholder_svg_tag }}</a>
-        {%- endfor -%}
+{%- capture articles -%}
+{%- for p in liste limit: maxi -%}
+  {%- liquid
+    assign n = n | plus: 1
+    assign nom_f = 'mf-det-' | append: p.handle | append: '.webp'
+    assign face = images[nom_f]
+    assign fond = p.metafields.custom.couleur_fond.value | default: s.fond
+  -%}
+  <a class="mfx__m{% if face == blank %} mfx__m--photo{% endif %}" href="{{ p.url }}" data-fond="{{ fond }}" data-nom="{{ p.title | escape }}" data-prix="{{ p.price_min | money | strip_html | escape }}">
+    <span class="mfx__ombre"></span>
+      {%- if face != blank -%}
+        <img class="mfx__face" src="{{ face | image_url: width: 1000 }}" srcset="{{ face | image_url: width: 500 }} 500w, {{ face | image_url: width: 750 }} 750w, {{ face | image_url: width: 1000 }} 1000w" sizes="(max-width:749px) 100vw, 80vh" alt="{{ p.title | escape }}" width="1000" height="1000" loading="lazy" draggable="false">
+      {%- elsif p.featured_image -%}
+        <img class="mfx__face" src="{{ p.featured_image | image_url: width: 900 }}" alt="{{ p.title | escape }}" width="900" height="900" loading="lazy" draggable="false">
       {%- endif -%}
+  </a>
+{%- endfor -%}
+{%- endcapture -%}
+{%- if n > 0 -%}
+<style>
+  .shopify-section:has(> .mfx){overflow:visible!important;contain:none!important;content-visibility:visible!important}
+  .mfx{position:relative;font-family:Montserrat,sans-serif;color:#fff}
+  .mfx *{box-sizing:border-box}
+  .mfx a{color:inherit;text-decoration:none}
+  .mfx__colle{position:sticky;top:0;height:100vh;height:100svh;padding:clamp(8px,.8vw,14px)}
+  .mfx__scene{position:relative;height:100%;overflow:hidden;isolation:isolate;border-radius:clamp(24px,1.7vw,34px);background:var(--fond,{{ s.fond }});user-select:none;-webkit-user-select:none}
+  .mfx__scene::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 62% at 50% 40%,rgba(255,255,255,.2),rgba(255,255,255,0) 75%),linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,0) 45%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.42))}
+  .mfx h2{position:absolute;left:0;right:0;top:calc(var(--entete,86px) + 1vh);z-index:0;margin:0;color:#fff;font:italic 900 min(12.1vw,35vh)/.86 Montserrat,sans-serif;letter-spacing:-.045em;text-align:center;text-transform:uppercase;white-space:nowrap}
+  .mfx__m{--t:min(74vh,54vw);position:absolute;left:50%;bottom:7.5vh;z-index:2;width:var(--t);height:var(--t);margin-left:calc(var(--t) / -2);transform-origin:50% 86%;will-change:transform}
+  .mfx__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .mfx__ombre{position:absolute;left:14%;right:14%;bottom:0;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
+  .mfx__m--photo .mfx__face{inset:14% 14% 12%;width:72%;height:74%;border-radius:26px;object-fit:cover}
+  .mfx__bas{position:absolute;left:clamp(18px,2.6vw,52px);right:clamp(18px,2.6vw,52px);bottom:clamp(16px,2.8vh,34px);z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end;pointer-events:none}
+  .mfx__bas > *{pointer-events:auto}
+  .mfx__nom{display:block;max-width:15em;font:italic 900 clamp(22px,2.05vw,40px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+  .mfx__prix{display:block;margin-top:10px;font:800 clamp(17px,1.2vw,23px)/1 Montserrat,sans-serif}
+  .mfx__pts{display:flex;justify-content:center;gap:2px}
+  .mfx .mfx__pts button{display:grid;place-items:center;width:26px;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+  .mfx__pts i{display:block;width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .3s,background-color .3s}
+  .mfx__pts [aria-current="true"]{width:44px!important}.mfx__pts [aria-current="true"] i{width:30px;background:#fff}
+  .mfx__act{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+  .mfx .mfx__b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;margin:0;padding:0 24px;border:1.5px solid #fff;border-radius:99px;background:#fff;color:#0a0f1a;font:800 15px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .2s}
+  .mfx__b svg{flex:none;width:18px;height:18px}
+  .mfx__tous{display:block;padding:6px 0 0;font:700 13px/1.2 Montserrat,sans-serif;text-align:center;text-decoration:underline!important;text-underline-offset:4px}
+  .mfx :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (hover:hover){.mfx .mfx__b:hover{transform:scale(1.05)}}
+  @media (max-width:749px){
+    .mfx__colle{position:relative;height:auto;padding:0 8px 16px}
+    .mfx__scene{height:calc(114vw + 232px);max-height:760px;min-height:560px;touch-action:pan-y}
+    .mfx h2{top:28px;font-size:11.9vw}
+    .mfx__m{--t:min(114vw,500px);bottom:184px}
+    .mfx__bas{left:16px;right:16px;bottom:18px;grid-template-columns:minmax(0,1fr);gap:10px;text-align:center;justify-items:center}
+    .mfx__nom{font-size:21px}.mfx__prix{margin-top:7px;font-size:17px}
+    .mfx__act{order:2;justify-content:center;gap:8px;width:100%}
+    .mfx .mfx__b{flex:1;min-height:50px;padding:0 14px;font-size:14px}
+    .mfx__milieu{order:3}.mfx .mfx__pts button{height:32px}.mfx__tous{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.mfx__b{transition:none!important}}
+</style>
+<div class="mfx" id="mfx-{{ section.id }}" data-pas="{{ s.longueur }}">
+  <div class="mfx__colle">
+    <div class="mfx__scene">
+      <h2>{{ s.title | escape }}</h2>
+      {{ articles }}
+      <div class="mfx__bas">
+        <a class="mfx__info" href="#" aria-live="polite"><span class="mfx__nom"></span><span class="mfx__prix"></span></a>
+        <div class="mfx__milieu"><div class="mfx__pts"></div>{%- if coll != blank -%}<a class="mfx__tous" href="{{ coll.url }}">{{ t_tous }}</a>{%- endif -%}</div>
+        <div class="mfx__act">
+          <a class="mfx__b mfx__b--voir" href="#">{{ t_voir }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="mfv-controls">
-    <button type="button" class="mfv-btn mfv-prev" aria-label="Maillot précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <a class="mfv-info" href="#" aria-live="polite"><p class="mfv-name"></p><p class="mfv-price"></p></a>
-    <button type="button" class="mfv-btn mfv-next" aria-label="Maillot suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-  </div>
-  {%- if section.settings.button_label != blank -%}
-    <a class="mfv-cta" href="{{ section.settings.button_link | default: coll.url | default: '/collections/all' }}">{{ section.settings.button_label }}</a>
-  {%- endif -%}
-  </div>
-</section>
+</div>
 <script>
-(function(){
-  var root=document.getElementById('mfv-{{ sid }}');if(!root)return;
-  var ring=root.querySelector('.mfv-ring'),scene=root.querySelector('.mfv-scene');
-  var orig=[].slice.call(ring.querySelectorAll('.mfv-item'));if(!orig.length)return;
-  var items=orig.slice();
-  while(items.length<5){orig.forEach(function(el){if(items.length<5){var c=el.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');ring.appendChild(c);items.push(c);}});}
-  var n=items.length,step=0,timer=null;
-  var nameEl=root.querySelector('.mfv-name'),priceEl=root.querySelector('.mfv-price'),info=root.querySelector('.mfv-info');
-  var scrollMode=root.dataset.mode==='scroll';
-  var mobile=window.matchMedia('(max-width:749px)');
-  function render(){if(root.classList.contains('mfv--swipe'))return;
-    var w=items[0].offsetWidth||300,gap=w*0.74,f=((step%n)+n)%n;
-    items.forEach(function(el,i){
-      var d=i-f;if(d>n/2)d-=n;if(d<-n/2)d+=n;
-      var a=Math.abs(d),sg=d<0?-1:1,sc=a===0?1:(a===1?0.8:0.64);
-      el.style.transform=mobile.matches?'translate3d('+(d*gap)+'px,0,0) scale('+sc+')':'translateX('+(d*gap)+'px) translateZ('+(-Math.min(a,3)*110)+'px) rotateY('+(a===0?0:-sg*Math.min(a,2)*20)+'deg) scale('+sc+')';
-      el.style.opacity=a>2?0:(a===0?1:(a===1?(mobile.matches?0.6:0.9):(mobile.matches?0.3:0.55)));
-      el.style.zIndex=10-a;
-      el.style.pointerEvents=a>2?'none':'auto';
-      el.classList.toggle('is-active',a===0);
-      el.setAttribute('tabindex',a===0?'0':'-1');
+(() => {
+  const r = document.getElementById('mfx-{{ section.id }}');
+  if (!r) return;
+  const q = (x) => r.querySelector(x), M = [...r.querySelectorAll('.mfx__m')], n = M.length, scene = q('.mfx__scene'), pts = q('.mfx__pts');
+  const tel = matchMedia('(max-width:749px)'), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rvb = (c) => { const h = c.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
+  const F = M.map(m => rvb(m.dataset.fond || '#1b2233'));
+  /* pos = où on en est (0 = premier maillot), but = où on va */
+  let pos = 0, but = 0, actif = -1, prevu = 0;
+  const P = M.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', m.dataset.nom); b.append(document.createElement('i')); b.onclick = () => aller(i); pts.append(b); return b; });
+  const ecart = (d) => { while (d > n / 2) d -= n; while (d < -n / 2) d += n; return d; };
+  const placer = () => {
+    const l = scene.clientWidth, t = M[0].offsetWidth, cote = tel.matches ? l * .62 : Math.min(l * .3, t * .84);
+    M.forEach((m, i) => {
+      const d = ecart(i - pos), a = Math.abs(d), u = Math.min(a, 1), v = Math.max(0, Math.min(a - 1, 1)), g = Math.sign(d);
+      m.style.transform = `translate3d(${g * (cote * u + cote * .72 * v)}px,${-u * t * (tel.matches ? .04 : .1)}px,0) scale(${1 - .4 * u - .14 * v})`;
+      m.style.opacity = Math.max(0, Math.min(1, 2.6 - a));
+      m.style.visibility = a > 2.6 ? 'hidden' : '';
+      m.style.zIndex = 10 - Math.round(a * 2);
+      m.style.filter = u > .01 ? `brightness(${1 - .32 * u - .12 * v})` : '';
     });
-    var el=items[f];nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');
-  }
-  function go(d){if(root.classList.contains('mfv--swipe'))return;
-    if(scrollMode){var r=root.getBoundingClientRect(),span=r.height-window.innerHeight;window.scrollBy({top:d*span/(n-1),behavior:'smooth'});return;}
-    step+=d;render();restart();}
-  function onScroll(){var r=root.getBoundingClientRect(),span=r.height-window.innerHeight;if(span<=0)return;
-    var pr=Math.min(1,Math.max(0,-r.top/span));target=Math.round(pr*(n-1));if(target!==step&&!stepper){avance();stepper=setInterval(avance,mobile.matches?220:140);}}
-  var target=0,stepper=null;
-  function avance(){if(step===target){clearInterval(stepper);stepper=null;return;}step+=target>step?1:-1;render();}
-  function restart(){clearInterval(timer);if(scrollMode)return;var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(root.dataset.autoplay==='true'&&!reduce){timer=setInterval(function(){step++;render();},(parseFloat(root.dataset.speed)||3.2)*1000);}}
-  var pv=root.querySelector('.mfv-prev'),nx=root.querySelector('.mfv-next');
-  if(pv)pv.addEventListener('click',function(){go(-1);});if(nx)nx.addEventListener('click',function(){go(1);});
-  var sx=null;if(!scrollMode)scene.addEventListener('pointerdown',function(e){sx=e.clientX;});
-  if(!scrollMode)scene.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?1:-1);}});
-  scene.addEventListener('click',function(e){var a=e.target.closest('.mfv-item');if(!a)return;if(a.getAttribute('tabindex')!=='0'){e.preventDefault();var i=items.indexOf(a),f=((step%n)+n)%n,d=i-f;if(d>n/2)d-=n;if(d<-n/2)d+=n;go(d);}},true);
-  root.addEventListener('mouseenter',function(){clearInterval(timer);});root.addEventListener('mouseleave',restart);
-  if(mobile.matches){
-    root.classList.add('mfv--swipe');
-    ring.querySelectorAll('[data-clone]').forEach(function(c){c.remove();});
-    var N=orig.length;
-    orig.forEach(function(it,k){it.dataset.k=k;it.style.cssText='';});
-    var avant=orig.map(function(it){var c=it.cloneNode(true);c.setAttribute('data-copy','');c.setAttribute('aria-hidden','true');return c;});
-    var apres=orig.map(function(it){var c=it.cloneNode(true);c.setAttribute('data-copy','');c.setAttribute('aria-hidden','true');return c;});
-    avant.forEach(function(c){ring.insertBefore(c,orig[0]);});
-    apres.forEach(function(c){ring.appendChild(c);});
-    var tous=[].slice.call(ring.querySelectorAll('.mfv-item'));
-    var actif=null;
-    function largeurSet(){return orig[0].offsetLeft-avant[0].offsetLeft;}
-    function centrer(el,doux){var l=el.offsetLeft-(ring.clientWidth-el.offsetWidth)/2;ring.scrollTo({left:l,behavior:doux?'smooth':'auto'});}
-    function marquer(el){if(actif===el)return;actif=el;tous.forEach(function(it){var on=it===el;it.classList.toggle('is-active',on);it.setAttribute('tabindex',on?'0':'-1');});nameEl.textContent=el.dataset.name;priceEl.textContent=el.dataset.price;info.href=el.getAttribute('href');}
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>0.6)marquer(en.target);});},{root:ring,threshold:[0.6]});
-    tous.forEach(function(it){io.observe(it);});
-    var tFin=null;
-    function recaler(){if(!actif||!actif.hasAttribute('data-copy'))return;var k=+actif.dataset.k,cible=orig[k],dec=cible.offsetLeft-actif.offsetLeft;ring.style.scrollSnapType='none';ring.scrollLeft+=dec;marquer(cible);requestAnimationFrame(function(){ring.style.scrollSnapType='';});}
-    ring.addEventListener('scroll',function(){clearTimeout(tFin);tFin=setTimeout(recaler,140);},{passive:true});
-    ring.addEventListener('click',function(e){var el=e.target.closest('.mfv-item');if(el&&el!==actif){e.preventDefault();centrer(el,true);}},true);
-    var p=root.querySelector('.mfv-prev'),x=root.querySelector('.mfv-next');
-    function pas(dir){var i=tous.indexOf(actif||orig[0]),t=tous[Math.min(tous.length-1,Math.max(0,i+dir))];centrer(t,true);}
-    if(p)p.addEventListener('click',function(e){e.stopImmediatePropagation();pas(-1);},true);
-    if(x)x.addEventListener('click',function(e){e.stopImmediatePropagation();pas(1);},true);
-    requestAnimationFrame(function(){centrer(orig[0],false);marquer(orig[0]);});
-    return;
-  }
-  window.addEventListener('resize',render);
-  if(scrollMode){window.addEventListener('scroll',onScroll,{passive:true});onScroll();}
-  render();restart();
+    const p = ((pos % n) + n) % n, i0 = Math.floor(p), k = p - i0, A = F[i0 % n], B = F[(i0 + 1) % n];
+    scene.style.setProperty('--fond', `rgb(${A.map((x, j) => Math.round(x + (B[j] - x) * k)).join(',')})`);
+    const e = Math.round(p) % n;
+    if (e !== actif) {
+      actif = e;
+      const m = M[e];
+      M.forEach((x, i) => { x.tabIndex = i === e ? 0 : -1; });
+      P.forEach((b, i) => b.setAttribute('aria-current', String(i === e)));
+      q('.mfx__nom').textContent = m.dataset.nom.replace(/-/g, '\u2060-\u2060');
+      q('.mfx__prix').textContent = m.dataset.prix;
+      q('.mfx__info').href = q('.mfx__b--voir').href = m.href;
+    }
+  };
+  const image = () => {
+    prevu = 0;
+    const d = but - pos;
+    pos = calme || Math.abs(d) < .002 ? but : pos + d * .14;
+    placer();
+    if (pos !== but) lancer();
+  };
+  const lancer = () => { if (!prevu) prevu = requestAnimationFrame(image); };
+  /* ordi : le défilement fait avancer, avec un petit arrêt sur chaque maillot */
+  const taille = () => { r.style.height = tel.matches || n < 2 ? '' : `calc(100vh + ${(n - 1) * +r.dataset.pas}vh)`; pos = but; defile(); placer(); };
+  const defile = () => {
+    if (tel.matches) return;
+    const b = r.getBoundingClientRect(), c = b.height - innerHeight;
+    if (c <= 0) return;
+    const x = Math.max(0, Math.min(1, -b.top / c)) * (n - 1), e = Math.floor(x), k = x - e, z = Math.max(0, Math.min(1, (k - .22) / .56));
+    but = Math.min(n - 1, e + z * z * (3 - 2 * z));
+    lancer();
+  };
+  const aller = (i) => {
+    if (tel.matches) { but = Math.round(pos) + ecart(i - (((Math.round(pos) % n) + n) % n)); lancer(); return; }
+    const b = r.getBoundingClientRect();
+    scrollTo({ top: scrollY + b.top + (b.height - innerHeight) * i / (n - 1), behavior: calme ? 'auto' : 'smooth' });
+  };
+  M.forEach((m, i) => m.addEventListener('click', (e) => { if (glisse || i !== actif) { e.preventDefault(); if (!glisse) aller(i); } }));
+  /* téléphone : on glisse avec le doigt */
+  let x0 = null, y0 = 0, p0 = 0, glisse = false;
+  scene.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; p0 = but; glisse = false; }, { passive: true });
+  scene.addEventListener('touchmove', (e) => {
+    if (x0 === null || !tel.matches) return;
+    const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (!glisse && (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy))) return;
+    glisse = true;
+    but = p0 - Math.max(-1, Math.min(1, dx / (scene.clientWidth * .62)));
+    lancer();
+  }, { passive: true });
+  scene.addEventListener('touchend', () => { if (glisse) { const d = but - p0; but = p0 + (Math.abs(d) > .16 ? Math.sign(d) : 0); lancer(); setTimeout(() => { glisse = false; }, 60); } x0 = null; });
+  const h = document.querySelector('.header');
+  if (h && !tel.matches) r.style.setProperty('--entete', Math.round(Math.min(120, h.getBoundingClientRect().height + 22)) + 'px');
+  addEventListener('scroll', defile, { passive: true });
+  addEventListener('resize', taille);
+  taille();
 })();
 </script>
+{%- endif -%}
 {% schema %}
 {
-  "name": "Le vestiaire (roue 3D)",
-  "tag": "div",
+  "name": "MF Best-sellers",
+  "tag": "section",
   "settings": [
-    { "type": "product_list", "id": "products", "label": "Maillots à afficher (dans l'ordre)", "limit": 16, "info": "Choisis les maillots et glisse-les pour les mettre dans l'ordre. Si tu en choisis, la collection en dessous est ignorée." },
-    { "type": "collection", "id": "collection", "label": "Collection affichée (si aucun maillot choisi)" },
-    { "type": "range", "id": "limit", "label": "Nombre de maillots max (collection uniquement)", "min": 4, "max": 16, "step": 1, "default": 10 },
-    { "type": "text", "id": "eyebrow", "label": "Petit texte au-dessus", "default": "Saison 2026/27" },
-    { "type": "text", "id": "title", "label": "Titre", "default": "Le vestiaire" },
-    { "type": "text", "id": "button_label", "label": "Texte du bouton", "default": "Voir les maillots" },
-    { "type": "url", "id": "button_link", "label": "Lien du bouton (sinon la collection)" },
-    { "type": "select", "id": "mode", "label": "Rotation", "options": [ { "value": "auto", "label": "Automatique (minuterie)" }, { "value": "scroll", "label": "Au défilement de la page" } ], "default": "scroll" },
-    { "type": "range", "id": "scroll_length", "label": "Longueur du défilement (mode défilement)", "info": "Plus c'est grand, plus il faut défiler pour faire un tour.", "min": 150, "max": 600, "step": 25, "unit": "vh", "default": 300 },
-    { "type": "checkbox", "id": "autoplay", "label": "Rotation auto (mode automatique)", "default": true },
-    { "type": "range", "id": "card_size", "label": "Taille des maillots (ordinateur)", "min": 260, "max": 440, "step": 10, "unit": "px", "default": 340 },
-    { "type": "range", "id": "speed", "label": "Secondes par maillot", "min": 2, "max": 8, "step": 0.5, "unit": "s", "default": 3.5 },
-    { "type": "color", "id": "background", "label": "Fond", "default": "#ffffff" },
-    { "type": "color", "id": "text_color", "label": "Texte", "default": "#111111" },
-    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
-    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+    { "type": "text", "id": "title", "label": "Titre", "default": "Best-sellers" },
+    { "type": "product_list", "id": "products", "label": "Maillots, dans l'ordre", "limit": 12, "info": "6 à 8, c'est l'idéal. Vide = la collection en dessous" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Pour le lien « Tous les best-sellers »" },
+    { "type": "range", "id": "limit", "label": "Nombre de maillots (collection seulement)", "min": 3, "max": 12, "step": 1, "default": 6 },
+    { "type": "range", "id": "longueur", "label": "Défilement par maillot, sur ordi", "info": "Plus c'est petit, plus on en sort vite", "min": 15, "max": 80, "step": 5, "unit": "vh", "default": 30 },
+    { "type": "color", "id": "fond", "label": "Fond quand le produit n'a pas de couleur", "default": "#1b2233" }
   ],
-  "presets": [{ "name": "Le vestiaire (roue 3D)" }]
+  "presets": [ { "name": "MF Best-sellers" } ]
 }
 {% endschema %}
