@@ -6,6 +6,8 @@
       assign t_vs = "Het shirt dat erbij hoort"
       assign t_ve = "Ook voor volwassenen"
       assign t_o = "Neem er nog een, de verzending is gratis"
+      assign t_o1 = "Nog één shirt en de verzending is gratis"
+      assign t_o2 = "Je verzending is al gratis, trakteer jezelf"
       assign t_s = "Dit vind je vast ook leuk"
       assign t_tout = "Alles van"
       assign n_f = "Fan"
@@ -20,6 +22,8 @@
       assign t_vs = "The shirt that goes with it"
       assign t_ve = "Also in adult sizes"
       assign t_o = "Grab a second one, delivery is free"
+      assign t_o1 = "One more and delivery is free"
+      assign t_o2 = "Your delivery is already free, treat yourself"
       assign t_s = "You might also like"
       assign t_tout = "See all"
       assign n_f = "Fan"
@@ -34,6 +38,8 @@
       assign t_vs = "La camiseta que va a juego"
       assign t_ve = "También para adultos"
       assign t_o = "Llévate una segunda, el envío es gratis"
+      assign t_o1 = "Una camiseta más y el envío es gratis"
+      assign t_o2 = "Tu envío ya es gratis, date un capricho"
       assign t_s = "También te gustará"
       assign t_tout = "Ver todo"
       assign n_f = "Fan"
@@ -48,6 +54,8 @@
       assign t_vs = "Das passende Trikot dazu"
       assign t_ve = "Auch für Erwachsene"
       assign t_o = "Nimm ein zweites, der Versand ist gratis"
+      assign t_o1 = "Noch ein Trikot und der Versand ist gratis"
+      assign t_o2 = "Dein Versand ist schon gratis, gönn dir was"
       assign t_s = "Das könnte dir auch gefallen"
       assign t_tout = "Alles von"
       assign n_f = "Fan"
@@ -62,6 +70,8 @@
       assign t_vs = "La maglia abbinata"
       assign t_ve = "Anche per adulti"
       assign t_o = "Prendine una seconda, la spedizione è gratis"
+      assign t_o1 = "Ancora una maglia e la spedizione è gratis"
+      assign t_o2 = "La tua spedizione è già gratis, fatti un regalo"
       assign t_s = "Potrebbe piacerti anche"
       assign t_tout = "Vedi tutto"
       assign n_f = "Fan"
@@ -76,6 +86,8 @@
       assign t_vs = "Le maillot qui va avec"
       assign t_ve = "Existe aussi en adulte"
       assign t_o = "Prends-en un 2e, la livraison est offerte"
+      assign t_o1 = "Plus qu'un maillot et la livraison est offerte"
+      assign t_o2 = "Ta livraison est déjà offerte, fais-toi plaisir"
       assign t_s = "Tu vas aimer aussi"
       assign t_tout = "Voir tout"
       assign n_f = "Fan"
@@ -132,6 +144,7 @@
   assign maxi = section.settings.nombre
   assign versions = ''
   assign rangee = ''
+  assign p_min = 0
 -%}
 {%- for n in (0..2) -%}
   {%- liquid
@@ -221,6 +234,7 @@
         {%- assign pris = pris | plus: 1 -%}
         {%- assign i = m[1] | minus: 1000 -%}
         {%- assign p = src.products[i] -%}
+        {%- if p_min == 0 or p.price_min < p_min -%}{%- assign p_min = p.price_min -%}{%- endif -%}
         {%- capture rangee -%}{{ rangee }}<a class="mfa__p" href="{{ p.url }}"><span class="mfa__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 600 }}" srcset="{{ p.featured_image | image_url: width: 360 }} 360w, {{ p.featured_image | image_url: width: 600 }} 600w" sizes="(max-width:999px) 46vw, 22vw" alt="{{ p.title | escape }}" width="600" height="600" loading="lazy">{%- endif -%}{%- if p.images[1] -%}<img src="{{ p.images[1] | image_url: width: 600 }}" alt="" width="600" height="600" loading="lazy">{%- endif -%}</span><span class="mfa__nom">{{ p.title | replace: "-", tiret }}</span><span class="mfa__prix">{{ p.price | money }}</span></a>{%- endcapture -%}
       {%- endfor -%}
     {%- endpaginate -%}
@@ -286,7 +300,7 @@
   {%- if rangee != '' -%}
   <div class="mfa__bloc">
     <div class="mfa__haut">
-      <h2>{{ titre }}</h2>
+      <h2{% if offre %} data-livraison{% endif %}>{{ titre }}</h2>
       <div class="mfa__fl" hidden>
         <button type="button" data-sens="-1" aria-label="{{ t_prec }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" data-sens="1" aria-label="{{ t_suiv }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -306,6 +320,18 @@
   const racine = document.getElementById('mfa-{{ section.id }}');
   const rail = racine?.querySelector('.mfa__rail'), fl = racine?.querySelector('.mfa__fl');
   if (!rail || !fl) return;
+  /* Phrase de livraison selon le panier. Seuil en centimes d'euro, à changer ici si tu changes tes réglages */
+  const h = racine.querySelector('[data-livraison]');
+  if (h) {
+    const seuil = Math.round(4998 * (+window.Shopify?.currency?.rate || 1)), mini = {{ p_min }}, base = window.Shopify?.routes?.root || '/';
+    const T = [{{ t_o | json }}, {{ t_o1 | json }}, {{ t_o2 | json }}];
+    const dire = (total) => { const x = T[total >= seuil ? 2 : total > 0 && total + mini >= seuil ? 1 : 0]; if (h.textContent !== x) h.textContent = x; };
+    const relire = async () => { try { dire((await (await fetch(`${base}cart.js`)).json()).total_price); } catch (e) {} };
+    dire({{ cart.total_price }});
+    document.addEventListener('cart:change', (e) => { const n = e.detail?.cart?.total_price; n != null ? dire(n) : relire(); });
+    document.addEventListener('cart:refresh', relire);
+    window.addEventListener('pageshow', (e) => { if (e.persisted) relire(); });
+  }
   const bs = [...fl.querySelectorAll('button')];
   const maj = () => {
     const reste = rail.scrollWidth - rail.clientWidth;
