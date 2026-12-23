@@ -6,6 +6,9 @@
   endif
   case request.locale.iso_code
     when 'en'
+      assign s_t = 'Shorts for'
+      assign s_s = 'instead of'
+      assign s_m = 'with the matching shirt'
       assign l_t = 'Free delivery'
       assign l_s = 'From 2 shirts'
       assign f_t = 'Your name.|Your number.'
@@ -19,6 +22,9 @@
       assign n_ok = 'Copied'
       assign nom = 'YOUR NAME'
     when 'es'
+      assign s_t = 'El short a'
+      assign s_s = 'en vez de'
+      assign s_m = 'con su camiseta'
       assign l_t = 'Envío gratis'
       assign l_s = 'Desde 2 camisetas'
       assign f_t = 'Tu nombre.|Tu número.'
@@ -32,6 +38,9 @@
       assign n_ok = 'Copiado'
       assign nom = 'TU NOMBRE'
     when 'de'
+      assign s_t = 'Shorts für'
+      assign s_s = 'statt'
+      assign s_m = 'mit passendem Trikot'
       assign l_t = 'Gratis Versand'
       assign l_s = 'Ab 2 Trikots'
       assign f_t = 'Dein Name.|Deine Nummer.'
@@ -45,6 +54,9 @@
       assign n_ok = 'Kopiert'
       assign nom = 'DEIN NAME'
     when 'it'
+      assign s_t = 'Lo short a'
+      assign s_s = 'invece di'
+      assign s_m = 'con la sua maglia'
       assign l_t = 'Spedizione gratuita'
       assign l_s = 'Da 2 maglie'
       assign f_t = 'Il tuo nome.|Il tuo numero.'
@@ -58,6 +70,9 @@
       assign n_ok = 'Copiato'
       assign nom = 'IL TUO NOME'
     when 'nl'
+      assign s_t = 'Short voor'
+      assign s_s = 'in plaats van'
+      assign s_m = 'met bijpassend shirt'
       assign l_t = 'Gratis verzending'
       assign l_s = 'Vanaf 2 shirts'
       assign f_t = 'Jouw naam.|Jouw nummer.'
@@ -71,6 +86,9 @@
       assign n_ok = 'Gekopieerd'
       assign nom = 'JOUW NAAM'
     else
+      assign s_t = 'Le short à'
+      assign s_s = 'au lieu de'
+      assign s_m = 'avec son maillot'
       assign l_t = 'Livraison offerte'
       assign l_s = 'Dès 2 maillots'
       assign f_t = 'Ton nom.|Ton numéro.'
@@ -86,66 +104,73 @@
   endcase
   assign maintenant = 'now' | date: '%s' | plus: 0
   assign fin = '2026-12-26 23:59:59 +0100' | date: '%s' | plus: 0
+  assign s_prix = collections['shorts'].products.first.price | default: 1499
+  assign s_bas = s_prix | minus: 300
   assign lien_def = collections['best-sellers'].url
   assign faq = pages['faq'].url
 -%}
 <style>
   #mfo-{{ section.id }}{padding:{{ section.settings.marge_haut }}px clamp(16px,3.8vw,96px) {{ section.settings.marge_bas }}px;font-family:Montserrat,sans-serif}
-  .mfo__titre{margin:0 0 28px;text-align:center;font:italic 900 clamp(32px,5vw,64px)/1 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#0a0f1a}
-  .mfo__rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(14px,1.2vw,28px)}
-  .mfo__carte{--a:#e3f5ff;--b:#b4deff;--v:#0a62c9;container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:1/1.12;margin:0;padding:0;overflow:hidden;isolation:isolate;border:0;border-radius:clamp(22px,1.6vw,36px);background:radial-gradient(75% 80% at 0 0,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),linear-gradient(145deg,var(--a),var(--b));color:#0a0f1a;text-align:left;text-decoration:none;font-family:inherit;cursor:pointer}
-  .mfo__carte[hidden]{display:none}
-  .mfo__carte:focus-visible{outline:3px solid #0a0f1a;outline-offset:3px}
-  .mfo__carte--livraison{--a:#e3f3ff;--b:#acd9ff;--v:#0a5fc4}
-  .mfo__carte--flocage{--a:#fff0e6;--b:#ffcba6;--v:#b83a06}
-  .mfo__carte--badges{--a:#f1ecff;--b:#cfc0ff;--v:#5a38d6}
-  .mfo__carte--noel{--a:#ffe9ee;--b:#ffb9c8;--v:#c01440}
-  .mfo__txt{position:absolute;left:7cqw;right:7cqw;top:7.5cqw;display:block}
-  .mfo__t{display:block;font:italic 900 11.4cqw/.95 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
-  .mfo__carte--noel .mfo__t{font-size:23cqw;line-height:.86;white-space:nowrap}
-  .mfo__carte--flocage .mfo__t{font-size:{% if nom contains 'DEIN' or nom contains 'IL TUO' or nom contains 'JOUW' %}8.8{% else %}10.4{% endif %}cqw}
-  .mfo__s{display:block;margin-top:3.2cqw;font:800 max(14px,5.6cqw)/1.2 Montserrat,sans-serif;color:var(--v)}
-  .mfo__bas{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:inline-flex;align-items:center;gap:2.4cqw;min-height:max(40px,12cqw);padding:0 max(15px,4.8cqw);border-radius:99px;background:#0a0f1a;color:#fff;font:italic 900 max(13px,4.6cqw)/1 Montserrat,sans-serif;white-space:nowrap;transition:background-color .2s,color .2s}
-  .mfo__bas svg{flex:none;width:1.15em;height:1.15em}
-  .mfo__fl{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:grid;place-items:center;width:max(40px,13cqw);height:max(40px,13cqw);border-radius:50%;background:#0a0f1a;color:#fff;transition:background-color .2s,color .2s}
-  .mfo__fl svg{width:46%;height:46%}
-  .mfo__art{position:absolute;right:-6cqw;bottom:-11cqw;z-index:-1;width:80cqw;height:auto;transform-origin:70% 80%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-  .mfo__carte--livraison .mfo__art{width:80cqw;right:-9cqw;bottom:-6cqw}
-  .mfo__carte--badges .mfo__art{width:78cqw;height:66cqw;right:-3cqw;bottom:0}
-  .mfo__photos img{position:absolute;width:35cqw;height:35cqw;object-fit:contain;filter:drop-shadow(0 1.6cqw 2.2cqw rgba(40,20,110,.3))}
-  .mfo__photos img:nth-child(1){left:10cqw;top:3cqw;transform:rotate(-9deg)}
-  .mfo__photos img:nth-child(2){right:3cqw;top:0;transform:rotate(8deg)}
-  .mfo__photos img:nth-child(3){left:14cqw;bottom:-1cqw;transform:rotate(-7deg)}
-  .mfo__photos img:nth-child(4){right:2cqw;bottom:0;width:37cqw;height:37cqw;transform:rotate(7deg)}
-  .mfo__carte--noel .mfo__art{width:62cqw;right:-6cqw;bottom:-4cqw}
-  .mfo__carte .mfo__img{width:auto;height:auto;max-width:none;transform-origin:60% 80%}
-  .mfo__carte--livraison .mfo__img{width:81cqw;height:auto;right:-9cqw;bottom:-13cqw}
-  .mfo__carte--noel .mfo__img{width:66cqw;height:auto;right:-10cqw;bottom:-15cqw}
-  .mfo__carte--flocage .mfo__img{width:108cqw;height:auto;right:-8cqw;bottom:-6cqw}
-  .mfo__carte--badges .mfo__img{width:72cqw;height:auto;right:-3cqw;bottom:-3cqw}
-  @media (hover:hover){.mfo__carte:hover .mfo__art{transform:scale(1.05) rotate(-2deg)}.mfo__carte:hover :is(.mfo__bas,.mfo__fl){background:var(--v);color:#fff}}
+  .mfoc__titre{margin:0 0 28px;text-align:center;font:italic 900 clamp(32px,5vw,64px)/1 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#0a0f1a}
+  .mfoc__rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(14px,1.2vw,28px)}
+  .mfoc__carte{--a:#e3f5ff;--b:#b4deff;--v:#0a62c9;container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:1/1.12;margin:0;padding:0;overflow:hidden;isolation:isolate;border:0;border-radius:clamp(22px,1.6vw,36px);background:radial-gradient(75% 80% at 0 0,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),linear-gradient(145deg,var(--a),var(--b));color:#0a0f1a;text-align:left;text-decoration:none;font-family:inherit;cursor:pointer}
+  .mfoc__carte[hidden]{display:none}
+  .mfoc__carte:focus-visible{outline:3px solid #0a0f1a;outline-offset:3px}
+  .mfoc__carte--livraison{--a:#e3f3ff;--b:#acd9ff;--v:#0a5fc4}
+  .mfoc__carte--flocage{--a:#fff0e6;--b:#ffcba6;--v:#b83a06}
+  .mfoc__carte--badges{--a:#f1ecff;--b:#cfc0ff;--v:#5a38d6}
+  .mfoc__carte--short{--a:#f4f6fa;--b:#c9d3e4;--v:#1c3fae}
+  .mfoc__carte--noel{--a:#ffe9ee;--b:#ffb9c8;--v:#c01440}
+  .mfoc__txt{position:absolute;left:7cqw;right:7cqw;top:7.5cqw;display:block}
+  .mfoc__t{display:block;font:italic 900 11.4cqw/.95 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+  .mfoc__carte--noel .mfoc__t{font-size:23cqw;line-height:.86;white-space:nowrap}
+  .mfoc__carte--flocage .mfoc__t{font-size:{% if nom contains 'DEIN' or nom contains 'IL TUO' or nom contains 'JOUW' %}8.8{% else %}10.4{% endif %}cqw}
+  .mfoc__s{display:block;margin-top:3.2cqw;font:800 max(14px,5.6cqw)/1.2 Montserrat,sans-serif;color:var(--v)}
+  .mfoc__bas{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:inline-flex;align-items:center;gap:2.4cqw;min-height:max(40px,12cqw);padding:0 max(15px,4.8cqw);border-radius:99px;background:#0a0f1a;color:#fff;font:italic 900 max(13px,4.6cqw)/1 Montserrat,sans-serif;white-space:nowrap;transition:background-color .2s,color .2s}
+  .mfoc__bas svg{flex:none;width:1.15em;height:1.15em}
+  .mfoc__fl{position:absolute;left:7cqw;bottom:7cqw;z-index:2;display:grid;place-items:center;width:max(40px,13cqw);height:max(40px,13cqw);border-radius:50%;background:#0a0f1a;color:#fff;transition:background-color .2s,color .2s}
+  .mfoc__fl svg{width:46%;height:46%}
+  .mfoc__art{position:absolute;right:-6cqw;bottom:-11cqw;z-index:-1;width:80cqw;height:auto;transform-origin:70% 80%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .mfoc__carte--livraison .mfoc__art{width:80cqw;right:-9cqw;bottom:-6cqw}
+  .mfoc__carte--badges .mfoc__art{width:78cqw;height:66cqw;right:-3cqw;bottom:0}
+  .mfoc__photos img{position:absolute;width:35cqw;height:35cqw;object-fit:contain;filter:drop-shadow(0 1.6cqw 2.2cqw rgba(40,20,110,.3))}
+  .mfoc__photos img:nth-child(1){left:10cqw;top:3cqw;transform:rotate(-9deg)}
+  .mfoc__photos img:nth-child(2){right:3cqw;top:0;transform:rotate(8deg)}
+  .mfoc__photos img:nth-child(3){left:14cqw;bottom:-1cqw;transform:rotate(-7deg)}
+  .mfoc__photos img:nth-child(4){right:2cqw;bottom:0;width:37cqw;height:37cqw;transform:rotate(7deg)}
+  .mfoc__carte--noel .mfoc__art{width:62cqw;right:-6cqw;bottom:-4cqw}
+  .mfoc__carte .mfoc__img{width:auto;height:auto;max-width:none;transform-origin:60% 80%}
+  .mfoc__carte--livraison .mfoc__img{width:81cqw;height:auto;right:-9cqw;bottom:-13cqw}
+  .mfoc__carte--noel .mfoc__img{width:66cqw;height:auto;right:-10cqw;bottom:-15cqw}
+  .mfoc__carte--flocage .mfoc__img{width:108cqw;height:auto;right:-8cqw;bottom:-6cqw}
+  .mfoc__carte--short .mfoc__img{width:86cqw;height:auto;right:-10cqw;bottom:-13cqw}
+  .mfoc__carte--short .mfoc__t{line-height:1.03}
+  .mfoc__carte--short .mfoc__t span{white-space:nowrap}
+  .mfoc__carte--short .mfoc__s{text-wrap:balance}
+  .mfoc__carte--badges .mfoc__img{width:72cqw;height:auto;right:-3cqw;bottom:-3cqw}
+  @media (hover:hover){.mfoc__carte:hover .mfoc__art{transform:scale(1.05) rotate(-2deg)}.mfoc__carte:hover :is(.mfoc__bas,.mfoc__fl){background:var(--v);color:#fff}}
   @media (max-width:999px){
     #mfo-{{ section.id }}{padding-left:0;padding-right:0}
-    .mfo__rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none;padding:0 16px}
-    .mfo__rail::-webkit-scrollbar{display:none}
-    .mfo__carte{flex:0 0 min(76%,320px);scroll-snap-align:start}
+    .mfoc__rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none;padding:0 16px}
+    .mfoc__rail::-webkit-scrollbar{display:none}
+    .mfoc__carte{flex:0 0 min(76%,320px);scroll-snap-align:start}
   }
-  @media (prefers-reduced-motion:reduce){.mfo__art,.mfo__bas,.mfo__fl{transition:none}.mfo__carte:hover .mfo__art{transform:none}}
+  @media (prefers-reduced-motion:reduce){.mfoc__art,.mfoc__bas,.mfoc__fl{transition:none}.mfoc__carte:hover .mfoc__art{transform:none}}
 </style>
 <div id="mfo-{{ section.id }}">
-  {%- if section.settings.titre != blank -%}<h2 class="mfo__titre">{{ section.settings.titre }}</h2>{%- endif -%}
-  <div class="mfo__rail">
+  {%- if section.settings.titre != blank -%}<h2 class="mfoc__titre">{{ section.settings.titre }}</h2>{%- endif -%}
+  <div class="mfoc__rail">
   {%- for block in section.blocks -%}
     {%- if faq != blank -%}{%- assign lien_auto = faq | append: '#' | append: block.type -%}{%- else -%}{%- assign lien_auto = lien_def -%}{%- endif -%}
     {%- assign lien = block.settings.lien | default: lien_auto | default: routes.all_products_collection_url -%}
     {%- case block.type -%}
     {%- when 'noel' -%}
       {%- if maintenant < fin -%}
-      <button type="button" class="mfo__carte mfo__carte--noel" data-code="{{ block.settings.code | escape }}" data-fin="{{ fin }}" data-ok="{{ n_ok }}" aria-label="-10 % – {{ n_c }} {{ block.settings.code | escape }}" {{ block.shopify_attributes }}>
+      <button type="button" class="mfoc__carte mfoc__carte--noel" data-code="{{ block.settings.code | escape }}" data-fin="{{ fin }}" data-ok="{{ n_ok }}" aria-label="-10 % – {{ n_c }} {{ block.settings.code | escape }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
-        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- else -%}
-        <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
+        <svg class="mfoc__art" viewBox="0 0 300 300" aria-hidden="true">
           <g transform="rotate(8 150 170)">
             <rect x="52" y="138" width="196" height="146" rx="14" fill="#fff"/><path d="M52 176h196v18H52z" fill="#8f0a2d" opacity=".12"/>
             <path d="M200 138h34a14 14 0 0 1 14 14v118a14 14 0 0 1-14 14h-34z" fill="#8f0a2d" opacity=".1"/>
@@ -157,16 +182,16 @@
           </g>
         </svg>
         {%- endif -%}
-        <span class="mfo__txt"><span class="mfo__t">-10 %</span><span class="mfo__s">{{ n_s }}</span></span>
-        <span class="mfo__bas"><span data-libelle aria-live="polite">{{ block.settings.code }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>
+        <span class="mfoc__txt"><span class="mfoc__t">-10 %</span><span class="mfoc__s">{{ n_s }}</span></span>
+        <span class="mfoc__bas"><span data-libelle aria-live="polite">{{ block.settings.code }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>
       </button>
       {%- endif -%}
     {%- when 'livraison' -%}
-      <a class="mfo__carte mfo__carte--livraison" href="{{ lien }}" {{ block.shopify_attributes }}>
+      <a class="mfoc__carte mfoc__carte--livraison" href="{{ lien }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
-        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- else -%}
-        <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
+        <svg class="mfoc__art" viewBox="0 0 300 300" aria-hidden="true">
           <path d="M150 92 268 142v104l-118 48L32 246V142z" fill="#fff"/>
           <path d="M150 190 268 142v104l-118 48z" fill="#1273dd"/><path d="M150 190 32 142v104l118 48z" fill="#2b97ff"/>
           <path d="M32 142l118 48-26 32L4 172z" fill="#6fb9ff"/><path d="M268 142l-118 48 26 32 120-50z" fill="#4ea6fa"/>
@@ -176,15 +201,23 @@
           <path d="M32 142l118 48-26 32L4 172z" fill="#6fb9ff"/><path d="M268 142l-118 48 26 32 120-50z" fill="#4ea6fa"/><path d="M150 190v104l-118-48v-92l92 68z" fill="#2b97ff"/><path d="M150 190v104l118-48v-92l-92 68z" fill="#1273dd"/>
         </svg>
         {%- endif -%}
-        <span class="mfo__txt"><span class="mfo__t">{{ l_t }}</span><span class="mfo__s">{{ l_s }}</span></span>
-        <span class="mfo__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="mfoc__txt"><span class="mfoc__t">{{ l_t }}</span><span class="mfoc__s">{{ l_s }}</span></span>
+        <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    {%- when 'short' -%}
+      <a class="mfoc__carte mfoc__carte--short" href="{{ block.settings.lien | default: collections['shorts'].url | default: lien }}" data-short="{{ s_prix }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+        <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        {%- endif -%}
+        <span class="mfoc__txt"><span class="mfoc__t">{{ s_t }} <span data-short-prix>{{ s_bas | money }}</span></span><span class="mfoc__s">{{ s_s }} {{ s_prix | money }}, {{ s_m }}</span></span>
+        <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'flocage' -%}
-      <a class="mfo__carte mfo__carte--flocage" href="{{ lien }}" {{ block.shopify_attributes }}>
+      <a class="mfoc__carte mfoc__carte--flocage" href="{{ lien }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
-        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- else -%}
-        <svg class="mfo__art" viewBox="0 0 300 300" aria-hidden="true">
+        <svg class="mfoc__art" viewBox="0 0 300 300" aria-hidden="true">
           <g transform="rotate(-7 150 160)">
             <path d="M104 34 44 62 6 132l44 26 20-28v170h160V130l20 28 44-26-38-70-60-28c-16 18-76 18-92 0z" fill="#ff6420"/>
             <path d="M104 34c16 18 76 18 92 0l12 6c-20 28-96 28-116 0z" fill="#0a0f1a"/>
@@ -195,21 +228,21 @@
           </g>
         </svg>
         {%- endif -%}
-        <span class="mfo__txt"><span class="mfo__t">{{ f_t | replace: "|", "<br>" }}</span><span class="mfo__s">{% if eur %}{{ f_p }}{% else %}{{ f_s }}{% endif %}</span></span>
-        <span class="mfo__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="mfoc__txt"><span class="mfoc__t">{{ f_t | replace: "|", "<br>" }}</span><span class="mfoc__s">{% if eur %}{{ f_p }}{% else %}{{ f_s }}{% endif %}</span></span>
+        <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'badges' -%}
-      <a class="mfo__carte mfo__carte--badges" href="{{ lien }}" {{ block.shopify_attributes }}>
+      <a class="mfoc__carte mfoc__carte--badges" href="{{ lien }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
-        <img class="mfo__art mfo__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- else -%}
-        <span class="mfo__art mfo__photos" aria-hidden="true">
+        <span class="mfoc__art mfoc__photos" aria-hidden="true">
           {%- assign photos = 'badge-coupe-du-monde.png,badge-ligue-1.png,badge-laliga.png,badge-champions-league.png' | split: ',' -%}
           {%- for ph in photos -%}<img src="{{ ph | file_url }}" alt="" width="320" height="320" loading="lazy" onerror="this.remove()">{%- endfor -%}
         </span>
         {%- endif -%}
-        <span class="mfo__txt"><span class="mfo__t">{{ b_t }}</span><span class="mfo__s">{% if eur %}{{ b_p }}{% else %}{{ b_s }}{% endif %}</span></span>
-        <span class="mfo__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="mfoc__txt"><span class="mfoc__t">{{ b_t }}</span><span class="mfoc__s">{% if eur %}{{ b_p }}{% else %}{{ b_s }}{% endif %}</span></span>
+        <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- endcase -%}
   {%- endfor -%}
@@ -217,6 +250,11 @@
 </div>
 <script>
 (() => {
+  /* carte du short : -3 € convertis dans la devise du client (300 = 3 € en centimes) */
+  const taux = +window.Shopify?.currency?.rate || 1, modele = {{ 123456 | money | strip_html | json }}, sep = modele.match(/(\D)\d\d(?!.*\d)/)?.[1] || ',';
+  if (taux !== 1) document.querySelectorAll('#mfo-{{ section.id }} [data-short]').forEach(c => {
+    c.querySelector('[data-short-prix]').textContent = modele.replace(/\d[\d.,'’\s]*\d/, ((+c.dataset.short - Math.round(300 * taux)) / 100).toFixed(2).replace('.', sep));
+  });
   document.querySelectorAll('#mfo-{{ section.id }} [data-code]').forEach(c => {
     if (Date.now() / 1000 > +c.dataset.fin) { c.hidden = true; return; }
     const l = c.querySelector('[data-libelle]'); let t;
@@ -241,10 +279,11 @@
   "blocks": [
     { "type": "badges", "name": "Badges", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
     { "type": "flocage", "name": "Flocage", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
+    { "type": "short", "name": "Maillot + short", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = ta collection de shorts" } ] },
     { "type": "livraison", "name": "Livraison offerte", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
     { "type": "noel", "name": "Code de Noël", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "text", "id": "code", "label": "Code promo", "default": "NOEL10", "info": "La carte disparaît après le 26 décembre 2026" } ] }
   ],
-  "max_blocks": 4,
+  "max_blocks": 5,
   "presets": [ { "name": "MF – Cartes d'offre", "blocks": [ { "type": "noel" }, { "type": "livraison" }, { "type": "flocage" }, { "type": "badges" } ] } ]
 }
 {% endschema %}
