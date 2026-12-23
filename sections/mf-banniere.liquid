@@ -55,7 +55,15 @@ main .mfb-section:first-child{margin-top:36px}
 .mfb__pt.file i::after{animation:mfb-barre var(--duree) linear both}
 .mfb.en-pause .mfb__pt.file i::after{animation-play-state:paused}
 @keyframes mfb-barre{from{transform:scaleX(0)}to{transform:none}}
-@media(hover:hover){.mfb__b:hover{transform:translateY(-2px)}}
+.mfb__s.entre .mfb__img,.mfb__s.entre .mfb__svg{animation:mfb-zoom .8s cubic-bezier(.2,.7,.2,1)}
+.mfb__s.entre .mfb__t,.mfb__s.entre .mfb__p,.mfb__s.entre .mfb__f{animation:mfb-texte .6s cubic-bezier(.2,.7,.2,1) backwards}
+.mfb__s.entre .mfb__p{animation-delay:.06s}.mfb__s.entre .mfb__f{animation-delay:.12s}
+@keyframes mfb-zoom{from{transform:translateX(calc(var(--sens,1)*8px)) scale(1.05)}}
+@keyframes mfb-texte{from{opacity:0;transform:translateX(calc(var(--sens,1)*32px))}}
+.mfb__fl{position:absolute;z-index:3;top:50%;width:34px;height:34px;margin-top:-17px;display:none;align-items:center;justify-content:center;border-radius:50%;color:#fff;background:rgba(10,14,30,.28);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.mfb__fl--g{left:calc((5cqw - 34px)/2);transform:translateX(6px)}
+.mfb__fl--d{right:calc((5cqw - 34px)/2);transform:translateX(-6px)}
+@media(hover:hover) and (pointer:fine){.mfb__b:hover{transform:translateY(-2px)}.mfb__fl{display:flex}.mfb[data-cote]{cursor:pointer}.mfb[data-cote=g] .mfb__fl--g,.mfb[data-cote=d] .mfb__fl--d{opacity:.9;transform:none}}
 @media(max-width:1299px) and (min-width:700px){.mfb__i,.mfb__b{height:42px;min-height:42px}.mfb__f{gap:8px}.mfb__b{padding:0 24px;font-size:15px}}
 @media(max-width:699px){
 main .mfb-section:first-child{margin-top:22px}
@@ -82,9 +90,9 @@ main .mfb-section:first-child{margin-top:22px}
 .mfb__pt{flex:1;width:auto}
 .mfb__pt i{height:3px}
 }
-@media(prefers-reduced-motion:reduce){.mfb__s,.mfb__s.est-la,.mfb__b{transition:none}}
+@media(prefers-reduced-motion:reduce){.mfb__s,.mfb__s.est-la,.mfb__b,.mfb__fl{transition:none}.mfb__s.entre *{animation:none!important}}
 </style>
-<mf-banniere class="mfb" style="--duree:{{ section.settings.vitesse }}s" data-vitesse="{% if section.settings.auto %}{{ section.settings.vitesse }}{% else %}0{% endif %}" role="region" aria-roledescription="carousel" aria-label="{{ shop.name | escape }}">
+<mf-banniere class="mfb"{% if section.settings.auto %} data-auto{% endif %} role="region" aria-roledescription="carousel" aria-label="{{ shop.name | escape }}">
 {%- for block in section.blocks -%}
 {%- assign b = block.settings -%}{%- assign tous = collections['maillots'].url | default: routes.all_products_collection_url -%}
 {%- assign titre = b.titre -%}{%- assign cle = b.titre | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign titre = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- assign texte = b.texte -%}{%- assign cle = b.texte | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign texte = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- assign bouton = b.bouton -%}{%- assign cle = b.bouton | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign bouton = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}
@@ -131,35 +139,42 @@ main .mfb-section:first-child{margin-top:22px}
 </div>
 </div>
 {%- endfor -%}
-{%- if section.blocks.size > 1 -%}<div class="mfb__pts">{%- for block in section.blocks -%}<button type="button" class="mfb__pt{% if forloop.first %} est-la{% endif %}" aria-label="{{ forloop.index }} / {{ section.blocks.size }}"><i></i></button>{%- endfor -%}</div>{%- endif -%}
+{%- if section.blocks.size > 1 -%}<div class="mfb__pts">{%- for block in section.blocks -%}{%- assign duree = block.settings.duree | default: 0 -%}{%- if duree < 3 -%}{%- if block.settings.decor == 'vestiaire' -%}{%- assign duree = 15 -%}{%- else -%}{%- assign duree = 6 -%}{%- endif -%}{%- endif -%}<button type="button" class="mfb__pt{% if forloop.first %} est-la{% endif %}" style="--duree:{{ duree }}s" aria-label="{{ forloop.index }} / {{ section.blocks.size }}"><i></i></button>{%- endfor -%}</div>
+<span class="mfb__fl mfb__fl--g" aria-hidden="true"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mfb__fl mfb__fl--d" aria-hidden="true"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{%- endif -%}
 </mf-banniere>
 <script>if(!customElements.get('mf-banniere'))customElements.define('mf-banniere',class extends HTMLElement{
 connectedCallback(){
 if(this.pret)return;this.pret=true;
-this.s=[...this.querySelectorAll('.mfb__s')];this.p=[...this.querySelectorAll('.mfb__pt')];this.i=0;this.v=(+this.dataset.vitesse||0)*1000;
+this.s=[...this.querySelectorAll('.mfb__s')];this.p=[...this.querySelectorAll('.mfb__pt')];this.i=0;this.v=this.hasAttribute('data-auto');
 this.calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 this.s.forEach((e,k)=>{e.inert=k>0});
-this.p.forEach((b,k)=>b.addEventListener('click',()=>this.va(k)));
+this.p.forEach((b,k)=>b.addEventListener('click',()=>this.va(k,k<this.i?-1:1)));
 let x=0,y=0;
 this.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-this.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5&&e.target.tagName!='INPUT')this.va(this.i+(dx<0?1:-1))});
+this.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5&&e.target.tagName!='INPUT')this.bouge(dx<0?1:-1)});
 this.addEventListener('animationend',e=>{if(e.animationName=='mfb-barre'&&!this.stop)this.va(this.i+1)});
-const pause=()=>this.classList.toggle('en-pause',!!(this.survol||this.dedans));
-if(matchMedia('(hover:hover)').matches){this.addEventListener('mouseenter',()=>{this.survol=true;pause()});this.addEventListener('mouseleave',()=>{this.survol=false;pause()})}
-this.addEventListener('focusin',e=>{this.dedans=e.target.tagName=='INPUT'||e.target.matches(':focus-visible');pause()});this.addEventListener('focusout',()=>{this.dedans=false;pause()});
+this.addEventListener('focusin',e=>{if(e.target.tagName=='INPUT')this.classList.add('en-pause')});
+this.addEventListener('focusout',e=>{if(e.target.tagName=='INPUT'&&!(e.relatedTarget&&e.relatedTarget.tagName=='INPUT'&&this.contains(e.relatedTarget))){this.classList.remove('en-pause');this.relance()}});
+const fin=matchMedia('(hover:hover) and (pointer:fine)');let bas=null;
+const cote=e=>{if(!fin.matches||this.s.length<2||e.target.closest('a,button,input'))return'';const f=this.s[this.i].querySelector('.mfb__f').getBoundingClientRect(),m=12;if(e.clientX>f.left-m&&e.clientX<f.right+m&&e.clientY>f.top-m&&e.clientY<f.bottom+m)return'';const r=this.getBoundingClientRect();return e.clientX>r.left+r.width/2?'d':'g'};
+this.addEventListener('pointermove',e=>{const c=cote(e);if(c!=(this.dataset.cote||''))c?this.dataset.cote=c:delete this.dataset.cote});
+this.addEventListener('pointerleave',()=>{delete this.dataset.cote});
+this.addEventListener('pointerdown',e=>{const a=document.activeElement;bas={x:e.clientX,y:e.clientY,ecrit:a&&a.tagName=='INPUT'&&this.contains(a)}});
+this.addEventListener('click',e=>{const c=cote(e);if(!c||!bas||bas.ecrit||Math.hypot(e.clientX-bas.x,e.clientY-bas.y)>8)return;this.bouge(c=='d'?1:-1)});
 this.addEventListener('shopify:block:select',e=>{const k=this.s.indexOf(e.target);if(k>-1){this.stop=true;this.va(k)}});
 this.addEventListener('shopify:block:deselect',()=>{this.stop=false;this.relance()});
 this.querySelectorAll('.mfb__s--direct').forEach(e=>this.floque(e));
 if(document.fonts)document.fonts.load('40px MFDos').then(()=>this.querySelectorAll('.mfb__s--direct').forEach(e=>e.ecris&&e.ecris()));
 this.relance()}
 relance(){this.p.forEach((e,n)=>{e.classList.remove('file');e.classList.toggle('est-la',n==this.i);e.classList.toggle('vue',n<this.i)});const p=this.p[this.i];if(!p||!this.v||this.stop||this.calme)return;void p.offsetWidth;p.classList.add('file')}
-va(k){k=(k+this.s.length)%this.s.length;this.i=k;this.s.forEach((e,n)=>{e.classList.toggle('est-la',n==k);e.inert=n!=k});this.relance()}
+bouge(d){if(this.s.length>1)this.va(this.i+d,d)}
+va(k,d=1){k=(k+this.s.length)%this.s.length;if(k!=this.i){const a=document.activeElement;if(a&&a.tagName=='INPUT'&&this.contains(a))a.blur();this.i=k;this.style.setProperty('--sens',d);this.s.forEach((e,n)=>{e.classList.remove('entre');e.classList.toggle('est-la',n==k);e.inert=n!=k});void this.offsetWidth;this.s[k].classList.add('entre')}this.relance()}
 floque(e){
 const nom=e.querySelector('.mfb__i--nom'),num=e.querySelector('.mfb__i--num'),bas=e.querySelector('.mfb__i--bas'),tb=[...e.querySelectorAll('.mfb__bas')],tn=[...e.querySelectorAll('.mfb__nom')],tu=[...e.querySelectorAll('.mfb__num')],n0=tn[0].textContent,u0=tu[0].textContent;
 const cv=document.createElement('canvas').getContext('2d'),mk={"0":[0.386,0.15],"1":[0.168,0.07],"2":[0.209,0.07],"3":[0.326,0.11],"4":[0.276,0.07],"5":[0.294,0.1],"6":[0.362,0.12],"7":[0.148,0.07],"8":[0.1,0.09],"9":[0.098,0.12]},gm=[...e.querySelectorAll('.mfb__marques')];
 const pose=(l,t,taille,ls,max)=>{cv.font=taille+'px MFDos';const w=cv.measureText(t).width+ls*t.length;if(l==tu){const q=Math.min(1,max/w);let x=1024-w*q/2,h='';for(const c of t){const m=mk[c];if(m){const X=x+m[0]*taille*q,Y=1342-m[1]*taille;h+='<path transform="translate('+X.toFixed(1)+' '+Y.toFixed(1)+') scale('+(q*.92).toFixed(3)+' .92)" d="M-31.4 13.5 -26 -13.5H-18.6L-11.4 4.1H-15.3L-1.4 -13.5H6.3L1 13.5H-7.3L-4.5 -1L-3.2 -1.1L-12.5 11.1H-16.5L-21.8 -1.1L-20.2 -1L-23.1 13.5ZM15.6 -2H27.5L26.1 4.9H14.3ZM13.2 13.5H4.1L9.5 -13.5H31.4L30 -6.6H17.2Z"/>'}x+=(cv.measureText(c).width+ls)*q}gm.forEach(g=>g.innerHTML=h)}l.forEach(q=>{q.textContent=t;if(w>max){q.setAttribute('textLength',max);q.setAttribute('lengthAdjust','spacingAndGlyphs')}else{q.removeAttribute('textLength');q.removeAttribute('lengthAdjust')}})};
 const propre=(q,r)=>{const v=q.value,p=v.replace(r,'');if(p!=v){const c=v.slice(0,q.selectionStart).replace(r,'').length;q.value=p;if(document.activeElement==q)q.setSelectionRange(c,c)}};
-e.ecris=()=>{const L=/[^\p{L}\p{M} .'’-]/gu;propre(nom,L);propre(bas,L);propre(num,/\D/g);const a=nom.value.trim().toLocaleUpperCase(),d=bas.value.trim().toLocaleUpperCase(),b=num.value;const vide=!a&&!b&&!d;pose(tb,d,109,12,600);pose(tn,a||(vide?n0:''),120,13,610);pose(tu,b||(vide?u0:''),661,14,590);if(!vide&&!this.stop){this.stop=true;this.relance()}try{vide?sessionStorage.removeItem('mf_flocage'):sessionStorage.setItem('mf_flocage',JSON.stringify({haut:nom.value.trim(),num:b,bas:bas.value.trim()}))}catch(_){}};
+e.ecris=()=>{const L=/[^\p{L}\p{M} .'’-]/gu;propre(nom,L);propre(bas,L);propre(num,/\D/g);const a=nom.value.trim().toLocaleUpperCase(),d=bas.value.trim().toLocaleUpperCase(),b=num.value;const vide=!a&&!b&&!d;pose(tb,d,109,12,600);pose(tn,a||(vide?n0:''),120,13,610);pose(tu,b||(vide?u0:''),661,14,590);try{vide?sessionStorage.removeItem('mf_flocage'):sessionStorage.setItem('mf_flocage',JSON.stringify({haut:nom.value.trim(),num:b,bas:bas.value.trim()}))}catch(_){}};
 nom.addEventListener('input',ev=>{if(!ev.isComposing)e.ecris()});nom.addEventListener('compositionend',e.ecris);num.addEventListener('input',e.ecris);bas.addEventListener('input',ev=>{if(!ev.isComposing)e.ecris()});bas.addEventListener('compositionend',e.ecris);
 [nom,num,bas].forEach(q=>q.addEventListener('keydown',ev=>{if(ev.key=='Enter'){ev.preventDefault();q.blur()}}));
 e.ecris()}
@@ -176,17 +191,6 @@ e.ecris()}
    "id": "auto",
    "label": "Défilement automatique",
    "default": true
-  },
-  {
-   "type": "range",
-   "id": "vitesse",
-   "min": 3,
-   "max": 12,
-   "step": 1,
-   "unit": "s",
-   "label": "Temps par bannière",
-   "info": "La barre se remplit pendant ce temps",
-   "default": 6
   }
  ],
  "blocks": [
@@ -276,6 +280,21 @@ e.ecris()}
      "id": "numero",
      "label": "Numéro affiché au départ",
      "default": "10"
+    },
+    {
+     "type": "header",
+     "content": "Temps"
+    },
+    {
+     "type": "range",
+     "id": "duree",
+     "min": 0,
+     "max": 30,
+     "step": 1,
+     "unit": "s",
+     "label": "Temps d'affichage",
+     "info": "0 = automatique : 15 s pour le Vestiaire, 6 s pour le Stade",
+     "default": 0
     },
     {
      "type": "header",
