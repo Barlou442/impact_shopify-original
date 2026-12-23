@@ -224,6 +224,19 @@
   .mfe__petit .mfe__fl{top:58px}
   .mfe__petit .mfe__fl--p{left:-24px}.mfe__petit .mfe__fl--s{right:-24px}
 
+  /* Défilé : moins haut quand la fenêtre est basse (écran 1080p, PC portable). Écran 1440p et téléphone : rien ne change */
+  @media (min-width:1150px) and (max-height:1100px){
+    .mfe__pan{height:510px}
+    .mfe__pan:not(.mfe__pan--choix)>img{transform:scale(1.18)}
+    .mfe__pan h2{font-size:50px}.mfe__pan h2.m{font-size:44px}.mfe__pan h2.s{font-size:35px}
+    .mfe__pan>div{padding:100px 28px 26px}
+    .mfe__pan .mfe__bt{margin-top:18px}
+    .mfe__def .mfe__im{height:430px}
+    .mfe__def .mfe__im img{object-position:46% 92%}
+    .mfe__def .mfe__fl{top:215px}
+    .mfe__pan:not(.mfe__pan--choix):has(.mfe__lien:hover,.mfe__tag:hover)>img{transform:scale(1.22)}
+  }
+
   @media (min-width:750px) and (max-width:1149px){
     .mfe{--g:32px}
     .mfe__def{grid-template-columns:340px minmax(0,1fr)}
