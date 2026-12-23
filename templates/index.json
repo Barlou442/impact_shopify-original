@@ -417,20 +417,19 @@
         "bas": 48
       }
     },
-    "scrolling_text_z9VeQg": {
-      "type": "scrolling-text",
-      "name": "Scrolling text",
+    "mf_vague_PVRKN7": {
+      "type": "mf-vague",
+      "name": "MF Vague",
       "settings": {
-        "full_width": true,
-        "text": "PROMOS • PROMOS • PROMOS •",
-        "text_size": "xlarge",
-        "text_style": "fill",
-        "scrolling_mode": "auto",
-        "scrolling_speed": 10,
-        "background": "#0b0b0c",
-        "background_gradient": "",
-        "text_color": "#ffffff",
-        "text_gradient": ""
+        "titre": "",
+        "couleur1": "#0b4fd6",
+        "couleur2": "#1487f5",
+        "style": "bloc",
+        "couleur3": "#ffffff",
+        "couleur4": "#0b4fd6",
+        "texte": "#ffffff",
+        "haut": 0,
+        "bas": 0
       }
     },
     "mf_offres_6Kw3Nx": {
@@ -497,7 +496,7 @@
     "impact_text_9jeLbi",
     "impact_text_NTL3Ph",
     "mf_collection_vedette_7eTqq3",
-    "scrolling_text_z9VeQg",
+    "mf_vague_PVRKN7",
     "mf_offres_6Kw3Nx",
     "mf_avis_AeF7gw"
   ]
