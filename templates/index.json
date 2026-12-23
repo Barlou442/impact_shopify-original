@@ -61,6 +61,7 @@
         "slide-1",
         "slide-2"
       ],
+      "disabled": true,
       "settings": {
         "full_width": true,
         "allow_transparent_header": true,
@@ -72,6 +73,56 @@
         "cycle_speed": 6,
         "background": "#f2f2f2",
         "background_gradient": "linear-gradient(60deg, rgba(60, 65, 68, 1), rgba(23, 29, 33, 1) 98%)"
+      }
+    },
+    "mf_banniere_RqKGzc": {
+      "type": "mf-banniere",
+      "blocks": {
+        "banniere_c37PLQ": {
+          "type": "banniere",
+          "settings": {
+            "titre": "Tu\nsupportes\nqui ?",
+            "texte": "Clubs et sélections, tout est là.",
+            "bouton": "Trouver mon maillot",
+            "lien": "",
+            "decor": "stade",
+            "direct": true,
+            "nom": "",
+            "numero": "10",
+            "c_texte": "#ffffff",
+            "c_bouton": "#ffffff",
+            "c_btexte": "#0b0f33",
+            "c_voile": "#050720",
+            "voile": 80
+          }
+        },
+        "banniere_amhJBk": {
+          "type": "banniere",
+          "settings": {
+            "titre": "Tu mets quoi\ndans le dos ?",
+            "texte": "Écris ton nom, il s'affiche sur le maillot.",
+            "bouton": "Floquer mon maillot",
+            "lien": "",
+            "decor": "vestiaire",
+            "direct": true,
+            "nom": "",
+            "numero": "10",
+            "c_texte": "#ffffff",
+            "c_bouton": "#ffd483",
+            "c_btexte": "#1c1426",
+            "c_voile": "#090c1a",
+            "voile": 75
+          }
+        }
+      },
+      "block_order": [
+        "banniere_c37PLQ",
+        "banniere_amhJBk"
+      ],
+      "name": "Bannières",
+      "settings": {
+        "auto": true,
+        "vitesse": 6
       }
     },
     "scrolling-text": {
@@ -435,6 +486,7 @@
   },
   "order": [
     "slideshow",
+    "mf_banniere_RqKGzc",
     "scrolling-text",
     "mf_vestiaire_A7FcXC",
     "mf_collection_vedette_hfYDXD",
