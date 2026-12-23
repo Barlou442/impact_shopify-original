@@ -1,0 +1,316 @@
+{%- liquid
+  assign lg = request.locale.iso_code | slice: 0, 2
+  assign mfb_fr = "Tu supportes qui ?~Clubs et sélections, tout est là.~Trouver mon maillot~Tu mets quoi dans le dos ?~Écris ton nom, il s'affiche sur le maillot.~Floquer mon maillot~Ton nom" | split: '~'
+  case lg
+    when 'en'
+      assign mfb_tr = "Who's your team?~Clubs and national teams, all here.~Find my shirt~What goes on your back?~Type your name, see it on the shirt.~Personalise my shirt~Your name" | split: '~'
+    when 'es'
+      assign mfb_tr = "¿De qué equipo eres?~Clubes y selecciones, todo está aquí.~Encontrar mi camiseta~¿Qué pones detrás?~Escribe tu nombre en la camiseta.~Personalizar mi camiseta~Tu nombre" | split: '~'
+    when 'de'
+      assign mfb_tr = "Wer ist dein Verein?~Vereine und Nationalteams, alles da.~Mein Trikot finden~Was kommt hinten drauf?~Schreib deinen Namen aufs Trikot.~Mein Trikot beflocken~Dein Name" | split: '~'
+    when 'it'
+      assign mfb_tr = "Per chi tifi?~Club e nazionali, c'è tutto.~Trova la mia maglia~Cosa metti sulla schiena?~Scrivi il tuo nome sulla maglia.~Personalizza la mia maglia~Il tuo nome" | split: '~'
+    when 'nl'
+      assign mfb_tr = "Voor wie ben jij?~Clubs en landen, alles is er.~Vind mijn shirt~Wat komt er op je rug?~Typ je naam op het shirt.~Mijn shirt bedrukken~Jouw naam" | split: '~'
+    else
+      assign mfb_tr = mfb_fr
+  endcase
+  assign mfb_nom = mfb_tr | last
+-%}
+<style>@font-face{font-family:MFDos;src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+.mfb-section{margin-block:0 24px}
+main .mfb-section:first-child{margin-top:36px}
+.mfb{display:grid;position:relative;width:calc(100% - 64px);max-width:1800px;margin-inline:auto;border-radius:24px;overflow:hidden;isolation:isolate;background:#0b0f1e;aspect-ratio:1780/693;min-height:400px;max-height:680px;container-type:inline-size;touch-action:pan-y}
+.mfb *{box-sizing:border-box}
+.mfb__s{grid-area:1/1;position:relative;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;color:var(--t)}
+.mfb__s.est-la{opacity:1;visibility:visible;transition:opacity .7s ease;z-index:1}
+.mfb__img,.mfb__svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.mfb__img{object-fit:cover;object-position:100% 50%}
+.mfb__svg{pointer-events:none}
+.mfb__svg--tel{display:none}
+.mfb__svg text{font-family:MFDos,Didot,"Bodoni MT",serif;font-weight:400;text-anchor:middle;text-rendering:geometricPrecision}
+.mfb__voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--v),var(--o)),rgba(var(--v),calc(var(--o)*.72)) 35%,rgba(var(--v),0) 60%)}
+.mfb__c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 5cqw 10px;pointer-events:none}
+.mfb__c a,.mfb__c input{pointer-events:auto}
+.mfb__h{max-width:37cqw}
+.mfb__s--direct .mfb__h{max-width:50cqw}
+.mfb__t{margin:0;color:inherit;font-family:var(--heading-font-family,inherit);font-weight:900;font-style:italic;font-size:clamp(32px,5.15cqw,80px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.mfb__p{margin:clamp(10px,1.5cqw,20px) 0 0;color:inherit;font-weight:600;font-size:clamp(14px,1.5cqw,20px);line-height:1.35}
+.mfb__f{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:clamp(16px,2cqw,28px)}
+.mfb__champs{display:flex;gap:8px;width:clamp(270px,27cqw,380px)}
+.mfb__i{min-width:0;height:50px;margin:0;padding:0 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(10,14,30,.55);color:#fff;font:inherit;font-weight:700;font-size:16px;text-transform:uppercase;outline:0;-webkit-appearance:none;appearance:none}
+.mfb__i::placeholder{color:rgba(255,255,255,.72);opacity:1}
+.mfb__i:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.mfb__i--nom{flex:1}
+.mfb__i--num{flex:0 0 78px;text-align:center;padding:0 8px}
+.mfb__b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;background:var(--b);color:var(--bt);font-weight:800;font-style:italic;font-size:16px;line-height:1.1;text-align:center;text-decoration:none;transition:transform .2s ease}
+.mfb__b:focus-visible,.mfb__pt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mfb__pts{position:absolute;z-index:3;left:5cqw;bottom:14px;display:flex;gap:6px}
+.mfb__pt{width:44px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.mfb__pt i{display:block;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.38);transition:background .3s}
+.mfb__pt.est-la i{background:#fff}
+@media(hover:hover){.mfb__b:hover{transform:translateY(-2px)}}
+@media(max-width:999px) and (min-width:700px){.mfb__i,.mfb__b{height:44px;min-height:44px}.mfb__b{padding:0 24px;font-size:15px}}
+@media(max-width:699px){
+main .mfb-section:first-child{margin-top:22px}
+.mfb{width:calc(100% - 24px);border-radius:18px;aspect-ratio:366/585;min-height:0;max-height:none}
+.mfb__img{object-position:50% 50%}
+.mfb__svg--ordi{display:none}.mfb__svg--tel{display:block}
+.mfb__voile{background:linear-gradient(rgba(var(--v),var(--o)),rgba(var(--v),calc(var(--o)*.7)) 25%,rgba(var(--v),0) 44%)}
+.mfb__c{justify-content:space-between;align-items:stretch;padding:34px 20px 18px}
+.mfb__h,.mfb__s--direct .mfb__h{max-width:none}
+.mfb__t{font-size:clamp(28px,11cqw,60px)}
+.mfb__br{display:none}
+.mfb__p{margin-top:9px;font-size:15px}
+.mfb__f{align-items:stretch;gap:8px;margin:0}
+.mfb__champs{width:100%}
+.mfb__i{height:46px;background:rgba(10,14,30,.72)}
+.mfb__b{min-height:50px}
+.mfb__pts{left:20px;right:20px;top:6px;bottom:auto}
+.mfb__pt{flex:1;width:auto}
+.mfb__pt i{height:3px}
+}
+@media(prefers-reduced-motion:reduce){.mfb__s,.mfb__s.est-la,.mfb__b{transition:none}}
+</style>
+<mf-banniere class="mfb" data-vitesse="{% if section.settings.auto %}{{ section.settings.vitesse }}{% else %}0{% endif %}" role="region" aria-roledescription="carousel" aria-label="{{ shop.name | escape }}">
+{%- for block in section.blocks -%}
+{%- assign b = block.settings -%}{%- assign tous = collections['maillots'].url | default: routes.all_products_collection_url -%}
+{%- assign titre = b.titre -%}{%- assign cle = b.titre | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign titre = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- assign texte = b.texte -%}{%- assign cle = b.texte | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign texte = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- assign bouton = b.bouton -%}{%- assign cle = b.bouton | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign bouton = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- assign num_ex = b.numero | default: '10' -%}
+{%- if b.nom != blank -%}{%- assign nom_ex = b.nom | upcase -%}{%- else -%}{%- assign nom_ex = mfb_nom | upcase -%}{%- endif -%}
+{%- assign encre_ordi = 'mf-encre-ordi.jpg' | file_url -%}{%- assign encre_tel = 'mf-encre-tel.jpg' | file_url -%}
+{%- if b.decor == 'vestiaire' -%}{%- assign fo = 'mf-vestiaire-ordi.jpg' -%}{%- assign ft = 'mf-vestiaire-tel.jpg' -%}{%- else -%}{%- assign fo = 'mf-stade-ordi.jpg' -%}{%- assign ft = 'mf-stade-tel.jpg' -%}{%- endif -%}
+{%- if b.image != blank -%}{%- assign so = b.image | image_url: width: 2492 -%}{%- else -%}{%- assign so = fo | file_url -%}{%- endif -%}
+{%- if b.image_tel != blank -%}{%- assign st = b.image_tel | image_url: width: 1080 -%}{%- elsif b.image != blank -%}{%- assign st = b.image | image_url: width: 1500 -%}{%- else -%}{%- assign st = ft | file_url -%}{%- endif -%}
+{%- assign direct = false -%}{%- if b.direct and b.decor == 'vestiaire' and b.image == blank and b.image_tel == blank -%}{%- assign direct = true -%}{%- endif -%}
+<div class="mfb__s{% if forloop.first %} est-la{% endif %}{% if direct %} mfb__s--direct{% endif %}" id="mfb-{{ block.id }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ section.blocks.size }}" style="--t:{{ b.c_texte }};--b:{{ b.c_bouton }};--bt:{{ b.c_btexte }};--v:{{ b.c_voile.red }},{{ b.c_voile.green }},{{ b.c_voile.blue }};--o:{{ b.voile | divided_by: 100.0 }}" {{ block.shopify_attributes }}>
+<picture><source media="(max-width:699px)" srcset="{{ st }}"><img class="mfb__img" src="{{ so }}" alt="" width="1780" height="693" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></picture>
+{%- if direct -%}<svg class="mfb__svg mfb__svg--ordi" viewBox="0 0 1780 693" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><defs><mask id="mfb-ordi-{{ block.id }}" maskUnits="userSpaceOnUse" x="0" y="0" width="1780" height="693"><g transform="matrix(0.47902 0.00263 0.00323 0.48728 823.48379 -98.08172)" fill="#fff"><text class="mfb__nom" x="1024" y="764" font-size="120" letter-spacing="9">{{ nom_ex | escape }}</text><text class="mfb__num" x="1024" y="1342" font-size="661" letter-spacing="8">{{ num_ex | escape }}</text></g></mask></defs><g transform="matrix(0.47902 0.00263 0.00323 0.48728 823.48379 -98.08172)" fill="#000" opacity=".3"><text class="mfb__nom" x="1028" y="768" font-size="120" letter-spacing="9">{{ nom_ex | escape }}</text><text class="mfb__num" x="1028" y="1346" font-size="661" letter-spacing="8">{{ num_ex | escape }}</text></g><image href="{{ encre_ordi }}" x="1088.33" y="194.79" width="459.34" height="396.81" preserveAspectRatio="none" mask="url(#mfb-ordi-{{ block.id }})"/></svg><svg class="mfb__svg mfb__svg--tel" viewBox="0 0 720 1022" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><mask id="mfb-tel-{{ block.id }}" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1022"><g transform="matrix(0.39161 0.00057 0.00008 0.39391 -23.66635 253.64894)" fill="#fff"><text class="mfb__nom" x="1024" y="764" font-size="120" letter-spacing="9">{{ nom_ex | escape }}</text><text class="mfb__num" x="1024" y="1342" font-size="661" letter-spacing="8">{{ num_ex | escape }}</text></g></mask></defs><g transform="matrix(0.39161 0.00057 0.00008 0.39391 -23.66635 253.64894)" fill="#000" opacity=".3"><text class="mfb__nom" x="1028" y="768" font-size="120" letter-spacing="9">{{ nom_ex | escape }}</text><text class="mfb__num" x="1028" y="1346" font-size="661" letter-spacing="8">{{ num_ex | escape }}</text></g><image href="{{ encre_tel }}" x="211.75" y="474.72" width="328.21" height="347.93" preserveAspectRatio="none" mask="url(#mfb-tel-{{ block.id }})"/></svg>{%- endif -%}
+<div class="mfb__voile"></div>
+<div class="mfb__c">
+<div class="mfb__h">
+{%- if titre != blank -%}<h2 class="mfb__t">{{ titre | escape | newline_to_br | replace: '<br />', '<br class="mfb__br"> ' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' }}</h2>{%- endif -%}
+{%- if texte != blank -%}<p class="mfb__p">{{ texte | escape }}</p>{%- endif -%}
+</div>
+<div class="mfb__f">
+{%- if direct -%}
+<div class="mfb__champs"><input class="mfb__i mfb__i--nom" type="text" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{{ mfb_nom | escape }}" aria-label="{{ mfb_nom | escape }}"><input class="mfb__i mfb__i--num" type="text" maxlength="3" inputmode="numeric" autocomplete="off" placeholder="{{ num_ex | escape }}" aria-label="N°"></div>
+{%- endif -%}
+{%- if bouton != blank -%}<a class="mfb__b" href="{{ b.lien | default: tous }}">{{ bouton | escape }}</a>{%- endif -%}
+</div>
+</div>
+</div>
+{%- endfor -%}
+{%- if section.blocks.size > 1 -%}<div class="mfb__pts">{%- for block in section.blocks -%}<button type="button" class="mfb__pt{% if forloop.first %} est-la{% endif %}" aria-label="{{ forloop.index }} / {{ section.blocks.size }}"><i></i></button>{%- endfor -%}</div>{%- endif -%}
+</mf-banniere>
+<script>if(!customElements.get('mf-banniere'))customElements.define('mf-banniere',class extends HTMLElement{
+connectedCallback(){
+if(this.pret)return;this.pret=true;
+this.s=[...this.querySelectorAll('.mfb__s')];this.p=[...this.querySelectorAll('.mfb__pt')];this.i=0;this.v=(+this.dataset.vitesse||0)*1000;
+this.calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+this.s.forEach((e,k)=>{e.inert=k>0});
+this.p.forEach((b,k)=>b.addEventListener('click',()=>{this.stop=true;this.va(k)}));
+let x=0,y=0;
+this.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+this.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5&&e.target.tagName!='INPUT'){this.stop=true;this.va(this.i+(dx<0?1:-1))}});
+this.addEventListener('mouseenter',()=>{this.pause=true});this.addEventListener('mouseleave',()=>{this.pause=false;this.relance()});
+this.addEventListener('focusin',()=>{this.dedans=true});this.addEventListener('focusout',()=>{this.dedans=false;this.relance()});
+this.addEventListener('shopify:block:select',e=>{const k=this.s.indexOf(e.target);if(k>-1){this.stop=true;this.va(k)}});
+this.addEventListener('shopify:block:deselect',()=>{this.stop=false;this.relance()});
+this.querySelectorAll('.mfb__s--direct').forEach(e=>this.floque(e));
+if(document.fonts)document.fonts.load('40px MFDos').then(()=>this.querySelectorAll('.mfb__s--direct').forEach(e=>e.ecris&&e.ecris()));
+this.relance()}
+disconnectedCallback(){clearTimeout(this.t)}
+relance(){clearTimeout(this.t);if(!this.v||this.stop||this.calme||this.s.length<2)return;this.t=setTimeout(()=>{if(!this.pause&&!this.dedans&&!document.hidden)this.va(this.i+1);else this.relance()},this.v)}
+va(k){k=(k+this.s.length)%this.s.length;this.i=k;this.s.forEach((e,n)=>{e.classList.toggle('est-la',n==k);e.inert=n!=k});this.p.forEach((e,n)=>e.classList.toggle('est-la',n==k));this.relance()}
+floque(e){
+const nom=e.querySelector('.mfb__i--nom'),num=e.querySelector('.mfb__i--num'),tn=[...e.querySelectorAll('.mfb__nom')],tu=[...e.querySelectorAll('.mfb__num')],n0=tn[0].textContent,u0=tu[0].textContent;
+const cv=document.createElement('canvas').getContext('2d');
+const pose=(l,t,taille,ls,max)=>{cv.font=taille+'px MFDos';const w=cv.measureText(t).width+ls*t.length;l.forEach(q=>{q.textContent=t;if(w>max){q.setAttribute('textLength',max);q.setAttribute('lengthAdjust','spacingAndGlyphs')}else{q.removeAttribute('textLength');q.removeAttribute('lengthAdjust')}})};
+e.ecris=()=>{const a=nom.value.trim().toLocaleUpperCase(),b=num.value.replace(/\D/g,'');if(num.value!=b)num.value=b;const vide=!a&&!b;pose(tn,a||(vide?n0:''),120,9,600);pose(tu,b||(vide?u0:''),661,8,560);if(!vide)this.stop=true;try{vide?sessionStorage.removeItem('mf_flocage'):sessionStorage.setItem('mf_flocage',JSON.stringify({haut:nom.value.trim(),num:b}))}catch(_){}};
+nom.addEventListener('input',e.ecris);num.addEventListener('input',e.ecris);
+[nom,num].forEach(q=>q.addEventListener('keydown',ev=>{if(ev.key=='Enter'){ev.preventDefault();q.blur()}}));
+e.ecris()}
+});
+</script>
+{% schema %}
+{
+ "name": "Bannières",
+ "tag": "section",
+ "class": "mfb-section",
+ "settings": [
+  {
+   "type": "checkbox",
+   "id": "auto",
+   "label": "Défilement automatique",
+   "default": true
+  },
+  {
+   "type": "range",
+   "id": "vitesse",
+   "min": 3,
+   "max": 12,
+   "step": 1,
+   "unit": "s",
+   "label": "Temps par bannière",
+   "default": 6
+  }
+ ],
+ "blocks": [
+  {
+   "type": "banniere",
+   "name": "Bannière",
+   "settings": [
+    {
+     "type": "header",
+     "content": "Textes"
+    },
+    {
+     "type": "textarea",
+     "id": "titre",
+     "label": "Titre",
+     "info": "Entrée = retour à la ligne sur ordi",
+     "default": "Tu supportes qui ?"
+    },
+    {
+     "type": "text",
+     "id": "texte",
+     "label": "Phrase",
+     "default": "Clubs et sélections, tout est là."
+    },
+    {
+     "type": "text",
+     "id": "bouton",
+     "label": "Bouton",
+     "default": "Trouver mon maillot"
+    },
+    {
+     "type": "url",
+     "id": "lien",
+     "label": "Lien du bouton",
+     "info": "Vide = tous les maillots"
+    },
+    {
+     "type": "header",
+     "content": "Image"
+    },
+    {
+     "type": "select",
+     "id": "decor",
+     "label": "Décor",
+     "options": [
+      {
+       "value": "stade",
+       "label": "Stade"
+      },
+      {
+       "value": "vestiaire",
+       "label": "Vestiaire"
+      }
+     ],
+     "default": "stade"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Autre image, ordi",
+     "info": "Vide = le décor choisi"
+    },
+    {
+     "type": "image_picker",
+     "id": "image_tel",
+     "label": "Autre image, téléphone"
+    },
+    {
+     "type": "header",
+     "content": "Flocage en direct",
+     "info": "Marche avec le décor Vestiaire"
+    },
+    {
+     "type": "checkbox",
+     "id": "direct",
+     "label": "Le visiteur peut écrire son nom sur le maillot",
+     "default": true
+    },
+    {
+     "type": "text",
+     "id": "nom",
+     "label": "Nom affiché au départ",
+     "info": "Vide = « Ton nom », traduit tout seul"
+    },
+    {
+     "type": "text",
+     "id": "numero",
+     "label": "Numéro affiché au départ",
+     "default": "10"
+    },
+    {
+     "type": "header",
+     "content": "Couleurs"
+    },
+    {
+     "type": "color",
+     "id": "c_texte",
+     "label": "Texte",
+     "default": "#ffffff"
+    },
+    {
+     "type": "color",
+     "id": "c_bouton",
+     "label": "Bouton",
+     "default": "#ffffff"
+    },
+    {
+     "type": "color",
+     "id": "c_btexte",
+     "label": "Texte du bouton",
+     "default": "#0b0f33"
+    },
+    {
+     "type": "color",
+     "id": "c_voile",
+     "label": "Ombre derrière le texte",
+     "default": "#050720"
+    },
+    {
+     "type": "range",
+     "id": "voile",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "unit": "%",
+     "label": "Force de l'ombre",
+     "default": 80
+    }
+   ]
+  }
+ ],
+ "max_blocks": 6,
+ "presets": [
+  {
+   "name": "Bannières",
+   "blocks": [
+    {
+     "type": "banniere",
+     "settings": {
+      "titre": "Tu\nsupportes\nqui ?"
+     }
+    },
+    {
+     "type": "banniere",
+     "settings": {
+      "titre": "Tu mets quoi\ndans le dos ?",
+      "texte": "Écris ton nom, il s'affiche sur le maillot.",
+      "bouton": "Floquer mon maillot",
+      "decor": "vestiaire",
+      "c_bouton": "#ffd483",
+      "c_btexte": "#1c1426",
+      "c_voile": "#090c1a",
+      "voile": 75
+     }
+    }
+   ]
+  }
+ ]
+}
+{% endschema %}
