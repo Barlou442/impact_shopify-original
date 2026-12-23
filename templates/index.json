@@ -432,31 +432,38 @@
         "bas": 0
       }
     },
-    "mf_offres_6Kw3Nx": {
+    "mf_avis_AeF7gw": {
+      "type": "mf-avis",
+      "name": "MF – Avis clients",
+      "settings": {
+        "maxi": 12
+      }
+    },
+    "mf_offres_LfRKmc": {
       "type": "mf-offres",
       "blocks": {
-        "noel_3zQrFj": {
+        "noel_dmHWwy": {
           "type": "noel",
           "settings": {
             "image": "shopify://shop_images/carte-noel-boite-grande.webp",
             "code": "NOEL10"
           }
         },
-        "livraison_4VBhWx": {
+        "livraison_4ezHLt": {
           "type": "livraison",
           "settings": {
-            "image": "shopify://shop_images/carte-livraison-barca-noir-3.webp",
+            "image": "shopify://shop_images/carte-livraison-barca-rose.webp",
             "lien": ""
           }
         },
-        "flocage_3w76r3": {
-          "type": "flocage",
+        "short_NU6Lb7": {
+          "type": "short",
           "settings": {
-            "image": "shopify://shop_images/carte-flocage-grande.webp",
+            "image": "shopify://shop_images/carte-maillot-short.webp",
             "lien": ""
           }
         },
-        "badges_kTjzxR": {
+        "badges_KAVRwz": {
           "type": "badges",
           "settings": {
             "lien": ""
@@ -464,23 +471,16 @@
         }
       },
       "block_order": [
-        "noel_3zQrFj",
-        "livraison_4VBhWx",
-        "flocage_3w76r3",
-        "badges_kTjzxR"
+        "noel_dmHWwy",
+        "livraison_4ezHLt",
+        "short_NU6Lb7",
+        "badges_KAVRwz"
       ],
       "name": "MF – Cartes d'offre",
       "settings": {
         "titre": "",
         "marge_haut": 40,
         "marge_bas": 40
-      }
-    },
-    "mf_avis_AeF7gw": {
-      "type": "mf-avis",
-      "name": "MF – Avis clients",
-      "settings": {
-        "maxi": 12
       }
     }
   },
@@ -496,8 +496,8 @@
     "impact_text_9jeLbi",
     "impact_text_NTL3Ph",
     "mf_collection_vedette_7eTqq3",
+    "mf_avis_AeF7gw",
     "mf_vague_PVRKN7",
-    "mf_offres_6Kw3Nx",
-    "mf_avis_AeF7gw"
+    "mf_offres_LfRKmc"
   ]
 }
