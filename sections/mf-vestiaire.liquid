@@ -4,21 +4,39 @@
   case request.locale.iso_code
     when 'en'
       assign t_voir = 'See the shirt'
+      assign t_tout = 'View all'
+      assign t_av = 'Previous shirt'
+      assign t_ap = 'Next shirt'
       assign t_tous = 'All best-sellers'
     when 'es'
       assign t_voir = 'Ver la camiseta'
+      assign t_tout = 'Ver todo'
+      assign t_av = 'Camiseta anterior'
+      assign t_ap = 'Camiseta siguiente'
       assign t_tous = 'Todos los más vendidos'
     when 'de'
       assign t_voir = 'Trikot ansehen'
+      assign t_tout = 'Alle ansehen'
+      assign t_av = 'Vorheriges Trikot'
+      assign t_ap = 'Nächstes Trikot'
       assign t_tous = 'Alle Bestseller'
     when 'it'
       assign t_voir = 'Vedi la maglia'
+      assign t_tout = 'Vedi tutto'
+      assign t_av = 'Maglia precedente'
+      assign t_ap = 'Maglia successiva'
       assign t_tous = 'Tutti i più venduti'
     when 'nl'
       assign t_voir = 'Bekijk het shirt'
+      assign t_tout = 'Alles zien'
+      assign t_av = 'Vorig shirt'
+      assign t_ap = 'Volgend shirt'
       assign t_tous = 'Alle bestsellers'
     else
       assign t_voir = 'Voir le maillot'
+      assign t_tout = 'Tout voir'
+      assign t_av = 'Maillot précédent'
+      assign t_ap = 'Maillot suivant'
       assign t_tous = 'Tous les best-sellers'
   endcase
   assign coll = s.collection
@@ -39,7 +57,7 @@
     assign fond = p.metafields.custom.couleur_fond.value | default: s.fond
     assign fond2 = p.metafields.custom.couleur_fond_2.value | default: fond
   -%}
-  <a class="mfx__m{% if face == blank %} mfx__m--photo{% endif %}" href="{{ p.url }}" data-fond="{{ fond }}" data-fond2="{{ fond2 }}" data-nom="{{ p.title | escape }}" data-prix="{{ p.price_min | money | strip_html | escape }}">
+  <a draggable="false" class="mfx__m{% if face == blank %} mfx__m--photo{% endif %}" href="{{ p.url }}" data-fond="{{ fond }}" data-fond2="{{ fond2 }}" data-nom="{{ p.title | escape }}" data-prix="{{ p.price_min | money | strip_html | escape }}">
     <span class="mfx__ombre"></span>
       {%- if face != blank -%}
         <img class="mfx__face" src="{{ face | image_url: width: 1000 }}" srcset="{{ face | image_url: width: 500 }} 500w, {{ face | image_url: width: 750 }} 750w, {{ face | image_url: width: 1000 }} 1000w" sizes="(max-width:749px) 100vw, 80vh" alt="{{ p.title | escape }}" width="1000" height="1000" loading="lazy" draggable="false">
@@ -51,11 +69,10 @@
 {%- endcapture -%}
 {%- if n > 0 -%}
 <style>
-  .shopify-section:has(> .mfx){overflow:visible!important;contain:none!important;content-visibility:visible!important}
   .mfx{position:relative;font-family:Montserrat,sans-serif;color:#fff}
   .mfx *{box-sizing:border-box}
   .mfx a{color:inherit;text-decoration:none}
-  .mfx__colle{position:sticky;top:0;height:100vh;height:100svh;padding:clamp(8px,.8vw,14px)}
+  .mfx__colle{height:100vh;height:100svh;padding:clamp(8px,.8vw,14px)}
   .mfx__scene{position:relative;height:100%;overflow:hidden;isolation:isolate;border-radius:clamp(24px,1.7vw,34px);background:{{ s.fond }};touch-action:pan-y;user-select:none;-webkit-user-select:none}
   .mfx__f{position:absolute;inset:0;z-index:-3;opacity:0;will-change:opacity}
   .mfx__scene::before{content:"";position:absolute;inset:0;z-index:-1;will-change:transform;background:radial-gradient(60% 62% at 50% 40%,rgba(255,255,255,.2),rgba(255,255,255,0) 75%),linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,0) 45%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.42))}
@@ -74,12 +91,16 @@
   .mfx__pts [aria-current="true"]{width:44px!important}.mfx__pts [aria-current="true"] i{width:30px;background:#fff}
   .mfx__act{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
   .mfx .mfx__b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;margin:0;padding:0 24px;border:1.5px solid #fff;border-radius:99px;background:#fff;color:#0a0f1a;font:800 15px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .2s}
+  .mfx .mfx__b--tout{display:none;background:none;color:#fff}
+  .mfx .mfx__fl{position:absolute;top:50%;z-index:20;display:grid;place-items:center;width:58px;height:58px;margin:-29px 0 0;padding:0;border:0;border-radius:50%;background:#fff;color:#0a0f1a;box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer;transition:transform .2s}
+  .mfx__fl svg{width:22px;height:22px}.mfx .mfx__fl--av{left:clamp(14px,1.6vw,32px)}.mfx .mfx__fl--ap{right:clamp(14px,1.6vw,32px)}
+  @media (hover:hover){.mfx .mfx__fl:hover{transform:scale(1.08)}.mfx__scene{cursor:grab}.mfx__scene.tire,.mfx__scene.tire *{cursor:grabbing!important}}
   .mfx__b svg{flex:none;width:18px;height:18px}
   .mfx__tous{display:block;padding:6px 0 0;font:700 13px/1.2 Montserrat,sans-serif;text-align:center;text-decoration:underline!important;text-underline-offset:4px}
   .mfx :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
   @media (hover:hover){.mfx .mfx__b:hover{transform:scale(1.05)}}
   @media (max-width:749px){
-    .mfx__colle{position:relative;height:auto;padding:0 8px 16px}
+    .mfx__colle{height:auto;padding:0 8px 16px}
     .mfx__scene{height:calc(114vw + 232px);max-height:760px;min-height:560px}
     .mfx h2{top:28px;font-size:11.9vw}
     .mfx__m{--t:min(114vw,500px);bottom:184px}
@@ -87,20 +108,23 @@
     .mfx__nom{font-size:21px}.mfx__prix{margin-top:7px;font-size:17px}
     .mfx__act{order:2;justify-content:center;gap:8px;width:100%}
     .mfx .mfx__b{flex:1;min-height:50px;padding:0 14px;font-size:14px}
-    .mfx__milieu{order:3}.mfx .mfx__pts button{height:32px}.mfx__tous{display:none}
+    .mfx__milieu{order:3}.mfx .mfx__pts button{height:32px}.mfx__tous,.mfx .mfx__fl{display:none}.mfx .mfx__b--tout{display:inline-flex;flex:0 0 auto;padding:0 20px}
   }
-  @media (prefers-reduced-motion:reduce){.mfx__b{transition:none!important}}
+  @media (prefers-reduced-motion:reduce){.mfx__b,.mfx .mfx__fl{transition:none!important}}
 </style>
-<div class="mfx" id="mfx-{{ section.id }}" data-temps="{{ s.duree }}">
+<div class="mfx" id="mfx-{{ section.id }}" data-temps="{{ s.duree }}" data-auto="{{ s.attente }}">
   <div class="mfx__colle">
     <div class="mfx__scene">
       <h2>{{ s.title | escape }}</h2>
       {{ articles }}
+      <button type="button" class="mfx__fl mfx__fl--av" aria-label="{{ t_av }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="mfx__fl mfx__fl--ap" aria-label="{{ t_ap }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="mfx__bas">
-        <a class="mfx__info" href="#" aria-live="polite"><span class="mfx__nom"></span><span class="mfx__prix"></span></a>
+        <a class="mfx__info" href="#"><span class="mfx__nom"></span><span class="mfx__prix"></span></a>
         <div class="mfx__milieu"><div class="mfx__pts"></div>{%- if coll != blank -%}<a class="mfx__tous" href="{{ coll.url }}">{{ t_tous }}</a>{%- endif -%}</div>
         <div class="mfx__act">
           <a class="mfx__b mfx__b--voir" href="#">{{ t_voir }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          {%- if coll != blank -%}<a class="mfx__b mfx__b--tout" href="{{ coll.url }}" aria-label="{{ t_tous }}">{{ t_tout }}</a>{%- endif -%}
         </div>
       </div>
     </div>
@@ -111,7 +135,7 @@
   const r = document.getElementById('mfx-{{ section.id }}');
   if (!r) return;
   const q = (x) => r.querySelector(x), M = [...r.querySelectorAll('.mfx__m')], n = M.length, scene = q('.mfx__scene'), pts = q('.mfx__pts');
-  const tel = matchMedia('(max-width:749px)'), doigt = matchMedia('(max-width:749px),(hover:none) and (pointer:coarse)'), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const tel = matchMedia('(max-width:749px)'), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const temps = +r.dataset.temps || 900, borne = (x, a, b) => Math.max(a, Math.min(b, x));
   /* deuxième couleur très claire : elle fait une lumière derrière le maillot, et la première reste autour pour que le texte se lise */
   const clair = (c) => { const h = c.trim().replace('#', ''), v = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); return v[0] * .3 + v[1] * .59 + v[2] * .11 > 165; };
@@ -155,81 +179,56 @@
   };
   const vers = (x, d) => { if (Math.abs(x - but) < .001 && (prevu || Math.abs(x - pos) < .001)) return; de = pos; but = x; duree = d || temps; debut = -1; if (!prevu) prevu = requestAnimationFrame(image); };
   const jusqua = (i) => vers(but + ecart(i - (((Math.round(but) % n) + n) % n)));
-  /* ordi : un coup de molette = un maillot. La scène reste collée, donc on peut recaler la page sans que ça se voie */
-  let idx = 0, dedans = false, sortie = 0, verrou = 0, tm = -1e4, dm = 0, pave = false, ici = -1, vise = -1;
-  const cadre = () => { const b = r.getBoundingClientRect(), c = b.height - innerHeight; return { b, c, colle: c > 0 && b.top <= .5 && b.bottom >= innerHeight - .5 }; };
-  const page = (y, doux) => { ici = y; scrollTo({ top: y, behavior: doux && !calme ? 'smooth' : 'instant' }); };
-  /* la page attend au milieu de la section et n'y bouge plus d'un maillot à l'autre */
-  const caler = (k) => { const x = -k.b.top / k.c; if (x < .3 || x > .7) page(scrollY + k.b.top + k.c / 2); };
-  const pas = (sens, k) => {
-    if (idx + sens < 0 || idx + sens > n - 1) { sortie = sens; page(scrollY + k.b.top + (sens > 0 ? k.c : 0)); return false; }
-    idx += sens; verrou = performance.now() + temps;
-    jusqua(idx);
-    return true;
+  /* ordi : les maillots changent tout seuls. Le temps repart à zéro quand la souris bouge dessus ; pause sur un bouton, quand on navigue au clavier ou quand la section n'est pas à l'écran */
+  const attente = +r.dataset.auto * 1000;
+  let vu = false, minuteur = 0, tire = null, glisse = false;
+  const pause = () => clearTimeout(minuteur);
+  const relancer = () => {
+    pause();
+    if (!attente || n < 2 || tel.matches || calme || !vu || document.hidden || tire || r.querySelector('.mfx__bas a:hover,.mfx__bas button:hover,.mfx__fl:hover') || r.querySelector(':focus-visible')) return;
+    minuteur = setTimeout(() => { vers(but + 1); relancer(); }, attente + temps);
   };
-  const defile = () => {
-    if (doigt.matches || n < 2) return;
-    const k = cadre(), t = performance.now();
-    if (!k.colle) { sortie = 0; dedans = false; idx = k.b.top > 0 ? 0 : n - 1; if (vise < 0) jusqua(idx); return; }
-    if (sortie) return;
-    if (vise >= 0) { idx = vise; dedans = true; if (Math.abs(scrollY - ici) < 2) vise = -1; return; }
-    if (Math.abs(scrollY - ici) < 2) return;
-    if (t - tm < 300) { if (!dedans) verrou = t + Math.min(temps, 600); dedans = true; caler(k); return; }
-    dedans = true; idx = Math.round(borne((-k.b.top / k.c - .1) / .8, 0, 1) * (n - 1)); jusqua(idx);
-  };
-  addEventListener('wheel', (e) => {
-    if (doigt.matches || n < 2 || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY || !r.contains(e.target)) { if (!r.contains(e.target)) tm = performance.now(); return; }
-    const t = performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1), sens = Math.sign(e.deltaY);
-    /* une rafale entière = un seul maillot : il faut lâcher la molette un instant pour le suivant.
-       Pavé tactile : un deuxième geste pendant l'élan du premier se voit à la vitesse qui remonte d'un coup */
-    const pause = t - tm > 180;
-    pave = v < 40 || (pave && !pause);
-    const neuf = pause || (pave && v > dm * 1.6 + 8);
-    tm = t; dm = v; vise = -1;
-    const k = cadre();
-    if (!k.colle) return;
-    if (sortie === sens) return;
-    sortie = 0; dedans = true;
-    if (t >= verrou && neuf && !pas(sens, k)) return;
-    caler(k);
-    if (e.cancelable) e.preventDefault();
-  }, { passive: false });
-  addEventListener('keydown', (e) => {
-    const sens = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
-    if (!sens || doigt.matches || n < 2 || (e.target !== document.body && !r.contains(e.target))) return;
-    const k = cadre();
-    if (!k.colle || sortie === sens) return;
-    sortie = 0;
-    if (performance.now() < verrou || pas(sens, k)) { caler(k); e.preventDefault(); }
-  });
-  const taille = () => { r.style.height = doigt.matches || n < 2 ? '' : '200vh'; placer(); };
-  const aller = (i) => {
-    if (doigt.matches) { jusqua(i); return; }
-    const k = cadre();
-    idx = i; jusqua(i);
-    if (!k.colle) { vise = i; page(scrollY + k.b.top + k.c / 2, true); }
-  };
+  const aller = (i) => { jusqua(i); relancer(); };
+  q('.mfx__fl--av').onclick = () => { vers(Math.round(but) - 1); relancer(); };
+  q('.mfx__fl--ap').onclick = () => { vers(Math.round(but) + 1); relancer(); };
+  scene.addEventListener('mousemove', (e) => { if (e.movementX || e.movementY) relancer(); });
+  scene.addEventListener('mouseleave', relancer);
+  r.addEventListener('focusin', relancer);
+  r.addEventListener('focusout', () => setTimeout(relancer));
+  r.addEventListener('keydown', (e) => { const x = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (x) { e.preventDefault(); vers(Math.round(but) + x); } });
+  document.addEventListener('visibilitychange', relancer);
+  new IntersectionObserver((v) => { vu = v[0].isIntersecting; relancer(); }, { threshold: .45 }).observe(scene);
   /* les photos se préparent avant d'arriver à l'écran */
   new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); M.forEach(m => { const g = m.querySelector('img'); if (g) { g.loading = 'eager'; g.decode?.().catch(() => {}); } }); } }, { rootMargin: '1200px 0px' }).observe(r);
   M.forEach((m, i) => m.addEventListener('click', (e) => { if (glisse || i !== actif) { e.preventDefault(); if (!glisse) aller(i); } }));
-  /* téléphone : on glisse avec le doigt */
-  let x0 = null, y0 = 0, p0 = 0, glisse = false;
-  scene.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; p0 = Math.round(but); glisse = false; }, { passive: true });
-  scene.addEventListener('touchmove', (e) => {
-    if (x0 === null || !doigt.matches) return;
-    const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
-    if (!glisse && (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy))) return;
+  /* on fait glisser, au doigt ou à la souris */
+  const bouge = (x, y, large) => {
+    const dx = x - tire.x;
+    if (!glisse && (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(y - tire.y))) return;
     glisse = true;
     if (prevu) { cancelAnimationFrame(prevu); prevu = 0; }
-    pos = but = p0 - borne(dx / (scene.clientWidth * .62), -1, 1);
+    pos = but = tire.p - borne(dx / large, -1, 1);
     placer();
-  }, { passive: true });
-  scene.addEventListener('touchend', () => { if (glisse) { const d = but - p0; vers(p0 + (Math.abs(d) > .16 ? Math.sign(d) : 0), 420); setTimeout(() => { glisse = false; }, 60); } x0 = null; });
+  };
+  const lache = () => {
+    if (!tire) return;
+    if (glisse) { const d = but - tire.p; vers(tire.p + (Math.abs(d) > .16 ? Math.sign(d) : 0), 420); setTimeout(() => { glisse = false; }, 60); }
+    tire = null; scene.classList.remove('tire'); relancer();
+  };
+  const prend = (x, y) => { tire = { x, y, p: Math.round(but) }; glisse = false; pause(); };
+  const large = () => tel.matches ? scene.clientWidth * .62 : scene.clientWidth * .3;
+  scene.addEventListener('touchstart', (e) => prend(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  scene.addEventListener('touchmove', (e) => { if (tire) bouge(e.touches[0].clientX, e.touches[0].clientY, large()); }, { passive: true });
+  scene.addEventListener('touchend', lache);
+  scene.addEventListener('touchcancel', lache);
+  scene.addEventListener('mousedown', (e) => { if (e.button || e.target.closest('.mfx__bas,.mfx__fl')) return; prend(e.clientX, e.clientY); });
+  scene.addEventListener('dragstart', (e) => e.preventDefault());
+  addEventListener('mousemove', (e) => { if (!tire) return; if (!e.buttons) { lache(); return; } bouge(e.clientX, e.clientY, large()); if (glisse) scene.classList.add('tire'); });
+  addEventListener('mouseup', lache);
   const h = document.querySelector('.header');
   if (h && !tel.matches) r.style.setProperty('--entete', Math.round(Math.min(120, h.getBoundingClientRect().height + 22)) + 'px');
-  addEventListener('scroll', defile, { passive: true });
-  addEventListener('resize', taille);
-  taille(); defile();
+  addEventListener('resize', () => { placer(); relancer(); });
+  placer();
 })();
 </script>
 {%- endif -%}
@@ -242,7 +241,8 @@
     { "type": "product_list", "id": "products", "label": "Maillots, dans l'ordre", "limit": 12, "info": "6 à 8, c'est l'idéal. Vide = la collection en dessous" },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Pour le lien « Tous les best-sellers »" },
     { "type": "range", "id": "limit", "label": "Nombre de maillots (collection seulement)", "min": 3, "max": 12, "step": 1, "default": 6 },
-    { "type": "range", "id": "duree", "label": "Durée du changement de maillot, sur ordi", "info": "1 coup de molette = 1 maillot. Plus c'est grand, plus c'est lent", "min": 500, "max": 1500, "step": 50, "unit": "ms", "default": 900 },
+    { "type": "range", "id": "attente", "label": "Temps sur chaque maillot, sur ordi", "info": "Le maillot reste ce temps-là, puis ça passe au suivant. 0 = ne change pas tout seul", "min": 0, "max": 10, "step": 0.5, "unit": "s", "default": 4 },
+    { "type": "range", "id": "duree", "label": "Durée de l'animation", "info": "Le temps que met un maillot pour changer de place", "min": 500, "max": 1500, "step": 50, "unit": "ms", "default": 900 },
     { "type": "color", "id": "fond", "label": "Fond quand le produit n'a pas de couleur", "default": "#1b2233" }
   ],
   "presets": [ { "name": "MF Best-sellers" } ]
