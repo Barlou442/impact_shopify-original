@@ -432,13 +432,6 @@
         "bas": 0
       }
     },
-    "mf_avis_AeF7gw": {
-      "type": "mf-avis",
-      "name": "MF – Avis clients",
-      "settings": {
-        "maxi": 12
-      }
-    },
     "mf_offres_LfRKmc": {
       "type": "mf-offres",
       "blocks": {
@@ -482,6 +475,13 @@
         "marge_haut": 40,
         "marge_bas": 40
       }
+    },
+    "mf_avis_AeF7gw": {
+      "type": "mf-avis",
+      "name": "MF – Avis clients",
+      "settings": {
+        "maxi": 12
+      }
     }
   },
   "order": [
@@ -496,8 +496,8 @@
     "impact_text_9jeLbi",
     "impact_text_NTL3Ph",
     "mf_collection_vedette_7eTqq3",
-    "mf_avis_AeF7gw",
     "mf_vague_PVRKN7",
-    "mf_offres_LfRKmc"
+    "mf_offres_LfRKmc",
+    "mf_avis_AeF7gw"
   ]
 }
