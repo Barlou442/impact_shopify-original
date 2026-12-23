@@ -37,8 +37,9 @@
     assign nom_f = 'mf-det-' | append: p.handle | append: '.webp'
     assign face = images[nom_f]
     assign fond = p.metafields.custom.couleur_fond.value | default: s.fond
+    assign fond2 = p.metafields.custom.couleur_fond_2.value | default: fond
   -%}
-  <a class="mfx__m{% if face == blank %} mfx__m--photo{% endif %}" href="{{ p.url }}" data-fond="{{ fond }}" data-nom="{{ p.title | escape }}" data-prix="{{ p.price_min | money | strip_html | escape }}">
+  <a class="mfx__m{% if face == blank %} mfx__m--photo{% endif %}" href="{{ p.url }}" data-fond="{{ fond }}" data-fond2="{{ fond2 }}" data-nom="{{ p.title | escape }}" data-prix="{{ p.price_min | money | strip_html | escape }}">
     <span class="mfx__ombre"></span>
       {%- if face != blank -%}
         <img class="mfx__face" src="{{ face | image_url: width: 1000 }}" srcset="{{ face | image_url: width: 500 }} 500w, {{ face | image_url: width: 750 }} 750w, {{ face | image_url: width: 1000 }} 1000w" sizes="(max-width:749px) 100vw, 80vh" alt="{{ p.title | escape }}" width="1000" height="1000" loading="lazy" draggable="false">
@@ -55,8 +56,9 @@
   .mfx *{box-sizing:border-box}
   .mfx a{color:inherit;text-decoration:none}
   .mfx__colle{position:sticky;top:0;height:100vh;height:100svh;padding:clamp(8px,.8vw,14px)}
-  .mfx__scene{position:relative;height:100%;overflow:hidden;isolation:isolate;border-radius:clamp(24px,1.7vw,34px);background:var(--fond,{{ s.fond }});touch-action:pan-y;user-select:none;-webkit-user-select:none}
-  .mfx__scene::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 62% at 50% 40%,rgba(255,255,255,.2),rgba(255,255,255,0) 75%),linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,0) 45%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.42))}
+  .mfx__scene{position:relative;height:100%;overflow:hidden;isolation:isolate;border-radius:clamp(24px,1.7vw,34px);background:{{ s.fond }};touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .mfx__f{position:absolute;inset:0;z-index:-3;opacity:0;will-change:opacity}
+  .mfx__scene::before{content:"";position:absolute;inset:0;z-index:-1;will-change:transform;background:radial-gradient(60% 62% at 50% 40%,rgba(255,255,255,.2),rgba(255,255,255,0) 75%),linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,0) 45%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.42))}
   .mfx h2{position:absolute;left:0;right:0;top:calc(var(--entete,86px) + 1vh);z-index:0;margin:0;color:#fff;font:italic 900 min(12.1vw,35vh)/.86 Montserrat,sans-serif;letter-spacing:-.045em;text-align:center;text-transform:uppercase;white-space:nowrap}
   .mfx__m{--t:min(74vh,54vw);position:absolute;left:50%;bottom:7.5vh;z-index:2;width:var(--t);height:var(--t);margin-left:calc(var(--t) / -2);transform-origin:50% 86%;will-change:transform}
   .mfx__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -89,7 +91,7 @@
   }
   @media (prefers-reduced-motion:reduce){.mfx__b{transition:none!important}}
 </style>
-<div class="mfx" id="mfx-{{ section.id }}" data-temps="{{ s.vitesse }}">
+<div class="mfx" id="mfx-{{ section.id }}" data-temps="{{ s.duree }}">
   <div class="mfx__colle">
     <div class="mfx__scene">
       <h2>{{ s.title | escape }}</h2>
@@ -110,11 +112,11 @@
   if (!r) return;
   const q = (x) => r.querySelector(x), M = [...r.querySelectorAll('.mfx__m')], n = M.length, scene = q('.mfx__scene'), pts = q('.mfx__pts');
   const tel = matchMedia('(max-width:749px)'), doigt = matchMedia('(max-width:749px),(hover:none) and (pointer:coarse)'), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const temps = +r.dataset.temps || 500, borne = (x, a, b) => Math.max(a, Math.min(b, x));
-  const rvb = (c) => { const h = c.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
-  const F = M.map(m => rvb(m.dataset.fond || '#1b2233'));
+  const temps = +r.dataset.temps || 900, borne = (x, a, b) => Math.max(a, Math.min(b, x));
+  /* un fond par maillot, on passe de l'un à l'autre en fondu */
+  const F = M.map(m => { const f = document.createElement('span'); f.className = 'mfx__f'; f.style.background = `linear-gradient(172deg,${m.dataset.fond} 18%,${m.dataset.fond2} 78%)`; scene.prepend(f); return f; });
   /* pos = où on en est (0 = premier maillot), but = où on va */
-  let pos = 0, but = 0, actif = -1, prevu = 0, avant = 0;
+  let pos = 0, but = 0, actif = -1, prevu = 0, de = 0, debut = -1, duree = temps;
   const P = M.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', m.dataset.nom); b.append(document.createElement('i')); b.onclick = () => aller(i); pts.append(b); return b; });
   const ecart = (d) => { while (d > n / 2) d -= n; while (d < -n / 2) d += n; return d; };
   const placer = () => {
@@ -127,8 +129,8 @@
       m.style.zIndex = 10 - Math.round(a * 2);
       m.style.filter = u > .01 ? `brightness(${1 - .32 * u - .12 * v})` : '';
     });
-    const p = ((pos % n) + n) % n, i0 = Math.floor(p), k = p - i0, A = F[i0 % n], B = F[(i0 + 1) % n];
-    scene.style.setProperty('--fond', `rgb(${A.map((x, j) => Math.round(x + (B[j] - x) * k)).join(',')})`);
+    const p = ((pos % n) + n) % n, i0 = Math.floor(p) % n, k = p - Math.floor(p), i1 = (i0 + 1) % n;
+    F.forEach((f, i) => { f.style.opacity = i === i0 ? 1 : i === i1 ? k : 0; f.style.zIndex = i === i1 && i !== i0 ? -2 : -3; });
     const e = Math.round(p) % n;
     if (e !== actif) {
       actif = e;
@@ -140,35 +142,38 @@
       q('.mfx__info').href = q('.mfx__b--voir').href = m.href;
     }
   };
+  /* toujours la même animation : même durée, même départ, même arrivée */
   const image = (t) => {
-    const dt = borne(t - avant, 1, 50);
-    avant = t; prevu = 0;
-    const d = but - pos;
-    pos = calme || Math.abs(d) < .002 ? but : pos + d * (1 - Math.exp(-dt * 5 / temps));
+    prevu = 0;
+    if (debut < 0) debut = t;
+    const k = calme ? 1 : borne((t - debut) / duree, 0, 1);
+    pos = k < 1 ? de + (but - de) * k * k * (3 - 2 * k) : but;
     placer();
-    if (pos !== but) lancer();
+    if (k < 1) prevu = requestAnimationFrame(image);
   };
-  const lancer = () => { if (!prevu) prevu = requestAnimationFrame(image); };
+  const vers = (x, d) => { if (Math.abs(x - but) < .001 && (prevu || Math.abs(x - pos) < .001)) return; de = pos; but = x; duree = d || temps; debut = -1; if (!prevu) prevu = requestAnimationFrame(image); };
+  const jusqua = (i) => vers(but + ecart(i - (((Math.round(but) % n) + n) % n)));
   /* ordi : un coup de molette = un maillot. La scène reste collée, donc on peut recaler la page sans que ça se voie */
-  let idx = 0, dedans = false, sortie = 0, verrou = 0, tm = -1e4, dm = 0, pave = false;
+  let idx = 0, dedans = false, sortie = 0, verrou = 0, tm = -1e4, dm = 0, pave = false, ici = -1, vise = -1;
   const cadre = () => { const b = r.getBoundingClientRect(), c = b.height - innerHeight; return { b, c, colle: c > 0 && b.top <= .5 && b.bottom >= innerHeight - .5 }; };
-  const page = (y, doux) => scrollTo({ top: y, behavior: doux && !calme ? 'smooth' : 'instant' });
-  const repos = (k) => scrollY + k.b.top + k.c * (.25 + .5 * idx / (n - 1));
-  const caler = (k) => { const y = repos(k); if (Math.abs(y - scrollY) > 1.5) page(y); };
+  const page = (y, doux) => { ici = y; scrollTo({ top: y, behavior: doux && !calme ? 'smooth' : 'instant' }); };
+  /* la page attend au milieu de la section et n'y bouge plus d'un maillot à l'autre */
+  const caler = (k) => { const x = -k.b.top / k.c; if (x < .3 || x > .7) page(scrollY + k.b.top + k.c / 2); };
   const pas = (sens, k) => {
     if (idx + sens < 0 || idx + sens > n - 1) { sortie = sens; page(scrollY + k.b.top + (sens > 0 ? k.c : 0)); return false; }
-    idx += sens; but = idx; verrou = performance.now() + temps;
-    caler(k); lancer();
+    idx += sens; verrou = performance.now() + temps;
+    jusqua(idx);
     return true;
   };
   const defile = () => {
     if (doigt.matches || n < 2) return;
     const k = cadre(), t = performance.now();
-    if (!k.colle) { sortie = 0; dedans = false; idx = k.b.top > 0 ? 0 : n - 1; }
-    else if (sortie) return;
-    else if (t - tm < 300) { if (!dedans) verrou = t + temps; dedans = true; caler(k); }
-    else { dedans = true; idx = Math.round(borne((-k.b.top / k.c - .25) / .5, 0, 1) * (n - 1)); }
-    if (but !== idx) { but = idx; lancer(); }
+    if (!k.colle) { sortie = 0; dedans = false; idx = k.b.top > 0 ? 0 : n - 1; if (vise < 0) jusqua(idx); return; }
+    if (sortie) return;
+    if (vise >= 0) { idx = vise; dedans = true; if (Math.abs(scrollY - ici) < 2) vise = -1; return; }
+    if (Math.abs(scrollY - ici) < 2) return;
+    if (t - tm < 300) { if (!dedans) verrou = t + Math.min(temps, 600); dedans = true; caler(k); return; }
+    dedans = true; idx = Math.round(borne((-k.b.top / k.c - .1) / .8, 0, 1) * (n - 1)); jusqua(idx);
   };
   addEventListener('wheel', (e) => {
     if (doigt.matches || n < 2 || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY || !r.contains(e.target)) { if (!r.contains(e.target)) tm = performance.now(); return; }
@@ -178,12 +183,13 @@
     const pause = t - tm > 180;
     pave = v < 40 || (pave && !pause);
     const neuf = pause || (pave && v > dm * 1.6 + 8);
-    tm = t; dm = v;
+    tm = t; dm = v; vise = -1;
     const k = cadre();
     if (!k.colle) return;
     if (sortie === sens) return;
     sortie = 0; dedans = true;
     if (t >= verrou && neuf && !pas(sens, k)) return;
+    caler(k);
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
   addEventListener('keydown', (e) => {
@@ -192,33 +198,36 @@
     const k = cadre();
     if (!k.colle || sortie === sens) return;
     sortie = 0;
-    if (performance.now() < verrou || pas(sens, k)) e.preventDefault();
+    if (performance.now() < verrou || pas(sens, k)) { caler(k); e.preventDefault(); }
   });
-  const taille = () => { r.style.height = doigt.matches || n < 2 ? '' : '250vh'; defile(); pos = but; placer(); };
+  const taille = () => { r.style.height = doigt.matches || n < 2 ? '' : '200vh'; placer(); };
   const aller = (i) => {
-    if (doigt.matches) { but = Math.round(pos) + ecart(i - (((Math.round(pos) % n) + n) % n)); lancer(); return; }
+    if (doigt.matches) { jusqua(i); return; }
     const k = cadre();
-    idx = i;
-    if (k.colle) { but = i; caler(k); lancer(); } else page(repos(k), true);
+    idx = i; jusqua(i);
+    if (!k.colle) { vise = i; page(scrollY + k.b.top + k.c / 2, true); }
   };
+  /* les photos se préparent avant d'arriver à l'écran */
+  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); M.forEach(m => { const g = m.querySelector('img'); if (g) { g.loading = 'eager'; g.decode?.().catch(() => {}); } }); } }, { rootMargin: '1200px 0px' }).observe(r);
   M.forEach((m, i) => m.addEventListener('click', (e) => { if (glisse || i !== actif) { e.preventDefault(); if (!glisse) aller(i); } }));
   /* téléphone : on glisse avec le doigt */
   let x0 = null, y0 = 0, p0 = 0, glisse = false;
-  scene.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; p0 = but; glisse = false; }, { passive: true });
+  scene.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; p0 = Math.round(but); glisse = false; }, { passive: true });
   scene.addEventListener('touchmove', (e) => {
     if (x0 === null || !doigt.matches) return;
     const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
     if (!glisse && (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy))) return;
     glisse = true;
-    but = p0 - Math.max(-1, Math.min(1, dx / (scene.clientWidth * .62)));
-    lancer();
+    if (prevu) { cancelAnimationFrame(prevu); prevu = 0; }
+    pos = but = p0 - borne(dx / (scene.clientWidth * .62), -1, 1);
+    placer();
   }, { passive: true });
-  scene.addEventListener('touchend', () => { if (glisse) { const d = but - p0; but = p0 + (Math.abs(d) > .16 ? Math.sign(d) : 0); lancer(); setTimeout(() => { glisse = false; }, 60); } x0 = null; });
+  scene.addEventListener('touchend', () => { if (glisse) { const d = but - p0; vers(p0 + (Math.abs(d) > .16 ? Math.sign(d) : 0), 420); setTimeout(() => { glisse = false; }, 60); } x0 = null; });
   const h = document.querySelector('.header');
   if (h && !tel.matches) r.style.setProperty('--entete', Math.round(Math.min(120, h.getBoundingClientRect().height + 22)) + 'px');
   addEventListener('scroll', defile, { passive: true });
   addEventListener('resize', taille);
-  taille();
+  taille(); defile();
 })();
 </script>
 {%- endif -%}
@@ -231,7 +240,7 @@
     { "type": "product_list", "id": "products", "label": "Maillots, dans l'ordre", "limit": 12, "info": "6 à 8, c'est l'idéal. Vide = la collection en dessous" },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Pour le lien « Tous les best-sellers »" },
     { "type": "range", "id": "limit", "label": "Nombre de maillots (collection seulement)", "min": 3, "max": 12, "step": 1, "default": 6 },
-    { "type": "range", "id": "vitesse", "label": "Temps entre deux maillots, sur ordi", "info": "1 coup de molette = 1 maillot. Plus c'est petit, plus c'est rapide", "min": 300, "max": 900, "step": 50, "unit": "ms", "default": 500 },
+    { "type": "range", "id": "duree", "label": "Durée du changement de maillot, sur ordi", "info": "1 coup de molette = 1 maillot. Plus c'est grand, plus c'est lent", "min": 500, "max": 1500, "step": 50, "unit": "ms", "default": 900 },
     { "type": "color", "id": "fond", "label": "Fond quand le produit n'a pas de couleur", "default": "#1b2233" }
   ],
   "presets": [ { "name": "MF Best-sellers" } ]
