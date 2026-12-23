@@ -73,14 +73,19 @@
   endunless
 
   assign grand = s.image
-  if grand == blank
-    for p in prods
-      if p.featured_image
-        assign grand = p.featured_image
-        assign vedette = p
-        break
-      endif
-    endfor
+  for p in prods
+    if p.featured_image
+      assign vedette = p
+      break
+    endif
+  endfor
+  if grand == blank and vedette != blank
+    assign grand = vedette.featured_image
+  endif
+  assign total = prods.count | default: prods.size
+  assign style = s.style
+  if style == 'defile' and total < 2
+    assign style = 'banniere'
   endif
 
   assign long = titre | split: ' ' | sort_natural
@@ -98,10 +103,12 @@
   endif
 
   assign liste = false
-  if s.style != 'affiche' or s.affiche_produits
-    if prods.size > 0 or prods.count > 0
+  if style == 'affiche'
+    if s.affiche_produits and total > 0
       assign liste = true
     endif
+  elsif total > 1
+    assign liste = true
   endif
 -%}
 {%- if grand == blank -%}
@@ -119,11 +126,31 @@
   .mfe h2{margin:0;font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;letter-spacing:-.03em;line-height:.95;color:inherit;text-transform:none;overflow-wrap:break-word}
   .mfe p{margin:0}
   .mfe a{color:inherit;text-decoration:none}
-  .mfe .mfe__bt{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;line-height:1.2;background:var(--bt);color:var(--btt);white-space:nowrap;transition:transform .2s ease}
+  .mfe .mfe__bt{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;line-height:1.2;background:var(--bt);color:var(--btt);white-space:nowrap;gap:9px;transform-origin:0 50%;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+  .mfe .mfe__fd{flex:none;display:block;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
   .mfe__zone{position:relative;background:var(--fond);color:var(--texte)}
-  .mfe__zone .mfe__bt::after{content:"";position:absolute;inset:0;z-index:4}
-  .mfe__zone:hover .mfe__bt{transform:translateY(-2px)}
-  .mfe__bt:focus-visible::after{outline:3px solid currentColor;outline-offset:-6px;border-radius:inherit}
+  .mfe .mfe__bt:focus-visible,.mfe .mfe__tag:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  @media (hover:hover){
+    .mfe .mfe__bt:hover,.mfe__aff:hover .mfe__bt{transform:scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+    .mfe .mfe__bt:hover .mfe__fd,.mfe .mfe__tag:hover .mfe__fd,.mfe__aff:hover .mfe__fd{transform:translateX(5px)}
+    .mfe__petit .mfe__p:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(11,18,32,.22)}
+    .mfe__petit .mfe__p:hover img{transform:scale(1.08)}
+    .mfe__ban .mfe__tag:hover{transform:scale(1.04)}
+    .mfe__ban:has(.mfe__lien:hover,.mfe__tag:hover)>img{transform:scale(1.025)}
+    .mfe__pan:has(.mfe__lien:hover,.mfe__tag:hover)>img{transform:scale(1.41)}
+    .mfe__pan--choix:has(.mfe__lien:hover,.mfe__tag:hover)>img{transform:scale(1.04)}
+    .mfe__lien:hover ~ .mfe__tag .mfe__fd,.mfe__lien:hover ~ div .mfe__tag .mfe__fd{transform:translateX(5px)}
+  }
+  .mfe .mfe__bt:active,.mfe .mfe__petit .mfe__p:active,.mfe .mfe__tag:active{transform:scale(.96);transition-duration:.08s}
+  .mfe__zone>img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .mfe__petit .mfe__p{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+  .mfe__petit .mfe__im img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .mfe .mfe__tag{display:flex;align-items:center;gap:14px;z-index:5;pointer-events:auto;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .mfe__tn{display:block;font-weight:700;font-size:15px;line-height:1.3}
+  .mfe__tp{display:block;margin-top:2px;font-size:14px;line-height:1.3;opacity:.75}
+  .mfe__ban>.mfe__tag{position:absolute;right:28px;bottom:28px;max-width:calc(100% - 56px);padding:12px 18px 12px 20px;border-radius:18px;background:#fff;color:#0b1220;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+  .mfe__ban--rangee>.mfe__tag{bottom:80px}
+  .mfe__pan .mfe__tag{position:relative;width:fit-content;max-width:100%;margin-top:18px}
   .mfe__p:focus-visible{outline:3px solid #0b63dc;outline-offset:3px;border-radius:20px}
 
   .mfe__piste{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -168,7 +195,7 @@
   .mfe__pan{height:640px;border-radius:26px;overflow:hidden;isolation:isolate}
   .mfe__pan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.36);transform-origin:46% 9%}
   .mfe__pan--choix>img{transform:none}
-  .mfe__pan>div{position:absolute;inset:auto 0 0;padding:170px 32px 32px;background:linear-gradient(transparent,var(--fond) 58%)}
+  .mfe__pan>div{position:absolute;inset:auto 0 0;padding:130px 32px 28px;background:linear-gradient(transparent,var(--fond) 50%)}
   .mfe__pan h2{font-size:56px}
   .mfe__pan h2.m{font-size:48px}.mfe__pan h2.s{font-size:38px}
   .mfe__pan p{margin-top:12px;font-size:16px;line-height:1.45;opacity:.86}
@@ -189,7 +216,7 @@
   .mfe__ban h2.m{font-size:clamp(60px,6.6vw,96px)}.mfe__ban h2.s{font-size:clamp(46px,4.8vw,70px)}
   .mfe__ban p{margin-top:20px;font-size:18px;line-height:1.45;opacity:.86}
   .mfe__ban .mfe__bt{margin-top:28px}
-  .mfe__petit .mfe__piste{gap:18px;margin:0 -26px;padding:0 26px 44px;scroll-padding-left:26px}
+  .mfe__petit .mfe__piste{gap:18px;margin:-10px -26px 0;padding:10px 26px 44px;scroll-padding-left:26px}
   .mfe__ban + .mfe__petit{margin:-58px 56px -44px}
   .mfe__petit .mfe__p{flex:0 0 388px;max-width:100%;display:flex;align-items:center;gap:16px;padding:12px;border-radius:20px;background:#fff;color:#0b1220;box-shadow:0 10px 26px rgba(11,18,32,.15)}
   .mfe__petit .mfe__im{flex:none;width:92px;height:92px;border-radius:12px;overflow:hidden;background:#e9ebef}
@@ -217,8 +244,12 @@
     .mfe__cq + .mfe__petit{margin:14px calc(var(--g)*-1) -44px}
     .mfe__cq + .mfe__petit .mfe__piste{padding-left:16px;padding-right:16px;scroll-padding-left:16px}
     .mfe__def{display:block;padding-left:0}
-    .mfe__pan{height:470px;margin:0 var(--g)}
-    .mfe__pan>div{padding:120px 22px 22px}
+    .mfe__pan{height:500px;margin:0 var(--g)}
+    .mfe__pan>div{padding:90px 22px 20px}
+    .mfe__pan .mfe__tag{margin-top:14px}
+    .mfe__ban>.mfe__tag{right:16px;left:16px;bottom:16px;max-width:none;justify-content:space-between;padding:11px 16px}
+    .mfe__ban--rangee>.mfe__tag{bottom:62px}
+    .mfe__tn{font-size:14px}.mfe__tp{font-size:13px}
     .mfe__pan h2{font-size:42px}.mfe__pan h2.m{font-size:40px}.mfe__pan h2.s{font-size:31px}
     .mfe__def .mfe__rang{margin-top:16px}
     .mfe__def .mfe__piste{gap:12px;padding:0 var(--g);scroll-padding-left:var(--g)}
@@ -238,9 +269,8 @@
   @media (prefers-reduced-motion:reduce){.mfe *{transition:none!important}}
 </style>
 {%- liquid
-  assign total = prods.count | default: prods.size
   assign enleve = false
-  if s.style == 'defile' and vedette != blank and total > 1
+  if style != 'affiche' and vedette != blank
     assign enleve = true
   endif
 -%}
@@ -260,12 +290,24 @@
     </a>
   {%- endfor -%}
 {%- endcapture -%}
+{%- capture fl -%}<svg class="mfe__fd" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>{%- endcapture -%}
+{%- capture voir -%}
+  {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}{{ fl }}</a>{%- endif -%}
+{%- endcapture -%}
+{%- capture acces -%}
+  {%- if enleve -%}
+    <a class="mfe__tag" href="{{ vedette.url }}"><span><span class="mfe__tn">{{ vedette.title | escape }}</span><span class="mfe__tp">{% if vedette.price_varies %}{{ t_des }}{% endif %}{{ vedette.price_min | money }}</span></span>{{ fl }}</a>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture lien -%}
+  {%- if enleve -%}<a class="mfe__lien" href="{{ vedette.url }}" tabindex="-1" aria-hidden="true"></a>{%- endif -%}
+{%- endcapture -%}
 {%- capture fleches -%}
   <button class="mfe__fl mfe__fl--p" type="button" aria-label="{{ t_prec }}" data-sens="-1" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button>
   <button class="mfe__fl mfe__fl--s" type="button" aria-label="{{ t_suiv }}" data-sens="1" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button>
 {%- endcapture -%}
 <div class="mfe" id="mfe-{{ section.id }}" style="--haut:{{ s.haut }}px;--bas:{{ s.bas }}px;--fond:{{ s.fond }};--texte:{{ s.texte }};--bt:{{ s.bouton_fond }};--btt:{{ s.bouton_texte }};--gros-perso:{{ s.gros_couleur }}">
-  {%- case s.style -%}
+  {%- case style -%}
   {%- when 'affiche' -%}
     <div class="mfe__in">
       <div class="mfe__cq">
@@ -285,7 +327,7 @@
             {%- assign mots = titre | split: ' ' -%}
             <h2 class="{% if mot > 10 or titre.size > 17 %}s{% endif %}">{% for m in mots %}<span>{{ m | escape }}</span>&#32;{% endfor %}</h2>
             {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
-            {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
+            {{ voir }}
           </div>
         </div>
       </div>
@@ -295,13 +337,15 @@
     </div>
   {%- when 'banniere' -%}
     <div class="mfe__in">
-      <div class="mfe__zone mfe__ban">
+      <div class="mfe__zone mfe__ban{% if liste %} mfe__ban--rangee{% endif %}">
         {{ grand | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '600, 900, 1300, 1800', sizes: '(max-width:749px) 560px, 900px', alt: '' }}
+        {{ lien }}
         <div>
           <h2 class="{{ taille }}">{{ titre | escape }}</h2>
           {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
-          {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
+          {{ voir }}
         </div>
+        {{ acces }}
       </div>
       {%- if liste -%}
         <div class="mfe__petit mfe__rang"><div class="mfe__piste">{{ cartes }}</div>{{ fleches }}</div>
@@ -310,12 +354,12 @@
   {%- else -%}
     <div class="mfe__def">
       <div class="mfe__zone mfe__pan{% if s.image != blank %} mfe__pan--choix{% endif %}">
-        {%- if enleve -%}<a class="mfe__lien" href="{{ vedette.url }}" aria-label="{{ vedette.title | escape }}"></a>{%- endif -%}
         {{ grand | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(max-width:749px) 640px, 880px', alt: '' }}
+        {{ lien }}
         <div>
           <h2 class="{{ taille }}">{{ titre | escape }}</h2>
           {%- if phrase != blank -%}<p>{{ phrase | escape }}</p>{%- endif -%}
-          {%- if coll != blank -%}<a class="mfe__bt" href="{{ coll.url }}">{{ bouton | escape }}</a>{%- endif -%}
+          {{ voir }}{{ acces }}
         </div>
       </div>
       {%- if liste -%}
