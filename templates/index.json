@@ -78,24 +78,6 @@
     "mf_banniere_RqKGzc": {
       "type": "mf-banniere",
       "blocks": {
-        "banniere_c37PLQ": {
-          "type": "banniere",
-          "settings": {
-            "titre": "Tu\nsupportes\nqui ?",
-            "texte": "Clubs et sélections, tout est là.",
-            "bouton": "Trouver mon maillot",
-            "lien": "",
-            "decor": "vestiaire",
-            "direct": true,
-            "nom": "",
-            "numero": "10",
-            "c_texte": "#ffffff",
-            "c_bouton": "#ffffff",
-            "c_btexte": "#0b0f33",
-            "c_voile": "#050720",
-            "voile": 80
-          }
-        },
         "banniere_amhJBk": {
           "type": "banniere",
           "settings": {
@@ -103,7 +85,7 @@
             "texte": "Écris ton nom, il s'affiche sur le maillot.",
             "bouton": "Floquer mon maillot",
             "lien": "",
-            "decor": "stade",
+            "decor": "vestiaire",
             "direct": true,
             "nom": "",
             "numero": "10",
@@ -113,11 +95,29 @@
             "c_voile": "#090c1a",
             "voile": 75
           }
+        },
+        "banniere_c37PLQ": {
+          "type": "banniere",
+          "settings": {
+            "titre": "Tu\nsupportes\nqui ?",
+            "texte": "Clubs et sélections, tout est là.",
+            "bouton": "Trouver mon maillot",
+            "lien": "",
+            "decor": "stade",
+            "direct": true,
+            "nom": "",
+            "numero": "10",
+            "c_texte": "#ffffff",
+            "c_bouton": "#ffffff",
+            "c_btexte": "#0b0f33",
+            "c_voile": "#050720",
+            "voile": 80
+          }
         }
       },
       "block_order": [
-        "banniere_c37PLQ",
-        "banniere_amhJBk"
+        "banniere_amhJBk",
+        "banniere_c37PLQ"
       ],
       "name": "Bannières",
       "settings": {
