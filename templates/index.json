@@ -75,10 +75,10 @@
         "background_gradient": "linear-gradient(60deg, rgba(60, 65, 68, 1), rgba(23, 29, 33, 1) 98%)"
       }
     },
-    "mf_banniere_RqKGzc": {
+    "mf_banniere_HkVd89": {
       "type": "mf-banniere",
       "blocks": {
-        "banniere_amhJBk": {
+        "banniere_mBDL4e": {
           "type": "banniere",
           "settings": {
             "titre": "Tu mets quoi\ndans le dos ?",
@@ -96,7 +96,7 @@
             "voile": 75
           }
         },
-        "banniere_c37PLQ": {
+        "banniere_XhtDfm": {
           "type": "banniere",
           "settings": {
             "titre": "Tu\nsupportes\nqui ?",
@@ -116,10 +116,10 @@
         }
       },
       "block_order": [
-        "banniere_amhJBk",
-        "banniere_c37PLQ"
+        "banniere_mBDL4e",
+        "banniere_XhtDfm"
       ],
-      "name": "Bannières",
+      "name": "MF Bannières",
       "settings": {
         "auto": true,
         "vitesse": 6
@@ -486,7 +486,7 @@
   },
   "order": [
     "slideshow",
-    "mf_banniere_RqKGzc",
+    "mf_banniere_HkVd89",
     "scrolling-text",
     "mf_vestiaire_A7FcXC",
     "mf_collection_vedette_hfYDXD",
