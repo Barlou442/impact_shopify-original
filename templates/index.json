@@ -155,8 +155,7 @@
           "maillot-inter-miami-special-gta-6"
         ],
         "collection": "best-sellers",
-        "limit": 10,
-        "longueur": 30,
+        "limit": 6,
         "fond": "#1b2233"
       }
     },
@@ -181,7 +180,7 @@
         "bouton_fond": "#ffffff",
         "bouton_texte": "#0b1220",
         "gros_couleur": "#ffffff",
-        "haut": 0,
+        "haut": 32,
         "bas": 0
       }
     },
