@@ -99,12 +99,6 @@
   .mfx__tous{display:block;padding:6px 0 0;font:700 13px/1.2 Montserrat,sans-serif;text-align:center;text-decoration:underline!important;text-underline-offset:4px}
   .mfx :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
   @media (hover:hover){.mfx .mfx__b:hover{transform:scale(1.05)}}
-  /* ordi : hauteur de l'écran moins le menu et moins un cran de molette (100 px), pour qu'il y ait toujours un cran où on voit tout */
-  @media (min-width:750px){
-    .mfx{--h:max(calc(100svh - 151px),480px)}
-    .mfx h2{top:max(44px,calc(var(--h) * .092));font-size:min(12.1vw,calc(var(--h) * .28))}
-    .mfx .mfx__b{min-height:50px}
-  }
   @media (max-width:749px){
     .mfx__colle{height:auto;padding:0 8px 16px}
     .mfx__scene{height:calc(114vw + 232px);max-height:760px;min-height:560px}
@@ -231,6 +225,20 @@
   scene.addEventListener('dragstart', (e) => e.preventDefault());
   addEventListener('mousemove', (e) => { if (!tire) return; if (!e.buttons) { lache(); return; } bouge(e.clientX, e.clientY, large()); if (glisse) scene.classList.add('tire'); });
   addEventListener('mouseup', lache);
+  /* ordi : quand la molette s'arrête près de la section, la page finit de se caler dessus. Une seule fois par passage : ensuite on repart librement */
+  let calee = false, molette = -1e4, sens = 1, arret = 0;
+  const caler = () => {
+    if (tel.matches || performance.now() - molette > 900) return;
+    const H = innerHeight, y = r.getBoundingClientRect().top * sens;
+    if (calee || y > H * .36 || y < -H * .14) return;
+    calee = true;
+    if (Math.abs(y) > 1) scrollTo({ top: scrollY + y * sens, behavior: calme ? 'instant' : 'smooth' });
+  };
+  addEventListener('wheel', (e) => { if (e.deltaY && !e.ctrlKey) { molette = performance.now(); sens = Math.sign(e.deltaY); } }, { passive: true });
+  addEventListener('scroll', () => {
+    if (Math.abs(r.getBoundingClientRect().top) > innerHeight * .6) calee = false;
+    clearTimeout(arret); arret = setTimeout(caler, 90);
+  }, { passive: true });
   const h = document.querySelector('.header');
   if (h && !tel.matches) r.style.setProperty('--entete', Math.round(Math.min(120, h.getBoundingClientRect().height + 22)) + 'px');
   addEventListener('resize', () => { placer(); relancer(); });
