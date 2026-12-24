@@ -42,7 +42,7 @@
       "email": "E-mail",
       "subscribe": "S'inscrire",
       "notify_me": "Me notifier",
-      "subscribed_successfully": "Vous êtes maintenant inscrit à notre newsletter."
+      "subscribed_successfully": "C'est bon, tu es inscrit à la newsletter."
     },
     "localization": {
       "country": "Pays",
@@ -60,10 +60,10 @@
     "on_boarding": {
       "blog_post_category": "Catégorie",
       "blog_post_title": "Article",
-      "blog_post_excerpt": "Ecrivez quelque chose à propos de votre article de blog.",
+      "blog_post_excerpt": "Écris quelque chose à propos de ton article de blog.",
       "product_vendor": "Marque",
       "product_title": "Produit",
-      "product_description": "Ecrivez quelque choes à propos de votre produit.",
+      "product_description": "Écris quelque chose à propos de ton produit.",
       "collection_title": "Collection"
     }
   },
@@ -89,10 +89,10 @@
       "added_to_cart": "Produit ajouté au panier !",
       "sold_out_badge": "En rupture",
       "on_sale_badge": "Promo",
-      "discount_badge_html": "Economisez {{ savings }}",
+      "discount_badge_html": "Économise {{ savings }}",
       "sku": "SKU:",
       "variant": "Variant",
-      "view_in_space": "Afficher dans votre espace",
+      "view_in_space": "Voir chez toi",
       "taxes_included": "Taxes inclues",
       "taxes_excluded": "Taxes exclues",
       "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Frais d'envoi calculés</a> au paiement",
@@ -196,8 +196,8 @@
       "email": "E-mail",
       "message": "Message",
       "submit": "Envoyer",
-      "comment_sent": "Votre commentaire a été envoyé. Notre blog étant modéré, celui-ci ne sera pas visible immédiatement.",
-      "comment_published": "Votre commentaire a été publié.",
+      "comment_sent": "Ton commentaire a été envoyé. On le relit avant de le publier, il ne sera donc pas visible tout de suite.",
+      "comment_published": "Ton commentaire a été publié.",
       "count": {
         "zero": "{{ count }} commentaire",
         "one": "{{ count }} commentaire",
@@ -211,17 +211,17 @@
       "email": "Email",
       "message": "Message",
       "submit": "Envoyer",
-      "success_message": "Votre message a été envoyé"
+      "success_message": "Ton message a été envoyé"
     }
   },
   "customer": {
     "account": {
       "welcome": "Bienvenue, {{first_name}}",
-      "tagline": "Accédez à vos commandes et configurez votre compte.",
+      "tagline": "Retrouve tes commandes et gère ton compte.",
       "orders": "Commandes",
       "addresses": "Adresses",
       "logout": "Déconnexion",
-      "no_orders": "Vous n'avez effectué aucune commande.",
+      "no_orders": "Tu n'as pas encore passé de commande.",
       "continue_shopping": "Explorer nos produits"
     },
     "login": {
@@ -237,7 +237,7 @@
       "email": "E-mail",
       "submit": "Récupérer",
       "back_to_login": "Se connecter",
-      "success_message": "Un e-mail a été envoyé à votre adresse avec les instructions pour ré-initialiser votre mot de passe."
+      "success_message": "On t'a envoyé un e-mail pour réinitialiser ton mot de passe."
     },
     "register": {
       "title": "Inscription",
@@ -251,7 +251,7 @@
     },
     "activate_account": {
       "title": "Activation",
-      "instructions": "Entrez un mot de passe pour créer votre compte :",
+      "instructions": "Entre un mot de passe pour créer ton compte :",
       "password": "Mot de passe",
       "password_confirmation": "Mot de passe (confirmation)",
       "submit": "Activer",
@@ -274,8 +274,8 @@
       "cancelled_on": "Annulée le {{date}}. Raison : {{reason}}",
       "product": "Produit",
       "quantity": "Quantité",
-      "fulfillment_with_number": "Votre commande a été expédiée le {{date}}. Suivez la commande avec le numéro {{tracking_number}}.",
-      "fulfillment": "Votre commande a été expédiée {{date}}.",
+      "fulfillment_with_number": "Ta commande a été expédiée le {{date}}. Suis-la avec le numéro {{tracking_number}}.",
+      "fulfillment": "Ta commande a été expédiée le {{date}}.",
       "track_shipment": "Suivre",
       "subtotal": "Sous-total",
       "discount": "Remise",
@@ -289,7 +289,7 @@
       "billing_address": "Adresse de facturation"
     },
     "addresses": {
-      "no_addresses": "Vous n'avez aucune adresse enregistrée.",
+      "no_addresses": "Tu n'as pas d'adresse enregistrée.",
       "add_address": "Ajouter une adresse",
       "edit_address": "Modifier une adresse",
       "save_address": "Enregistrer une adresse",
@@ -298,7 +298,7 @@
       "default_address": "Adresse par défaut",
       "address_title": "Adresse {{ position }}",
       "delete_confirm": "Supprimer cette adresse ? Une fois supprimée, l'adresse ne peut pas être récupérée.",
-      "fill_form": "Veuillez remplir les informations ci-dessous :",
+      "fill_form": "Remplis les informations ci-dessous :",
       "first_name": "Prénom",
       "last_name": "Nom",
       "company": "Entreprise",
@@ -315,7 +315,7 @@
   "cart": {
     "general": {
       "title": "Panier",
-      "empty": "Votre panier est vide",
+      "empty": "Ton panier est vide",
       "item_count": {
         "one": "{{ count }} article",
         "other": "{{ count }} articles",
@@ -348,7 +348,7 @@
       "remove_with_title": "Supprimer {{ title }}"
     },
     "free_shipping_bar": {
-      "limit_unreached_html": "Dépensez {{ remaining_amount }} de plus pour bénéficier des frais de livraison offerts.",
+      "limit_unreached_html": "Plus que {{ remaining_amount }} pour la livraison offerte.",
       "limit_reached_html": "Frais de livraison offerts !"
     },
     "shipping_estimator": {
@@ -357,9 +357,9 @@
       "province": "Région",
       "zip": "Code postal",
       "estimate": "Estimer",
-      "no_results": "Nous ne livrons pas à votre adresse.",
-      "one_result": "Il y a un résultat pour votre adresse :",
-      "multiple_results": "Il y a plusieurs résultats pour votre adresse :",
+      "no_results": "On ne livre pas à ton adresse.",
+      "one_result": "Il y a un résultat pour ton adresse :",
+      "multiple_results": "Il y a plusieurs résultats pour ton adresse :",
       "error": "Impossible d'estimer les frais de livraison :"
     }
   },
@@ -382,7 +382,7 @@
       "clear": "Effacer",
       "view_all": "Voir tout",
       "view_all_results": "Voir les résultats",
-      "no_results": "Aucun résultat ne correspond à votre recherche."
+      "no_results": "Aucun résultat pour ta recherche."
     },
     "results_count": {
       "zero": "0 résultat pour \"{{ terms }}\"",
@@ -392,7 +392,7 @@
   },
   "gift_card": {
     "general": {
-      "title": "Voici votre carte cadeau",
+      "title": "Voici ta carte cadeau",
       "copy": "Copier",
       "print": "Imprimer",
       "scan": "ou scanner ce QR code",
@@ -401,10 +401,10 @@
     "issued": {
       "remaining_amount": "Montant restant",
       "out_of_html": "sur {{ initial_value }}",
-      "redeem_instructions": "Rentrez ce code à l'étape de paiement pour utiliser votre carte cadeau :",
+      "redeem_instructions": "Entre ce code au moment du paiement pour utiliser ta carte cadeau :",
       "code": "Code de la carte cadeau",
       "expires_on": "Expires on: {{ expires_on }}",
-      "expired": "Votre carte cadeau a expiré ou a été désactivé.",
+      "expired": "Ta carte cadeau a expiré ou a été désactivée.",
       "add_to_apple_wallet": "Ajouter à Apple Wallet"
     },
     "recipient": {
@@ -425,7 +425,7 @@
     "storefront_access": {
       "enter_password": "Accéder avec le mot de passe",
       "store_access": "Accès à la boutique",
-      "instructions": "Entrez le mot de passe pour accéder à la boutique",
+      "instructions": "Entre le mot de passe pour accéder à la boutique",
       "password": "Mot de passe",
       "enter_store": "Valider"
     }
