@@ -105,7 +105,7 @@
   assign maintenant = 'now' | date: '%s' | plus: 0
   assign fin = '2026-12-26 23:59:59 +0100' | date: '%s' | plus: 0
   assign s_prix = collections['shorts'].products.first.price | default: 1499
-  assign s_bas = s_prix | minus: 300
+  assign s_bas = s_prix | times: 80 | divided_by: 100.0 | round
   assign lien_def = collections['best-sellers'].url
   assign faq = pages['faq'].url
 -%}
@@ -250,11 +250,6 @@
 </div>
 <script>
 (() => {
-  /* carte du short : -3 € convertis dans la devise du client (300 = 3 € en centimes) */
-  const taux = +window.Shopify?.currency?.rate || 1, modele = {{ 123456 | money | strip_html | json }}, sep = modele.match(/(\D)\d\d(?!.*\d)/)?.[1] || ',';
-  if (taux !== 1) document.querySelectorAll('#mfo-{{ section.id }} [data-short]').forEach(c => {
-    c.querySelector('[data-short-prix]').textContent = modele.replace(/\d[\d.,'’\s]*\d/, ((+c.dataset.short - Math.round(300 * taux)) / 100).toFixed(2).replace('.', sep));
-  });
   document.querySelectorAll('#mfo-{{ section.id }} [data-code]').forEach(c => {
     if (Date.now() / 1000 > +c.dataset.fin) { c.hidden = true; return; }
     const l = c.querySelector('[data-libelle]'); let t;
