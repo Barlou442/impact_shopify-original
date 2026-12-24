@@ -156,6 +156,8 @@
         ],
         "collection": "best-sellers",
         "limit": 6,
+        "attente": 4,
+        "duree": 900,
         "fond": "#1b2233"
       }
     },
@@ -258,7 +260,7 @@
         "affiche_produits": false,
         "titre": "",
         "phrase_oui": true,
-        "phrase": "",
+        "phrase": "Ton nom dans le dos, même en veste.",
         "bouton": "",
         "gros": "27/28",
         "fond": "#1b1a1c",
