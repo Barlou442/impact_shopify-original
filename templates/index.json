@@ -260,7 +260,7 @@
         "affiche_produits": false,
         "titre": "",
         "phrase_oui": true,
-        "phrase": "Ton nom dans le dos, même en veste.",
+        "phrase": "",
         "bouton": "",
         "gros": "27/28",
         "fond": "#1b1a1c",
