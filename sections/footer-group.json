@@ -88,7 +88,7 @@
             "icon_background": "#ffffff",
             "icon_color": "#ffffff",
             "title": "Achats sécurisés",
-            "content": "<p>Achetez en toute tranquillité avec les plus grands moyens de paiement, en toute sécurité.<br/><br/></p>"
+            "content": "<p>Carte, PayPal, Apple Pay : tu paies comme tu veux.<br/><br/></p>"
           }
         },
         "discount": {
@@ -101,7 +101,7 @@
             "icon_background": "",
             "icon_color": "",
             "title": "Réponse rapide",
-            "content": "<p>Envoyez-nous un e-mail à contact@maillotfactory.fr pour une réponse en moins de 24 h.<br/><br/></p>"
+            "content": "<p>Écris-nous à contact@maillotfactory.fr, on te répond en moins de 24 h.<br/><br/></p>"
           }
         },
         "payment": {
@@ -144,7 +144,7 @@
           "settings": {
             "image_width": 150,
             "heading_size": "h3",
-            "title": "Inscrivez-vous pour recevoir les dernières actualités et des offres personnalisées",
+            "title": "Inscris-toi pour recevoir les nouveautés et les offres",
             "content": ""
           }
         },
