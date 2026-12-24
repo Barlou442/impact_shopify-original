@@ -6,7 +6,7 @@
   endif
   case request.locale.iso_code
     when 'en'
-      assign s_t = 'Shorts for'
+      assign s_t = '-20% on shorts'
       assign s_s = 'instead of'
       assign s_m = 'with the matching shirt'
       assign l_t = 'Free delivery'
@@ -22,7 +22,7 @@
       assign n_ok = 'Copied'
       assign nom = 'YOUR NAME'
     when 'es'
-      assign s_t = 'El short a'
+      assign s_t = '-20 % en el short'
       assign s_s = 'en vez de'
       assign s_m = 'con su camiseta'
       assign l_t = 'Envío gratis'
@@ -38,7 +38,7 @@
       assign n_ok = 'Copiado'
       assign nom = 'TU NOMBRE'
     when 'de'
-      assign s_t = 'Shorts für'
+      assign s_t = '-20 % auf Shorts'
       assign s_s = 'statt'
       assign s_m = 'mit passendem Trikot'
       assign l_t = 'Gratis Versand'
@@ -54,7 +54,7 @@
       assign n_ok = 'Kopiert'
       assign nom = 'DEIN NAME'
     when 'it'
-      assign s_t = 'Lo short a'
+      assign s_t = '-20% sullo short'
       assign s_s = 'invece di'
       assign s_m = 'con la sua maglia'
       assign l_t = 'Spedizione gratuita'
@@ -70,7 +70,7 @@
       assign n_ok = 'Copiato'
       assign nom = 'IL TUO NOME'
     when 'nl'
-      assign s_t = 'Short voor'
+      assign s_t = '-20% op de short'
       assign s_s = 'in plaats van'
       assign s_m = 'met bijpassend shirt'
       assign l_t = 'Gratis verzending'
@@ -86,7 +86,7 @@
       assign n_ok = 'Gekopieerd'
       assign nom = 'JOUW NAAM'
     else
-      assign s_t = 'Le short à'
+      assign s_t = '-20 % sur le short'
       assign s_s = 'au lieu de'
       assign s_m = 'avec son maillot'
       assign l_t = 'Livraison offerte'
@@ -209,7 +209,7 @@
         {%- if block.settings.image != blank -%}
         <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- endif -%}
-        <span class="mfoc__txt"><span class="mfoc__t">{{ s_t }} <span data-short-prix>{{ s_bas | money }}</span></span><span class="mfoc__s">{{ s_s }} {{ s_prix | money }}, {{ s_m }}</span></span>
+        <span class="mfoc__txt"><span class="mfoc__t">{{ s_t }}</span><span class="mfoc__s">{{ s_bas | money | replace: ' ', '&nbsp;' }} {{ s_s }} {{ s_prix | money | replace: ' ', '&nbsp;' }}, {{ s_m }}</span></span>
         <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'flocage' -%}
