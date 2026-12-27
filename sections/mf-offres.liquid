@@ -17,7 +17,8 @@
       assign b_t = 'Add your badges'
       assign b_s = 'League, Champions League…'
       assign b_p = '+€1.99 each'
-      assign n_s = 'Until 26 December'
+      assign n_s = 'Until §J §M'
+      assign mois = 'January|February|March|April|May|June|July|August|September|October|November|December'
       assign n_c = 'Copy code'
       assign n_ok = 'Copied'
       assign nom = 'YOUR NAME'
@@ -33,7 +34,8 @@
       assign b_t = 'Añade tus parches'
       assign b_s = 'Liga, Champions League…'
       assign b_p = '+1,99 € cada uno'
-      assign n_s = 'Hasta el 26 de diciembre'
+      assign n_s = 'Hasta el §J de §M'
+      assign mois = 'enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre'
       assign n_c = 'Copiar código'
       assign n_ok = 'Copiado'
       assign nom = 'TU NOMBRE'
@@ -49,7 +51,8 @@
       assign b_t = 'Wähle deine Badges'
       assign b_s = 'Liga, Champions League…'
       assign b_p = 'je +1,99 €'
-      assign n_s = 'Bis 26. Dezember'
+      assign n_s = 'Bis §J. §M'
+      assign mois = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
       assign n_c = 'Code kopieren'
       assign n_ok = 'Kopiert'
       assign nom = 'DEIN NAME'
@@ -65,7 +68,8 @@
       assign b_t = 'Aggiungi le tue patch'
       assign b_s = 'Campionato, Champions League…'
       assign b_p = '+1,99 € l’una'
-      assign n_s = 'Fino al 26 dicembre'
+      assign n_s = 'Fino al §J §M'
+      assign mois = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre'
       assign n_c = 'Copia codice'
       assign n_ok = 'Copiato'
       assign nom = 'IL TUO NOME'
@@ -81,7 +85,8 @@
       assign b_t = 'Voeg je badges toe'
       assign b_s = 'Competitie, Champions League…'
       assign b_p = '+€ 1,99 per stuk'
-      assign n_s = 'T/m 26 december'
+      assign n_s = 'T/m §J §M'
+      assign mois = 'januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december'
       assign n_c = 'Kopieer code'
       assign n_ok = 'Gekopieerd'
       assign nom = 'JOUW NAAM'
@@ -97,13 +102,14 @@
       assign b_t = 'Ajoute tes badges'
       assign b_s = 'Championnat, Ligue des champions…'
       assign b_p = '+1,99 € chacun'
-      assign n_s = 'Jusqu’au 26 décembre'
+      assign n_s = 'Jusqu’au §J §M'
+      assign mois = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre'
       assign n_c = 'Copier le code'
       assign n_ok = 'Copié'
       assign nom = 'TON NOM'
   endcase
   assign maintenant = 'now' | date: '%s' | plus: 0
-  assign fin = '2026-12-26 23:59:59 +0100' | date: '%s' | plus: 0
+  assign mois = mois | split: '|'
   assign s_prix = collections['shorts'].products.first.price | default: 1499
   assign s_bas = s_prix | times: 80 | divided_by: 100.0 | round
   assign lien_def = collections['best-sellers'].url
@@ -163,31 +169,52 @@
   {%- for block in section.blocks -%}
     {%- if faq != blank -%}{%- assign lien_auto = faq | append: '#' | append: block.type -%}{%- else -%}{%- assign lien_auto = lien_def -%}{%- endif -%}
     {%- assign lien = block.settings.lien | default: lien_auto | default: routes.all_products_collection_url -%}
+    {%- comment -%} couleurs réglables ; fond foncé = pas de reflet blanc {%- endcomment -%}
+    {%- capture teinte -%}--a:{{ block.settings.fond1 }};--b:{{ block.settings.fond2 }};--v:{{ block.settings.couleur_date }};color:{{ block.settings.couleur_titre }}{%- assign clarte = block.settings.fond2 | color_brightness -%}{%- if clarte < 140 -%};background:linear-gradient(145deg,{{ block.settings.fond1 }},{{ block.settings.fond2 }}){%- endif -%}{%- endcapture -%}
     {%- case block.type -%}
     {%- when 'noel' -%}
-      {%- if maintenant < fin -%}
-      <button type="button" class="mfoc__carte mfoc__carte--noel" data-code="{{ block.settings.code | escape }}" data-fin="{{ fin }}" data-ok="{{ n_ok }}" aria-label="-10 % – {{ n_c }} {{ block.settings.code | escape }}" {{ block.shopify_attributes }}>
-        {%- if block.settings.image != blank -%}
-        <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+      {%- comment -%} code promo : tout se règle dans Personnaliser, la carte se cache le lendemain de la date de fin {%- endcomment -%}
+      {%- liquid
+        assign d = block.settings.date_fin | strip | split: '/'
+        assign d_m = d[1] | plus: 0
+        assign d_j = d[0] | plus: 0
+        assign d_i = d_m | minus: 1
+        assign fin = 0
+        if d.size == 3 and d_m >= 1 and d_m <= 12
+          assign jour = d[2] | append: '-' | append: d[1] | append: '-' | append: d[0]
+          assign fin = jour | append: ' 23:59:59 +0100' | date: '%s' | plus: 0
+        endif
+        assign d_t = d_j | append: ''
+        if d_j == 1 and request.locale.iso_code == 'fr'
+          assign d_t = '1er'
+        endif
+        assign quand = n_s | replace: '§J', d_t | replace: '§M', mois[d_i]
+        assign pct = '-' | append: block.settings.reduction | append: ' %'
+        assign photo = block.settings.photo | default: images['carte-offre-hiver.webp'] | default: block.settings.image
+      -%}
+      {%- if maintenant <= fin or request.design_mode -%}
+      <button type="button" class="mfoc__carte mfoc__carte--noel" data-code="{{ block.settings.code_promo | escape }}" data-fin="{{ fin }}" data-ok="{{ n_ok }}" aria-label="{{ pct }} – {{ n_c }} {{ block.settings.code_promo | escape }}" style="{{ teinte }}" {{ block.shopify_attributes }}>
+        {%- if photo != blank -%}
+        <img class="mfoc__art mfoc__img" src="{{ photo | image_url: width: 900 }}" alt="" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy">
         {%- else -%}
         <svg class="mfoc__art" viewBox="0 0 300 300" aria-hidden="true">
           <g transform="rotate(8 150 170)">
-            <rect x="52" y="138" width="196" height="146" rx="14" fill="#fff"/><path d="M52 176h196v18H52z" fill="#8f0a2d" opacity=".12"/>
-            <path d="M200 138h34a14 14 0 0 1 14 14v118a14 14 0 0 1-14 14h-34z" fill="#8f0a2d" opacity=".1"/>
+            <rect x="52" y="138" width="196" height="146" rx="14" fill="#fff"/><path d="M52 176h196v18H52z" fill="#1b3f6b" opacity=".12"/>
+            <path d="M200 138h34a14 14 0 0 1 14 14v118a14 14 0 0 1-14 14h-34z" fill="#1b3f6b" opacity=".1"/>
             <rect x="38" y="104" width="224" height="56" rx="14" fill="#fff"/>
-            <rect x="130" y="104" width="40" height="180" fill="#f2375f"/><rect x="130" y="160" width="40" height="12" fill="#8f0a2d" opacity=".18"/>
-            <path d="M150 104C120 104 78 96 78 66c0-22 26-30 44-14 14 12 24 32 28 52z" fill="#f2375f"/><path d="M150 104c30 0 72-8 72-38 0-22-26-30-44-14-14 12-24 32-28 52z" fill="#f2375f"/>
-            <path d="M142 98c-20-3-46-12-46-30 0-9 10-12 18-5 12 9 22 22 28 35zM158 98c20-3 46-12 46-30 0-9-10-12-18-5-12 9-22 22-28 35z" fill="#a50f36"/>
-            <rect x="134" y="86" width="32" height="30" rx="9" fill="#d21c49"/>
+            <rect x="130" y="104" width="40" height="180" fill="#5b9be0"/><rect x="130" y="160" width="40" height="12" fill="#1b3f6b" opacity=".18"/>
+            <path d="M150 104C120 104 78 96 78 66c0-22 26-30 44-14 14 12 24 32 28 52z" fill="#5b9be0"/><path d="M150 104c30 0 72-8 72-38 0-22-26-30-44-14-14 12-24 32-28 52z" fill="#5b9be0"/>
+            <path d="M142 98c-20-3-46-12-46-30 0-9 10-12 18-5 12 9 22 22 28 35zM158 98c20-3 46-12 46-30 0-9-10-12-18-5-12 9-22 22-28 35z" fill="#1f5a9c"/>
+            <rect x="134" y="86" width="32" height="30" rx="9" fill="#3a7cc4"/>
           </g>
         </svg>
         {%- endif -%}
-        <span class="mfoc__txt"><span class="mfoc__t">-10 %</span><span class="mfoc__s">{{ n_s }}</span></span>
-        <span class="mfoc__bas"><span data-libelle aria-live="polite">{{ block.settings.code }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>
+        <span class="mfoc__txt"><span class="mfoc__t">{{ pct }}</span><span class="mfoc__s">{{ quand }}</span></span>
+        <span class="mfoc__bas"><span data-libelle aria-live="polite">{{ block.settings.code_promo }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>
       </button>
       {%- endif -%}
     {%- when 'livraison' -%}
-      <a class="mfoc__carte mfoc__carte--livraison" href="{{ lien }}" {{ block.shopify_attributes }}>
+      <a class="mfoc__carte mfoc__carte--livraison" style="{{ teinte }}" href="{{ lien }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
         <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- else -%}
@@ -205,7 +232,7 @@
         <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'short' -%}
-      <a class="mfoc__carte mfoc__carte--short" href="{{ block.settings.lien | default: collections['shorts'].url | default: lien }}" data-short="{{ s_prix }}" {{ block.shopify_attributes }}>
+      <a class="mfoc__carte mfoc__carte--short" style="{{ teinte }}" href="{{ block.settings.lien | default: collections['shorts'].url | default: lien }}" data-short="{{ s_prix }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
         <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- endif -%}
@@ -213,7 +240,7 @@
         <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'flocage' -%}
-      <a class="mfoc__carte mfoc__carte--flocage" href="{{ lien }}" {{ block.shopify_attributes }}>
+      <a class="mfoc__carte mfoc__carte--flocage" style="{{ teinte }}" href="{{ lien }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
         <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- else -%}
@@ -232,7 +259,7 @@
         <span class="mfoc__fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     {%- when 'badges' -%}
-      <a class="mfoc__carte mfoc__carte--badges" href="{{ lien }}" {{ block.shopify_attributes }}>
+      <a class="mfoc__carte mfoc__carte--badges" style="{{ teinte }}" href="{{ lien }}" {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
         <img class="mfoc__art mfoc__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
         {%- else -%}
@@ -251,7 +278,7 @@
 <script>
 (() => {
   document.querySelectorAll('#mfo-{{ section.id }} [data-code]').forEach(c => {
-    if (Date.now() / 1000 > +c.dataset.fin) { c.hidden = true; return; }
+    if (!window.Shopify?.designMode && Date.now() / 1000 > +c.dataset.fin) { c.hidden = true; return; }
     const l = c.querySelector('[data-libelle]'); let t;
     c.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(c.dataset.code); }
@@ -267,18 +294,306 @@
   "tag": "section",
   "class": "mf-offres",
   "settings": [
-    { "type": "text", "id": "titre", "label": "Titre (laisser vide pour aucun)" },
-    { "type": "range", "id": "marge_haut", "label": "Espace au-dessus", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
-    { "type": "range", "id": "marge_bas", "label": "Espace en dessous", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+    {
+      "type": "text",
+      "id": "titre",
+      "label": "Titre (laisser vide pour aucun)"
+    },
+    {
+      "type": "range",
+      "id": "marge_haut",
+      "label": "Espace au-dessus",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "marge_bas",
+      "label": "Espace en dessous",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
   ],
   "blocks": [
-    { "type": "badges", "name": "Badges", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
-    { "type": "flocage", "name": "Flocage", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
-    { "type": "short", "name": "Maillot + short", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = ta collection de shorts" } ] },
-    { "type": "livraison", "name": "Livraison offerte", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "url", "id": "lien", "label": "Lien", "info": "Vide = la bonne partie de la page FAQ" } ] },
-    { "type": "noel", "name": "Code de Noël", "limit": 1, "settings": [ { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG ou WebP sans fond. Vide = le dessin" }, { "type": "text", "id": "code", "label": "Code promo", "default": "NOEL10", "info": "La carte disparaît après le 26 décembre 2026" } ] }
+    {
+      "type": "badges",
+      "name": "Badges",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "PNG ou WebP sans fond. Vide = le dessin"
+        },
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien",
+          "info": "Vide = la bonne partie de la page FAQ"
+        },
+        {
+          "type": "header",
+          "content": "Couleurs"
+        },
+        {
+          "type": "color",
+          "id": "fond1",
+          "label": "Fond en haut",
+          "default": "#f1ecff"
+        },
+        {
+          "type": "color",
+          "id": "fond2",
+          "label": "Fond en bas",
+          "default": "#cfc0ff"
+        },
+        {
+          "type": "color",
+          "id": "couleur_titre",
+          "label": "Couleur du titre",
+          "default": "#0a0f1a"
+        },
+        {
+          "type": "color",
+          "id": "couleur_date",
+          "label": "Couleur du petit texte",
+          "default": "#5a38d6"
+        }
+      ]
+    },
+    {
+      "type": "flocage",
+      "name": "Flocage",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "PNG ou WebP sans fond. Vide = le dessin"
+        },
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien",
+          "info": "Vide = la bonne partie de la page FAQ"
+        },
+        {
+          "type": "header",
+          "content": "Couleurs"
+        },
+        {
+          "type": "color",
+          "id": "fond1",
+          "label": "Fond en haut",
+          "default": "#fff0e6"
+        },
+        {
+          "type": "color",
+          "id": "fond2",
+          "label": "Fond en bas",
+          "default": "#ffcba6"
+        },
+        {
+          "type": "color",
+          "id": "couleur_titre",
+          "label": "Couleur du titre",
+          "default": "#0a0f1a"
+        },
+        {
+          "type": "color",
+          "id": "couleur_date",
+          "label": "Couleur du petit texte",
+          "default": "#b83a06"
+        }
+      ]
+    },
+    {
+      "type": "short",
+      "name": "Maillot + short",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "PNG ou WebP sans fond"
+        },
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien",
+          "info": "Vide = ta collection de shorts"
+        },
+        {
+          "type": "header",
+          "content": "Couleurs"
+        },
+        {
+          "type": "color",
+          "id": "fond1",
+          "label": "Fond en haut",
+          "default": "#ffeef1"
+        },
+        {
+          "type": "color",
+          "id": "fond2",
+          "label": "Fond en bas",
+          "default": "#ffbccb"
+        },
+        {
+          "type": "color",
+          "id": "couleur_titre",
+          "label": "Couleur du titre",
+          "default": "#0a0f1a"
+        },
+        {
+          "type": "color",
+          "id": "couleur_date",
+          "label": "Couleur du petit texte",
+          "default": "#b5123c"
+        }
+      ]
+    },
+    {
+      "type": "livraison",
+      "name": "Livraison offerte",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "PNG ou WebP sans fond. Vide = le dessin"
+        },
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien",
+          "info": "Vide = la bonne partie de la page FAQ"
+        },
+        {
+          "type": "header",
+          "content": "Couleurs"
+        },
+        {
+          "type": "color",
+          "id": "fond1",
+          "label": "Fond en haut",
+          "default": "#fbfbfc"
+        },
+        {
+          "type": "color",
+          "id": "fond2",
+          "label": "Fond en bas",
+          "default": "#d9dbe0"
+        },
+        {
+          "type": "color",
+          "id": "couleur_titre",
+          "label": "Couleur du titre",
+          "default": "#0a0f1a"
+        },
+        {
+          "type": "color",
+          "id": "couleur_date",
+          "label": "Couleur du petit texte",
+          "default": "#3d4658"
+        }
+      ]
+    },
+    {
+      "type": "noel",
+      "name": "Code promo",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "code_promo",
+          "label": "Code",
+          "default": "HIVER10",
+          "info": "Le même que dans Shopify > Réductions"
+        },
+        {
+          "type": "range",
+          "id": "reduction",
+          "label": "Réduction",
+          "min": 5,
+          "max": 50,
+          "step": 5,
+          "unit": "%",
+          "default": 10
+        },
+        {
+          "type": "text",
+          "id": "date_fin",
+          "label": "Dernier jour",
+          "default": "31/01/2027",
+          "info": "Écris jour/mois/année, avec deux chiffres : 14/02/2027. La carte se cache toute seule le lendemain."
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Image",
+          "info": "PNG ou WebP sans fond. Vide = la boîte d'hiver"
+        },
+        {
+          "type": "header",
+          "content": "Couleurs"
+        },
+        {
+          "type": "color",
+          "id": "fond1",
+          "label": "Fond en haut",
+          "default": "#3f86ff"
+        },
+        {
+          "type": "color",
+          "id": "fond2",
+          "label": "Fond en bas",
+          "default": "#0b3fbf"
+        },
+        {
+          "type": "color",
+          "id": "couleur_titre",
+          "label": "Couleur du titre",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "couleur_date",
+          "label": "Couleur du petit texte",
+          "default": "#ffffff"
+        }
+      ]
+    }
   ],
   "max_blocks": 5,
-  "presets": [ { "name": "MF – Cartes d'offre", "blocks": [ { "type": "noel" }, { "type": "livraison" }, { "type": "flocage" }, { "type": "badges" } ] } ]
+  "presets": [
+    {
+      "name": "MF – Cartes d'offre",
+      "blocks": [
+        {
+          "type": "noel"
+        },
+        {
+          "type": "livraison"
+        },
+        {
+          "type": "flocage"
+        },
+        {
+          "type": "badges"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
