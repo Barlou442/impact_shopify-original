@@ -37,6 +37,9 @@
       radial-gradient(2% 1.5% at 72% 15%,rgba(255,255,255,.9),rgba(255,255,255,0)),
       radial-gradient(2% 1.5% at 30% 6%,rgba(255,255,255,.8),rgba(255,255,255,0))}
   .mfc__fond::after{content:"";position:absolute;inset:0;opacity:.85;mix-blend-mode:overlay;background-size:cover;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='540'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .014' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.8 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+  .mfc__fond--photo{background:#050507}
+  .mfc__fond--photo::before,.mfc__fond--photo::after{display:none}
+  .mfc__fond--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .mfc__joueur{position:absolute;inset:0;z-index:-2;clip-path:inset(-40% 0 0 0 round 0 0 var(--r) var(--r))}
   .mfc__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .mfc__ecu{position:absolute;left:50%;top:42%;width:46%;height:auto;transform:translate(-50%,-50%);z-index:-2;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
@@ -60,10 +63,18 @@
     {%- for block in section.blocks -%}
       {%- assign col = block.settings.collection -%}
       {%- assign nom = block.settings.nom | default: col.title -%}
-      <a class="mfc__carte" href="{% if col %}{{ col.url }}{% else %}#{% endif %}" style="--c1:{{ block.settings.couleur }};--c2:{{ block.settings.couleur2 }};--len:{{ nom.size | at_least: 3 }}" {{ block.shopify_attributes }}>
-        <span class="mfc__fond"></span>
-        {%- if block.settings.image -%}
-          <span class="mfc__joueur">{{ block.settings.image | image_url: width: 900 | image_tag: class: 'mfc__img', loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900', alt: nom }}</span>
+      {%- comment -%} fond et joueur : trouvés tout seuls dans Fichiers (mf-fond-real.webp, mf-joueur-real.webp), sauf si une image est choisie dans le bloc {%- endcomment -%}
+      {%- assign cle = nom | handleize -%}
+      {%- assign f_nom = 'mf-fond-' | append: cle | append: '.webp' -%}
+      {%- assign j_nom = 'mf-joueur-' | append: cle | append: '.webp' -%}
+      {%- assign fond = block.settings.fond | default: images[f_nom] -%}
+      {%- assign joueur = images[j_nom] | default: block.settings.image -%}
+      <a class="mfc__carte" href="{% if col %}{{ col.url }}{% else %}#{% endif %}" style="--c1:{{ block.settings.couleur }};--c2:{% if fond %}#050507{% else %}{{ block.settings.couleur2 }}{% endif %};--len:{{ nom.size | at_least: 3 }}" {{ block.shopify_attributes }}>
+        <span class="mfc__fond{% if fond %} mfc__fond--photo{% endif %}">
+          {%- if fond -%}{{ fond | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900,1200,1600', alt: '' }}{%- endif -%}
+        </span>
+        {%- if joueur -%}
+          <span class="mfc__joueur">{{ joueur | image_url: width: 1200 | image_tag: class: 'mfc__img', loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900,1200', alt: nom }}</span>
         {%- elsif col.metafields.custom.ecusson -%}
           {{ col.metafields.custom.ecusson | image_url: width: 400 | image_tag: class: 'mfc__ecu', loading: 'lazy', alt: nom }}
         {%- endif -%}
@@ -94,7 +105,8 @@
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection du club" },
         { "type": "text", "id": "nom", "label": "Nom affiché (ex. REAL)", "info": "Vide = nom de la collection" },
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Format portrait 3:4. Sans image, l'écusson de la collection s'affiche." },
+        { "type": "image_picker", "id": "image", "label": "Joueur", "info": "Détouré, format portrait 3:4. Si « mf-joueur-nom.webp » est dans Fichiers, c'est lui qui s'affiche." },
+        { "type": "image_picker", "id": "fond", "label": "Fond", "info": "Vide = « mf-fond-nom.webp » dans Fichiers. Sans rien, les couleurs ci-dessous." },
         { "type": "color", "id": "couleur", "label": "Couleur de la lumière", "default": "#1d4ed8" },
         { "type": "color", "id": "couleur2", "label": "Couleur des bords", "default": "#0a0f1a" }
       ]
