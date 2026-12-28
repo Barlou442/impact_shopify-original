@@ -53,7 +53,7 @@
           "settings": {
             "produits": [
               "maillot-bresil-panthere",
-              "maillot-france-2026-vert",
+              "maillot-france-2026-exterieur",
               "maillot-inter-miami-special-gta-6",
               "maillot-psg-25-26-night-edition",
               "maillot-psg-27-28-avant-match-player",
@@ -158,10 +158,7 @@
       "blocks": {
         "noel_FWchkc": {
           "type": "noel",
-          "settings": {
-            "image": "shopify://shop_images/carte-noel-boite-grande.webp",
-            "code": "NOEL10"
-          }
+          "settings": {}
         },
         "livraison_QWk7Lw": {
           "type": "livraison",

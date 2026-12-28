@@ -151,7 +151,7 @@
           "maillot-manchester-city-26-27-nouvel-an-chinois",
           "maillot-psg-27-28-avant-match-player",
           "maillot-fc-barcelone-26-27-exterieur",
-          "maillot-france-2026-vert",
+          "maillot-france-2026-exterieur",
           "maillot-fc-barcelone-special-rose-player",
           "maillot-bresil-panthere"
         ],
@@ -429,10 +429,7 @@
       "blocks": {
         "noel_dmHWwy": {
           "type": "noel",
-          "settings": {
-            "image": "shopify://shop_images/carte-noel-boite-grande.webp",
-            "code": "NOEL10"
-          }
+          "settings": {}
         },
         "livraison_4ezHLt": {
           "type": "livraison",
