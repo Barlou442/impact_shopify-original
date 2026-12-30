@@ -126,7 +126,7 @@
       endfor
     endfor
   endfor
-  assign type_moi = product.type | downcase
+  assign type_moi = product.metafields.custom.type_produit.value | default: product.type | downcase
   assign saison = product.metafields.custom.saison.value | default: ''
   assign cle_moi = product.handle | replace: 'ensemble-enfant-', 'maillot-' | replace: 'short-', 'maillot-' | remove: '-manches-longues' | remove: '-player'
   assign offre = false
@@ -173,7 +173,7 @@
         assign liste = ''
         assign liste_v = ''
         for p in src.products
-          assign t = p.type | downcase
+          assign t = p.metafields.custom.type_produit.value | default: p.type | downcase
           assign ok = false
           if t contains 'maillot' or p.type == product.type
             assign ok = true
