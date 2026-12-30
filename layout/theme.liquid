@@ -30,6 +30,10 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 
     {%- if request.page_type == 'index' -%}
       <link rel="expect" href="#mf-accueil" blocking="render">
+    {%- elsif request.page_type == 'product' and template.suffix == blank -%}
+      <link rel="expect" href="#mf-fiche" blocking="render">
+    {%- elsif request.page_type == 'collection' and template.suffix == blank -%}
+      <link rel="expect" href="#mf-grille" blocking="render">
     {%- endif -%}
 
     {%- comment -%}Few prefetch to increase performance on commonly used third-parties{%- endcomment -%}
@@ -90,6 +94,20 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
       {%- # theme-check-enable RemoteAsset -%}
     {%- endif -%}
     {{ 'mf-style.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {%- if request.page_type == 'product' and template.suffix == blank -%}
+      {%- comment -%} titre et prix de la fiche produit : ici pour qu'ils aient la bonne taille dès le début {%- endcomment -%}
+      {%- assign ptype = product.type | upcase | replace: '"', '' -%}
+      <style>
+        .product-info [data-block-type="title"] .product-info__title{font:italic 900 clamp(28px,2.6vw,40px)/1.04 Montserrat,sans-serif;letter-spacing:-.02em;margin:0}
+        {%- if ptype != blank -%}
+        .product-info [data-block-type="title"]::after{content:"{{ ptype }}";display:block;margin-top:8px;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.14em;color:#5b6474}
+        {%- endif -%}
+        .product-info [data-block-type="price"] .product-info__price{display:flex;align-items:center;min-height:76px;padding:12px 22px;border:1px solid #e6e9ef;border-radius:22px;background:#fff;box-shadow:0 12px 34px rgba(10,15,26,.06)}
+        .product-info [data-block-type="price"] sale-price{font:italic 900 36px/1 Montserrat,sans-serif !important;letter-spacing:-.02em;color:#0a0f1a}
+        .product-info [data-block-type="price"] compare-at-price{font:600 16px/1 Montserrat,sans-serif}
+      </style>
+    {%- endif -%}
   </head>
 
   <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
