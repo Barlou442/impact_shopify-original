@@ -71,10 +71,10 @@
       {%- assign joueur = images[j_nom] | default: block.settings.image -%}
       <a class="mfc__carte" href="{% if col %}{{ col.url }}{% else %}#{% endif %}" style="--c1:{{ block.settings.couleur }};--c2:{% if fond %}#050507{% else %}{{ block.settings.couleur2 }}{% endif %};--len:{{ nom.size | at_least: 3 }}" {{ block.shopify_attributes }}>
         <span class="mfc__fond{% if fond %} mfc__fond--photo{% endif %}">
-          {%- if fond -%}{{ fond | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900,1200,1600', alt: '' }}{%- endif -%}
+          {%- if fond -%}{{ fond | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(max-width: 999px) min(68vw, 320px), 25vw', widths: '400,500,600,700,800,900,1200,1600', alt: '' }}{%- endif -%}
         </span>
         {%- if joueur -%}
-          <span class="mfc__joueur">{{ joueur | image_url: width: 1200 | image_tag: class: 'mfc__img', loading: 'lazy', sizes: '(max-width: 999px) 72vw, 25vw', widths: '400,600,900,1200', alt: nom }}</span>
+          <span class="mfc__joueur">{{ joueur | image_url: width: 1200 | image_tag: class: 'mfc__img', loading: 'lazy', sizes: '(max-width: 999px) min(68vw, 320px), 25vw', widths: '400,500,600,700,800,900,1200', alt: nom }}</span>
         {%- elsif col.metafields.custom.ecusson -%}
           {{ col.metafields.custom.ecusson | image_url: width: 400 | image_tag: class: 'mfc__ecu', loading: 'lazy', alt: nom }}
         {%- endif -%}
