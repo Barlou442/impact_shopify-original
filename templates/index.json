@@ -389,9 +389,10 @@
         "ambiance": "fonce",
         "collection": "ensembles-enfant",
         "produits": [
-          "ensemble-enfant-psg-26-27-domicile",
           "ensemble-enfant-psg-25-26-night-edition",
-          "ensemble-enfant-psg-26-27-exterieur"
+          "ensemble-enfant-france-2026-exterieur",
+          "ensemble-enfant-manchester-city-27-28-exterieur",
+          "ensemble-enfant-mexique-2026-entrainement-noir"
         ],
         "nombre": 8,
         "affiche_produits": false,
@@ -429,26 +430,46 @@
       "blocks": {
         "noel_dmHWwy": {
           "type": "noel",
-          "settings": {}
+          "settings": {
+            "code_promo": "HIVER10",
+            "reduction": 10,
+            "date_fin": "31/01/2027",
+            "fond1": "#3f86ff",
+            "fond2": "#0b3fbf",
+            "couleur_titre": "#ffffff",
+            "couleur_date": "#ffffff"
+          }
         },
         "livraison_4ezHLt": {
           "type": "livraison",
           "settings": {
             "image": "shopify://shop_images/carte-livraison-barca-rose.webp",
-            "lien": ""
+            "lien": "",
+            "fond1": "#fbfbfc",
+            "fond2": "#d9dbe0",
+            "couleur_titre": "#0a0f1a",
+            "couleur_date": "#3d4658"
           }
         },
         "short_NU6Lb7": {
           "type": "short",
           "settings": {
             "image": "shopify://shop_images/carte-maillot-short.webp",
-            "lien": ""
+            "lien": "",
+            "fond1": "#ffeef1",
+            "fond2": "#ffbccb",
+            "couleur_titre": "#0a0f1a",
+            "couleur_date": "#b5123c"
           }
         },
         "badges_KAVRwz": {
           "type": "badges",
           "settings": {
-            "lien": ""
+            "lien": "",
+            "fond1": "#f1ecff",
+            "fond2": "#cfc0ff",
+            "couleur_titre": "#0a0f1a",
+            "couleur_date": "#5a38d6"
           }
         }
       },
