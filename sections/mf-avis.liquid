@@ -15,6 +15,7 @@
 {%- paginate metaobjects.avis_client.values by 250 -%}
 {%- liquid
   assign nb = 0
+  assign nb_vus = 0
   assign total = 0
   assign notes = ''
   for a in metaobjects.avis_client.values
@@ -27,17 +28,20 @@
     endif
     if garde
       assign nb = nb | plus: 1
+      if mode != 'accueil' or a.accueil.value
+        assign nb_vus = nb_vus | plus: 1
+      endif
       assign n = a.note.value | plus: 0
       assign total = total | plus: n
       assign notes = notes | append: n | append: ','
     endif
   endfor
   assign exemple = false
-  if mode != 'page' and nb == 0 and request.design_mode
+  if mode != 'page' and nb_vus == 0 and request.design_mode
     assign exemple = true
   endif
   assign visible = true
-  if nb == 0 and mode != 'page' and exemple == false
+  if nb_vus == 0 and mode != 'page' and exemple == false
     assign visible = false
   endif
   assign maxi = 250
@@ -223,6 +227,11 @@
         if p == blank or p.handle != product.handle
           continue
         endif
+      endif
+      if mode == 'accueil'
+        unless a.accueil.value
+          continue
+        endunless
       endif
       assign vid = a.video.value
       assign pho = a.photo.value
@@ -531,12 +540,12 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Pied de page : sert à la page Avis clients. Accueil et page produit : ajoute cette section où tu veux. Sans avis, elle reste cachée pour les clients."
+      "content": "Pied de page : sert à la page Avis clients. Accueil et page produit : ajoute cette section où tu veux. Sur l’accueil, seuls les avis avec « Afficher sur l’accueil » coché apparaissent. Sans avis, elle reste cachée pour les clients."
     },
     {
       "type": "range",
       "id": "maxi",
-      "label": "Nombre d’avis sur l’accueil",
+      "label": "Nombre maximum d’avis sur l’accueil",
       "min": 4,
       "max": 24,
       "step": 1,
