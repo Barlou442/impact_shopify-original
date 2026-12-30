@@ -186,22 +186,23 @@ cart-drawer .empty-state:has(.mfv){display:block;align-self:start;width:100%;mar
   .mf-mob[hidden]{display:none}
   /* ouverture : le menu glisse depuis la gauche, puis les blocs arrivent l'un après l'autre */
   .mf-mob{will-change:transform;transform:translateX(-102%);transition:transform .38s cubic-bezier(.5,0,.75,.4)}
-  .mf-mob.is-open{transform:none;transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+  .mf-mob.is-open{transform:none;transition:transform .8s cubic-bezier(.3,.65,.2,1)}
   .mf-mob.arrive .mf-mob__view.is-on{animation:none}
-  .mf-mob.arrive .mf-mob__tiles > *{animation:mfmob-bloc .55s cubic-bezier(.2,.8,.2,1) both}
-  .mf-mob.arrive .mf-mob__tiles > :nth-child(1){animation-delay:.08s}
-  .mf-mob.arrive .mf-mob__tiles > :nth-child(2){animation-delay:.13s}
-  .mf-mob.arrive .mf-mob__tiles > :nth-child(3){animation-delay:.18s}
-  .mf-mob.arrive .mf-mob__tiles > :nth-child(4){animation-delay:.23s}
-  .mf-mob.arrive .mf-mob__tiles > :nth-child(n+5){animation-delay:.28s}
+  .mf-mob.arrive .mf-mob__tiles > *{animation:mfmob-bloc .7s cubic-bezier(.25,.7,.2,1) both}
+  .mf-mob.arrive:not(.is-open) .mf-mob__tiles > *{animation-play-state:paused}
+  .mf-mob.arrive .mf-mob__tiles > :nth-child(1){animation-delay:.16s}
+  .mf-mob.arrive .mf-mob__tiles > :nth-child(2){animation-delay:.23s}
+  .mf-mob.arrive .mf-mob__tiles > :nth-child(3){animation-delay:.3s}
+  .mf-mob.arrive .mf-mob__tiles > :nth-child(4){animation-delay:.37s}
+  .mf-mob.arrive .mf-mob__tiles > :nth-child(n+5){animation-delay:.44s}
   @keyframes mfmob-bloc{from{opacity:0;transform:translateX(-26px)}}
-  @media (prefers-reduced-motion:reduce){.mf-mob,.mf-mob.is-open{transition:none}.mf-mob.arrive .mf-mob__tiles > *,.mf-mob .mf-mob__view.is-on{animation:none}}
+  @media (prefers-reduced-motion:reduce){.mf-mob,.mf-mob.is-open,.mf-mob__offres .mf-carte{transition:none}.mf-mob.arrive .mf-mob__tiles > *,.mf-mob .mf-mob__view.is-on{animation:none}}
   /* cartes d'offre du menu (section « MF – Cartes du menu ») */
-  .mf-mob__offres{position:relative;border-radius:22px;overflow:hidden}
+  .mf-mob__offres{position:relative;display:grid;border-radius:22px;overflow:hidden;touch-action:pan-y;transition:background-color .5s ease}
   .mf-mob__offres[hidden]{display:none}
-  .mf-mob__rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-  .mf-mob__rail::-webkit-scrollbar{display:none}
-  .mf-carte{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;justify-items:center;align-content:center;gap:4px;min-height:108px;margin:0;padding:10px 16px 23px;border:0;background:var(--fond);color:var(--texte) !important;text-align:center;text-decoration:none !important;font:600 13px/1.2 Montserrat,sans-serif;cursor:pointer}
+  .mf-carte{grid-area:1/1;display:grid;justify-items:center;align-content:center;gap:4px;min-height:108px;margin:0;padding:10px 16px 23px;border:0;background:var(--fond);color:var(--texte) !important;text-align:center;text-decoration:none !important;font:600 13px/1.2 Montserrat,sans-serif;cursor:pointer}
+  .mf-mob__offres .mf-carte{background:none;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .2s,transform 0s .2s,visibility 0s .2s}
+  .mf-mob__offres .mf-carte.est-la{opacity:1;visibility:visible;transform:none;transition:opacity .35s .12s,transform .55s .12s cubic-bezier(.2,.8,.2,1),visibility 0s}
   .mf-carte b{font:italic 900 29px/1 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
   .mf-carte em{display:inline-flex;align-items:center;gap:8px;margin-top:3px;padding:6px 13px;border:1.5px dashed currentColor;border-radius:99px;font:italic 900 14px/1 Montserrat,sans-serif}
   .mf-carte em svg{width:14px;height:14px}
@@ -224,9 +225,9 @@ cart-drawer .empty-state:has(.mfv){display:block;align-self:start;width:100%;mar
   .mf-mob__big:active,.mf-mob__small:active{transform:scale(.98)}
   .mf-mob__big-t{flex:1;min-width:0;font:italic 900 clamp(20px,6vw,30px)/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
   .mf-mob__bubbles{display:flex}
-  .mf-mob__bub{display:grid;place-items:center;width:38px;height:38px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #f3f5f8;overflow:hidden}
-  .mf-mob__bub img{width:100%;height:100%;object-fit:cover}
-  .mf-mob__bub img.is-ecu{width:76%;height:76%;object-fit:contain}
+  .mf-mob__bub{display:grid;place-items:center;width:40px;height:40px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #f3f5f8;overflow:hidden}
+  .mf-mob__bub img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgb(10 15 26 / .06)}
+  .mf-mob__bub img.is-ecu{width:32px;height:32px;border-radius:0;object-fit:contain;box-shadow:none}
   .mf-mob__bub i,.mf-mob__badge i{display:block;width:100%;height:100%;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%)}
   .mf-mob__arrow{display:grid;place-items:center;width:36px;height:36px;margin-left:4px;border-radius:50%;background:rgb(10 15 26);color:#fff;flex:none}
   .mf-mob__grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
