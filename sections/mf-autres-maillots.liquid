@@ -126,7 +126,7 @@
       endfor
     endfor
   endfor
-  assign type_moi = product.metafields.custom.type_produit.value | default: product.type | downcase
+  assign type_moi = product.handle | replace: '-', ' ' | remove: 'short noir'
   assign saison = product.metafields.custom.saison.value | default: ''
   assign cle_moi = product.handle | replace: 'ensemble-enfant-', 'maillot-' | replace: 'short-', 'maillot-' | remove: '-manches-longues' | remove: '-player'
   assign offre = false
@@ -173,7 +173,7 @@
         assign liste = ''
         assign liste_v = ''
         for p in src.products
-          assign t = p.metafields.custom.type_produit.value | default: p.type | downcase
+          assign t = p.handle | replace: '-', ' ' | remove: 'short noir'
           assign ok = false
           if t contains 'maillot' or p.type == product.type
             assign ok = true
@@ -183,16 +183,18 @@
           endif
           assign cle = p.handle | replace: 'ensemble-enfant-', 'maillot-' | replace: 'short-', 'maillot-' | remove: '-manches-longues' | remove: '-player'
           assign rang = 5
-          if t == 'maillot fan'
+          if t contains 'enfant'
+            if t contains 'manches longues'
+              assign rang = 6
+            endif
+          elsif t contains 'maillot'
             assign rang = 1
-          elsif t == 'maillot fan manches longues'
-            assign rang = 2
-          elsif t == 'maillot player'
-            assign rang = 3
-          elsif t == 'maillot player manches longues'
-            assign rang = 4
-          elsif t contains 'enfant' and p.handle contains 'manches-longues'
-            assign rang = 6
+            if t contains 'player'
+              assign rang = 3
+            endif
+            if t contains 'manches longues'
+              assign rang = rang | plus: 1
+            endif
           endif
           assign pos = forloop.index0 | plus: 1000
           if n == 0 and cle == cle_moi and p.id != product.id and p.available
