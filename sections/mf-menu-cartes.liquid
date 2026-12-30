@@ -1,0 +1,305 @@
+{%- comment -%} Cartes d'offre du menu téléphone – Maillot Factory. Le menu (bloc « menus » du pied de page) les prend ici à l'ouverture : rien n'est chargé avant. {%- endcomment -%}
+{%- liquid
+  case request.locale.iso_code
+    when 'en'
+      assign t_fin = 'Until §J §M'
+      assign t_mois = 'January|February|March|April|May|June|July|August|September|October|November|December'
+      assign t_ok = 'Copied'
+      assign t_copier = 'Copy code'
+      assign t_liv = 'Delivery|Free|from 2 shirts'
+      assign t_short = 'On the shorts|-20%|with the matching shirt'
+      assign t_floc = 'Your name and number|+€3|printed on your shirt'
+    when 'es'
+      assign t_fin = 'Hasta el §J de §M'
+      assign t_mois = 'enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre'
+      assign t_ok = 'Copiado'
+      assign t_copier = 'Copiar código'
+      assign t_liv = 'Envío|Gratis|desde 2 camisetas'
+      assign t_short = 'En el short|-20 %|con su camiseta'
+      assign t_floc = 'Tu nombre y tu número|+3 €|estampados en tu camiseta'
+    when 'de'
+      assign t_fin = 'Bis §J. §M'
+      assign t_mois = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
+      assign t_ok = 'Kopiert'
+      assign t_copier = 'Code kopieren'
+      assign t_liv = 'Versand|Gratis|ab 2 Trikots'
+      assign t_short = 'Auf Shorts|-20 %|mit passendem Trikot'
+      assign t_floc = 'Dein Name und deine Nummer|+3 €|auf deinem Trikot'
+    when 'it'
+      assign t_fin = 'Fino al §J §M'
+      assign t_mois = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre'
+      assign t_ok = 'Copiato'
+      assign t_copier = 'Copia codice'
+      assign t_liv = 'Spedizione|Gratuita|da 2 maglie'
+      assign t_short = 'Sullo short|-20%|con la sua maglia'
+      assign t_floc = 'Il tuo nome e il tuo numero|+3 €|stampati sulla tua maglia'
+    when 'nl'
+      assign t_fin = 'T/m §J §M'
+      assign t_mois = 'januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december'
+      assign t_ok = 'Gekopieerd'
+      assign t_copier = 'Kopieer code'
+      assign t_liv = 'Verzending|Gratis|vanaf 2 shirts'
+      assign t_short = 'Op de short|-20%|met bijpassend shirt'
+      assign t_floc = 'Jouw naam en nummer|+€ 3|gedrukt op je shirt'
+    else
+      assign t_fin = 'Jusqu’au §J §M'
+      assign t_mois = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre'
+      assign t_ok = 'Copié'
+      assign t_copier = 'Copier le code'
+      assign t_liv = 'Livraison|Offerte|dès 2 maillots'
+      assign t_short = 'Sur le short|-20 %|avec son maillot'
+      assign t_floc = 'Ton nom et ton numéro|+3 €|floqués sur ton maillot'
+  endcase
+  assign mois = t_mois | split: '|'
+  assign maintenant = 'now' | date: '%s' | plus: 0
+-%}
+{%- capture cartes -%}
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    {%- capture style -%}--fond:{{ b.fond }};--texte:{{ b.texte }}{%- endcapture -%}
+    {%- if block.type == 'code' -%}
+      {%- liquid
+        assign d = b.date_fin | strip | split: '/'
+        assign d_m = d[1] | plus: 0
+        assign d_j = d[0] | plus: 0
+        assign d_i = d_m | minus: 1
+        assign fin = 0
+        if d.size == 3 and d_m >= 1 and d_m <= 12
+          assign fin = d[2] | append: '-' | append: d[1] | append: '-' | append: d[0] | append: ' 23:59:59 +0100' | date: '%s' | plus: 0
+        endif
+        assign d_t = d_j | append: ''
+        if d_j == 1 and request.locale.iso_code == 'fr'
+          assign d_t = '1er'
+        endif
+        assign quand = t_fin | replace: '§J', d_t | replace: '§M', mois[d_i]
+      -%}
+      {%- if b.code != blank -%}{%- if maintenant <= fin or request.design_mode -%}
+        <button type="button" class="mf-carte" style="{{ style }}" data-code="{{ b.code | escape }}" data-ok="{{ t_ok }}" aria-label="-{{ b.reduction }} % – {{ t_copier }} {{ b.code | escape }}" {{ block.shopify_attributes }}>{{ quand }}<b>-{{ b.reduction }} %</b><em><span aria-live="polite">{{ b.code | escape }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></em></button>
+      {%- endif -%}{%- endif -%}
+    {%- else -%}
+      {%- liquid
+        assign tx = ''
+        assign url = b.lien
+        case block.type
+          when 'livraison'
+            assign tx = t_liv
+            assign url = b.lien | default: pages['faq'].url
+          when 'short'
+            assign tx = t_short
+            assign url = b.lien | default: collections['shorts'].url
+          when 'flocage'
+            if cart.currency.iso_code == 'EUR'
+              assign tx = t_floc
+            endif
+            assign url = b.lien | default: collections['maillots'].url
+          else
+            assign tx = b.petit | append: '|' | append: b.grand | append: '|' | append: b.bas
+        endcase
+        assign x = tx | split: '|'
+      -%}
+      {%- if tx != '' -%}<a class="mf-carte" style="{{ style }}" {% if url != blank %}href="{{ url }}"{% endif %} {{ block.shopify_attributes }}>{{ x[0] }}<b>{{ x[1] }}</b>{{ x[2] }}</a>{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<template data-mf-cartes>{{ cartes }}</template>
+{%- if request.design_mode -%}
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px">{{ cartes | replace: 'class="mf-carte"', 'class="mf-carte mf-carte--apercu"' }}</div>
+  <style>.mf-carte--apercu{flex:0 0 320px !important;border-radius:22px}</style>
+{%- endif -%}
+{% schema %}
+{
+  "name": "MF – Cartes du menu",
+  "tag": "section",
+  "class": "mf-menu-cartes",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Ces cartes défilent dans le menu du téléphone. Sur le site, cette section ne se voit pas."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "code",
+      "name": "Code promo",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "code",
+          "label": "Code",
+          "default": "HIVER10",
+          "info": "Le même que dans Shopify > Réductions"
+        },
+        {
+          "type": "range",
+          "id": "reduction",
+          "label": "Réduction",
+          "min": 5,
+          "max": 50,
+          "step": 5,
+          "unit": "%",
+          "default": 10
+        },
+        {
+          "type": "text",
+          "id": "date_fin",
+          "label": "Dernier jour (jj/mm/aaaa)",
+          "default": "31/01/2027",
+          "info": "La carte se cache toute seule le lendemain"
+        },
+        {
+          "type": "color",
+          "id": "fond",
+          "label": "Couleur de la carte",
+          "default": "#0d66d9"
+        },
+        {
+          "type": "color",
+          "id": "texte",
+          "label": "Couleur du texte",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "livraison",
+      "name": "Livraison offerte",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien",
+          "info": "Vide = la page FAQ"
+        },
+        {
+          "type": "color",
+          "id": "fond",
+          "label": "Couleur de la carte",
+          "default": "#0a0f1a"
+        },
+        {
+          "type": "color",
+          "id": "texte",
+          "label": "Couleur du texte",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "short",
+      "name": "Maillot + short",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien",
+          "info": "Vide = ta collection de shorts"
+        },
+        {
+          "type": "color",
+          "id": "fond",
+          "label": "Couleur de la carte",
+          "default": "#c01440"
+        },
+        {
+          "type": "color",
+          "id": "texte",
+          "label": "Couleur du texte",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "flocage",
+      "name": "Flocage",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien",
+          "info": "Vide = tous les maillots"
+        },
+        {
+          "type": "color",
+          "id": "fond",
+          "label": "Couleur de la carte",
+          "default": "#1c3fae"
+        },
+        {
+          "type": "color",
+          "id": "texte",
+          "label": "Couleur du texte",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "libre",
+      "name": "Texte libre",
+      "settings": [
+        {
+          "type": "text",
+          "id": "petit",
+          "label": "Petit texte au-dessus"
+        },
+        {
+          "type": "text",
+          "id": "grand",
+          "label": "Grand texte",
+          "default": "Nouveau"
+        },
+        {
+          "type": "text",
+          "id": "bas",
+          "label": "Petit texte en dessous"
+        },
+        {
+          "type": "url",
+          "id": "lien",
+          "label": "Lien"
+        },
+        {
+          "type": "color",
+          "id": "fond",
+          "label": "Couleur de la carte",
+          "default": "#0a0f1a"
+        },
+        {
+          "type": "color",
+          "id": "texte",
+          "label": "Couleur du texte",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "MF – Cartes du menu",
+      "blocks": [
+        {
+          "type": "code"
+        },
+        {
+          "type": "livraison"
+        },
+        {
+          "type": "short"
+        },
+        {
+          "type": "flocage"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
