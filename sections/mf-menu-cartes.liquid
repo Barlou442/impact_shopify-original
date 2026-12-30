@@ -56,7 +56,6 @@
 {%- capture cartes -%}
   {%- for block in section.blocks -%}
     {%- assign b = block.settings -%}
-    {%- capture style -%}--fond:{{ b.fond }};--texte:{{ b.texte }}{%- endcapture -%}
     {%- if block.type == 'code' -%}
       {%- liquid
         assign d = b.date_fin | strip | split: '/'
@@ -74,7 +73,7 @@
         assign quand = t_fin | replace: '§J', d_t | replace: '§M', mois[d_i]
       -%}
       {%- if b.code != blank -%}{%- if maintenant <= fin or request.design_mode -%}
-        <button type="button" class="mf-carte" style="{{ style }}" data-code="{{ b.code | escape }}" data-ok="{{ t_ok }}" aria-label="-{{ b.reduction }} % – {{ t_copier }} {{ b.code | escape }}" {{ block.shopify_attributes }}>{{ quand }}<b>-{{ b.reduction }} %</b><em><span aria-live="polite">{{ b.code | escape }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></em></button>
+        <button type="button" class="mf-carte" data-code="{{ b.code | escape }}" data-ok="{{ t_ok }}" aria-label="-{{ b.reduction }} % – {{ t_copier }} {{ b.code | escape }}" {{ block.shopify_attributes }}>{{ quand }}<b>-{{ b.reduction }} %</b><em><span aria-live="polite">{{ b.code | escape }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></em></button>
       {%- endif -%}{%- endif -%}
     {%- else -%}
       {%- liquid
@@ -97,14 +96,15 @@
         endcase
         assign x = tx | split: '|'
       -%}
-      {%- if tx != '' -%}<a class="mf-carte" style="{{ style }}" {% if url != blank %}href="{{ url }}"{% endif %} {{ block.shopify_attributes }}>{{ x[0] }}<b>{{ x[1] }}</b>{{ x[2] }}</a>{%- endif -%}
+      {%- if tx != '' -%}<a class="mf-carte" {% if url != blank %}href="{{ url }}"{% endif %} {{ block.shopify_attributes }}>{{ x[0] }}<b>{{ x[1] }}</b>{{ x[2] }}</a>{%- endif -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
-<template data-mf-cartes>{{ cartes }}</template>
+{%- capture teinte -%}background:linear-gradient(90deg,{{ section.settings.fond1 }},{{ section.settings.fond2 }});--texte:{{ section.settings.texte }}{%- endcapture -%}
+<template data-mf-cartes><style>.mf-mob__offres{ {{ teinte }} }</style>{{ cartes }}</template>
 {%- if request.design_mode -%}
   <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px">{{ cartes | replace: 'class="mf-carte"', 'class="mf-carte mf-carte--apercu"' }}</div>
-  <style>.mf-carte--apercu{flex:0 0 320px !important;border-radius:22px}</style>
+  <style>.mf-carte--apercu{flex:0 0 320px !important;border-radius:22px;{{ teinte }} }</style>
 {%- endif -%}
 {% schema %}
 {
@@ -120,6 +120,29 @@
     {
       "type": "paragraph",
       "content": "Ces cartes défilent dans le menu du téléphone. Sur le site, cette section ne se voit pas."
+    },
+    {
+      "type": "header",
+      "content": "Couleurs des cartes"
+    },
+    {
+      "type": "color",
+      "id": "fond1",
+      "label": "Dégradé, à gauche",
+      "default": "#0d5fd0"
+    },
+    {
+      "type": "color",
+      "id": "fond2",
+      "label": "Dégradé, à droite",
+      "default": "#4fa6f7",
+      "info": "Mets deux fois la même couleur pour un fond uni"
+    },
+    {
+      "type": "color",
+      "id": "texte",
+      "label": "Couleur du texte",
+      "default": "#ffffff"
     }
   ],
   "blocks": [
@@ -151,18 +174,6 @@
           "label": "Dernier jour (jj/mm/aaaa)",
           "default": "31/01/2027",
           "info": "La carte se cache toute seule le lendemain"
-        },
-        {
-          "type": "color",
-          "id": "fond",
-          "label": "Couleur de la carte",
-          "default": "#0d66d9"
-        },
-        {
-          "type": "color",
-          "id": "texte",
-          "label": "Couleur du texte",
-          "default": "#ffffff"
         }
       ]
     },
@@ -176,18 +187,6 @@
           "id": "lien",
           "label": "Lien",
           "info": "Vide = la page FAQ"
-        },
-        {
-          "type": "color",
-          "id": "fond",
-          "label": "Couleur de la carte",
-          "default": "#0a0f1a"
-        },
-        {
-          "type": "color",
-          "id": "texte",
-          "label": "Couleur du texte",
-          "default": "#ffffff"
         }
       ]
     },
@@ -201,18 +200,6 @@
           "id": "lien",
           "label": "Lien",
           "info": "Vide = ta collection de shorts"
-        },
-        {
-          "type": "color",
-          "id": "fond",
-          "label": "Couleur de la carte",
-          "default": "#c01440"
-        },
-        {
-          "type": "color",
-          "id": "texte",
-          "label": "Couleur du texte",
-          "default": "#ffffff"
         }
       ]
     },
@@ -226,18 +213,6 @@
           "id": "lien",
           "label": "Lien",
           "info": "Vide = tous les maillots"
-        },
-        {
-          "type": "color",
-          "id": "fond",
-          "label": "Couleur de la carte",
-          "default": "#1c3fae"
-        },
-        {
-          "type": "color",
-          "id": "texte",
-          "label": "Couleur du texte",
-          "default": "#ffffff"
         }
       ]
     },
@@ -265,18 +240,6 @@
           "type": "url",
           "id": "lien",
           "label": "Lien"
-        },
-        {
-          "type": "color",
-          "id": "fond",
-          "label": "Couleur de la carte",
-          "default": "#0a0f1a"
-        },
-        {
-          "type": "color",
-          "id": "texte",
-          "label": "Couleur du texte",
-          "default": "#ffffff"
         }
       ]
     }
