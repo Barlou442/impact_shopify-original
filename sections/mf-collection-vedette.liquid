@@ -279,7 +279,42 @@
     .mfe__petit .mfe__im{width:76px;height:76px}
     .mfe__fl{display:none}
   }
-  @media (prefers-reduced-motion:reduce){.mfe *{transition:none!important}}
+
+  /* Bannière : on touche un produit en bas, la grande photo change */
+  .mfe__ban>.mfe__ph{position:absolute;left:auto;right:-30px;top:-70px;width:900px;height:900px;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .mfe__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mfe__ph .mfe__entre{animation:mfe-entre .45s ease both}
+  .mfe__tag .mfe__neuf{animation:mfe-neuf .4s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes mfe-entre{from{opacity:0}}
+  @keyframes mfe-neuf{from{opacity:0;transform:translateY(8px)}}
+  .mfe__choix{position:relative;z-index:6;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*var(--ec))/4);gap:var(--ec);--ec:16px;margin:-52px 56px 0}
+  .mfe .mfe__c{position:relative;display:flex;align-items:center;gap:14px;min-width:0;padding:10px;border-radius:20px;background:#fff;color:#0b1220;box-shadow:0 10px 26px rgba(11,18,32,.15);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .mfe__c::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2.5px #0b1220;opacity:0;transition:opacity .25s;pointer-events:none}
+  .mfe__c[aria-current]::after{opacity:1}
+  .mfe .mfe__c:focus-visible{outline:3px solid #0b63dc;outline-offset:3px}
+  .mfe__c .mfe__im{flex:none;width:84px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#3a3a3c}
+  .mfe__c .mfe__im img{width:100%;height:100%;object-fit:cover}
+  .mfe__c .mfe__nom{font-size:15px}.mfe__c .mfe__prix{font-size:14px}
+  .mfe .mfe__c:active{transform:scale(.95);transition-duration:.08s}
+  @media (hover:hover){.mfe .mfe__c:hover{transform:translateY(-4px)}.mfe .mfe__c:active{transform:scale(.95)}.mfe__ban:has(.mfe__lien:hover,.mfe__tag:hover)>.mfe__ph{transform:scale(1.025)}}
+  @media (max-width:1149px){
+    .mfe__c .mfe__ct{display:none}.mfe .mfe__c{padding:6px}.mfe__c .mfe__im{width:100%}
+    .mfe__choix{--ec:12px;width:460px;margin:-60px auto 0}
+  }
+  @media (min-width:750px) and (max-width:1149px){.mfe__ban>.mfe__ph{width:680px;height:680px;top:-20px;right:-110px}}
+  @media (max-width:749px){
+    .mfe__ban>.mfe__ph{width:560px;height:560px;right:auto;left:50%;top:165px;margin-left:-263px;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+    .mfe__choix{--ec:10px;width:auto;margin:-40px 16px 0}
+    .mfe .mfe__c{padding:5px;border-radius:18px}.mfe__c .mfe__im{border-radius:13px}
+    .mfe__ban:has(.mfe__ph)>.mfe__tag{bottom:54px}
+  }
+  /* plus de 4 produits : la rangée glisse au doigt */
+  .mfe__choix--glisse{grid-auto-columns:calc((100% - 4*var(--ec))/4.4);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-top:-68px;margin-bottom:-36px;padding:16px 4px 36px;margin-inline:52px}
+  .mfe__choix--glisse::-webkit-scrollbar{display:none}
+  .mfe__choix--glisse .mfe__c{scroll-snap-align:center}
+  @media (max-width:1149px){.mfe__choix--glisse{margin:-76px auto -36px}}
+  @media (max-width:749px){.mfe__choix--glisse{margin:-56px 12px -36px}}
+  @media (prefers-reduced-motion:reduce){.mfe *{transition:none!important;animation:none!important}}
 </style>
 {%- liquid
   assign enleve = false
@@ -351,7 +386,9 @@
   {%- when 'banniere' -%}
     <div class="mfe__in">
       <div class="mfe__zone mfe__ban{% if liste %} mfe__ban--rangee{% endif %}">
+        {%- if liste -%}<div class="mfe__ph">{%- endif -%}
         {{ grand | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '600, 900, 1300, 1800', sizes: '(max-width:749px) 560px, 900px', alt: '' }}
+        {%- if liste -%}</div>{%- endif -%}
         {{ lien }}
         <div>
           <h2 class="{{ taille }}">{{ titre | escape }}</h2>
@@ -361,7 +398,16 @@
         {{ acces }}
       </div>
       {%- if liste -%}
-        <div class="mfe__petit mfe__rang"><div class="mfe__piste">{{ cartes }}</div>{{ fleches }}</div>
+        <div class="mfe__choix{% if total > 4 and combien > 4 %} mfe__choix--glisse{% endif %}">
+          {%- for p in prods limit: combien -%}
+            {%- if p.featured_image == blank -%}{%- continue -%}{%- endif -%}
+            {%- capture prix -%}{% if p.price_varies %}{{ t_des }}{% endif %}{{ p.price_min | money | strip_html }}{%- endcapture -%}
+            <a class="mfe__c" href="{{ p.url }}" aria-label="{{ p.title | escape }}, {{ prix | escape }}"{% if p.id == vedette.id and s.image == blank %} aria-current="true"{% endif %} data-nom="{{ p.title | escape }}" data-prix="{{ prix | escape }}" data-src="{{ p.featured_image | image_url: width: 900 }}" data-srcset="{{ p.featured_image | image_url: width: 600 }} 600w, {{ p.featured_image | image_url: width: 900 }} 900w, {{ p.featured_image | image_url: width: 1300 }} 1300w, {{ p.featured_image | image_url: width: 1800 }} 1800w">
+              <span class="mfe__im">{{ p.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '100, 200, 300', sizes: '92px', alt: '' }}</span>
+              <span class="mfe__ct"><span class="mfe__nom">{{ p.title | escape }}</span><span class="mfe__prix">{{ prix }}</span></span>
+            </a>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
   {%- else -%}
@@ -381,7 +427,43 @@
     </div>
   {%- endcase -%}
 </div>
-{%- if liste -%}
+{%- if liste and style == 'banniere' -%}
+<script>
+(function(){
+  var S=document.getElementById('mfe-{{ section.id }}'),ph=S.querySelector('.mfe__ph'),tag=S.querySelector('.mfe__tag'),lien=S.querySelector('.mfe__lien'),C=[].slice.call(S.querySelectorAll('.mfe__c')),tour=0,pret={};
+  if(!ph||!tag)return;
+  function photo(a){
+    if(!pret[a.href]){
+      var i=new Image();
+      i.alt='';i.sizes='(max-width:749px) 560px, 900px';i.srcset=a.dataset.srcset;i.src=a.dataset.src;
+      pret[a.href]=i;
+    }
+    return pret[a.href];
+  }
+  function ecrit(q,t){var o=tag.querySelector(q);o.textContent=t;o.classList.remove('mfe__neuf');void o.offsetWidth;o.classList.add('mfe__neuf')}
+  C.forEach(function(a){
+    a.addEventListener('click',function(e){
+      // déjà choisie, ou ouverture dans un nouvel onglet : on va sur la fiche
+      if(a.hasAttribute('aria-current')||e.metaKey||e.ctrlKey||e.shiftKey)return;
+      e.preventDefault();
+      var n=++tour,im=photo(a).cloneNode();
+      C.forEach(function(x){x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')});
+      var g=a.parentNode;
+      if(g.scrollWidth>g.clientWidth+4)g.scrollTo({left:a.offsetLeft-(g.clientWidth-a.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      ecrit('.mfe__tn',a.dataset.nom);ecrit('.mfe__tp',a.dataset.prix);
+      tag.href=a.href;if(lien)lien.href=a.href;
+      function pose(){
+        if(n!==tour)return;
+        im.className='mfe__entre';ph.appendChild(im);
+        setTimeout(function(){while(ph.firstChild&&ph.firstChild!==im&&ph.contains(im))ph.removeChild(ph.firstChild)},480);
+        C.forEach(photo);
+      }
+      im.decode?im.decode().then(pose,pose):pose();
+    });
+  });
+})();
+</script>
+{%- elsif liste -%}
 <script>
 (function(){
   var r=document.querySelector('#mfe-{{ section.id }} .mfe__rang');
