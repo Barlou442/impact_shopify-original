@@ -339,7 +339,7 @@
     for block in section.blocks
       if page_liste and block.type == 'premiers'
         for p in block.settings.produits
-          assign tpr = p.type | downcase
+          assign tpr = p.handle | replace: '-', ' ' | remove: 'short noir'
           assign garde = true
           if page_club and tpr contains 'short'
             assign garde = false
@@ -357,7 +357,7 @@
     endif
     assign liste = ''
     for p in collection.products
-      assign t = p.type | downcase
+      assign t = p.handle | replace: '-', ' ' | remove: 'short noir'
       assign r = 9
       if t contains 'short'
         assign r = 8
@@ -408,7 +408,7 @@
       endif
       assign sr = sr | plus: 100
       assign vr = 7
-      assign v1 = p.metafields.custom.version.value | join: '|'
+      assign v1 = p.metafields.custom.version.value | join: '|' | replace: 'Buitenkant', 'Extérieur' | replace: 'Woonplaats', 'Domicile' | replace: 'Thuis', 'Domicile' | replace: 'Derde', 'Third' | replace: 'Vierde', 'Fourth' | replace: 'Lange mouwen', 'Manches longues' | replace: 'Uitrusting', 'Extérieur' | replace: 'Voor de wedstrijd', 'Avant-match' | replace: 'Bewaker', 'Gardien' | replace: 'Keeper', 'Gardien' | replace: 'Retro', 'Rétro'
       if v1 contains 'Domicile'
         assign vr = 1
       elsif v1 contains 'Extérieur'
@@ -449,9 +449,9 @@
             endif
           endfor
         endunless
-        assign lv = product.metafields.custom.version.value
+        assign lv = product.metafields.custom.version.value | join: '|' | replace: 'Buitenkant', 'Extérieur' | replace: 'Woonplaats', 'Domicile' | replace: 'Thuis', 'Domicile' | replace: 'Derde', 'Third' | replace: 'Vierde', 'Fourth' | replace: 'Lange mouwen', 'Manches longues' | replace: 'Uitrusting', 'Extérieur' | replace: 'Voor de wedstrijd', 'Avant-match' | replace: 'Bewaker', 'Gardien' | replace: 'Keeper', 'Gardien' | replace: 'Retro', 'Rétro' | split: '|'
         assign vv = ''
-        assign tp = product.metafields.custom.type_produit.value | downcase
+        assign tp = product.handle | replace: '-', ' ' | remove: 'short noir'
         assign rangs = ''
         for c in product.collections
           assign rangs = rangs | append: '|' | append: c.handle | append: '|'
