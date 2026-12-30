@@ -95,7 +95,7 @@ main .mfb-section:first-child{margin-top:22px}
 @media(prefers-reduced-motion:reduce){.mfb__s,.mfb__s.est-la,.mfb__b,.mfb__fl{transition:none}.mfb__s.entre *{animation:none!important}}
 </style>
 <script>try{if(sessionStorage.getItem('mf_flocage')||sessionStorage.getItem('mf_flocage_panier'))document.documentElement.classList.add('mfb-att')}catch(e){}</script>
-<mf-banniere class="mfb"{% if section.settings.auto %} data-auto{% endif %} role="region" aria-roledescription="carousel" aria-label="{{ shop.name | escape }}">
+<mf-banniere id="mf-accueil" class="mfb"{% if section.settings.auto %} data-auto{% endif %} role="region" aria-roledescription="carousel" aria-label="{{ shop.name | escape }}">
 {%- for block in section.blocks -%}
 {%- assign b = block.settings -%}{%- assign tous = collections['maillots'].url | default: routes.all_products_collection_url -%}
 {%- assign titre = b.titre -%}{%- assign cle = b.titre | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign titre = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- assign texte = b.texte -%}{%- assign cle = b.texte | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign texte = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- assign bouton = b.bouton -%}{%- assign cle = b.bouton | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '  ', ' ' | strip -%}{%- if lg != 'fr' -%}{%- for f in mfb_fr -%}{%- if f == cle -%}{%- assign bouton = mfb_tr[forloop.index0] -%}{%- endif -%}{%- endfor -%}{%- endif -%}
