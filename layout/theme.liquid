@@ -12,7 +12,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 <html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="{{ settings.header_background }}">
 
     <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% endif %}</title>
@@ -73,6 +73,17 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{ content_for_header }}
 
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
+
+    {%- comment -%} Maillot Factory : le style de l'en-tête, des menus et du panier, et les 2 épaisseurs de Montserrat qui manquent au thème {%- endcomment -%}
+    {%- if settings.text_font.family == 'Montserrat' -%}
+      <style>
+        {{ settings.text_font | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
+        {{ settings.text_font | font_modify: 'weight', '800' | font_face: font_display: 'swap' }}
+      </style>
+    {%- else -%}
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
+    {%- endif -%}
+    {{ 'mf-style.css' | asset_url | stylesheet_tag: preload: true }}
   </head>
 
   <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
