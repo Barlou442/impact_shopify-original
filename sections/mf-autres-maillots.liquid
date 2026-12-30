@@ -15,6 +15,7 @@
       assign n_p = "Player"
       assign n_pl = "Player lange mouwen"
       assign n_e = "Kinderen"
+      assign n_el = "Kinderen lange mouwen"
       assign t_prec = "Vorige"
       assign t_suiv = "Volgende"
     when 'en'
@@ -31,6 +32,7 @@
       assign n_p = "Player"
       assign n_pl = "Player long sleeve"
       assign n_e = "Kids"
+      assign n_el = "Kids long sleeve"
       assign t_prec = "Previous"
       assign t_suiv = "Next"
     when 'es'
@@ -47,6 +49,7 @@
       assign n_p = "Player"
       assign n_pl = "Player manga larga"
       assign n_e = "Niños"
+      assign n_el = "Niños manga larga"
       assign t_prec = "Anterior"
       assign t_suiv = "Siguiente"
     when 'de'
@@ -63,6 +66,7 @@
       assign n_p = "Player"
       assign n_pl = "Player Langarm"
       assign n_e = "Kinder"
+      assign n_el = "Kinder Langarm"
       assign t_prec = "Zurück"
       assign t_suiv = "Weiter"
     when 'it'
@@ -79,6 +83,7 @@
       assign n_p = "Player"
       assign n_pl = "Player maniche lunghe"
       assign n_e = "Bambino"
+      assign n_el = "Bambino maniche lunghe"
       assign t_prec = "Indietro"
       assign t_suiv = "Avanti"
     else
@@ -95,6 +100,7 @@
       assign n_p = "Player"
       assign n_pl = "Player manches longues"
       assign n_e = "Enfant"
+      assign n_el = "Enfant manches longues"
       assign t_prec = "Précédent"
       assign t_suiv = "Suivant"
   endcase
@@ -185,6 +191,8 @@
             assign rang = 3
           elsif t == 'maillot player manches longues'
             assign rang = 4
+          elsif t contains 'enfant' and p.handle contains 'manches-longues'
+            assign rang = 6
           endif
           assign pos = forloop.index0 | plus: 1000
           if n == 0 and cle == cle_moi and p.id != product.id and p.available
@@ -220,6 +228,8 @@
               assign nom = n_p
             when '4'
               assign nom = n_pl
+            when '6'
+              assign nom = n_el
           endcase
         -%}
         {%- capture versions -%}{{ versions }}<a class="mfa__v" href="{{ p.url }}"><span class="mfa__vi">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 160 }}" alt="{{ p.title | escape }}" width="160" height="160" loading="lazy">{%- endif -%}</span><span class="mfa__vt"><b>{{ nom }}</b><span>{{ p.price | money }}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>{%- endcapture -%}
