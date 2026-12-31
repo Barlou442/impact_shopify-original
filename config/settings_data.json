@@ -27,7 +27,7 @@
     "error_color": "#f83a3a",
     "header_background": "#000000",
     "header_text_color": "#FFFFFF",
-    "footer_background": "#000000",
+    "footer_background": "#0A0F1A",
     "footer_text_color": "#ffffff",
     "primary_button_background": "#1a1a1a",
     "primary_button_text_color": "#ffffff",
@@ -54,14 +54,7 @@
     "favicon": "shopify://shop_images/favicon-maillot-factory_92431550-1755-4a9a-92d2-0ca9e1f795de.png",
     "checkout_accent_color": "#f0c417",
     "checkout_button_color": "#1a1a1a",
-    "content_for_index": [],
-    "blocks": {
-      "7313114205116804392": {
-        "type": "shopify://apps/propel-replays/blocks/app-embed/64fbaaa3-2d4a-49f3-aba7-86e92e44999f",
-        "disabled": false,
-        "settings": {}
-      }
-    }
+    "content_for_index": []
   },
   "presets": {
     "Sound": {
