@@ -1,0 +1,80 @@
+{%- comment -%} MF Vague : grande vague de couleur avec un gros titre. Titre vide = texte automatique, traduit dans les 6 langues {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  case request.locale.iso_code
+    when 'en'
+      assign auto = 'Our current|*offers*'
+    when 'es'
+      assign auto = 'Nuestras *ofertas*|del momento'
+    when 'de'
+      assign auto = 'Unsere aktuellen|*Angebote*'
+    when 'it'
+      assign auto = 'Le *offerte*|del momento'
+    when 'nl'
+      assign auto = 'Onze *acties*|van nu'
+    else
+      assign auto = 'Nos *offres*|du moment'
+  endcase
+  assign lignes = auto | split: '|'
+  if s.titre != blank
+    assign lignes = s.titre | escape | newline_to_br | split: '<br />'
+  endif
+-%}
+<style>
+  .mfw{position:relative;isolation:isolate;overflow:hidden;color:var(--t);font-family:Montserrat,sans-serif}
+  .mfw svg{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%}
+  .mfw h2{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.26em;margin:0;padding:clamp(76px,8.2vw,132px) 24px clamp(66px,6.6vw,108px);color:inherit;font:italic 900 clamp(38px,5vw,92px)/1 Montserrat,sans-serif;letter-spacing:-.035em;text-align:center;text-transform:none}
+  .mfw h2 span{display:block;overflow:hidden;padding:.08em .14em .16em;margin:-.08em -.14em -.16em}
+  .mfw h2 b{display:block;font-weight:inherit}
+  .mfw h2 b{white-space:pre-wrap}
+  .mfw__m{position:relative;isolation:isolate;font-style:inherit}
+  .mfw__m--couleur{color:var(--m)}
+  .mfw__m--bloc{display:inline-block;padding:.05em .2em .11em .17em;color:var(--mt)}
+  .mfw__m--bloc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:.1em;background:var(--m);transform:skewX(-11deg)}
+  .mfw--pret h2 b{transform:translateY(118%)}
+  .mfw--vu h2 b{transform:none;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+  .mfw--vu h2 span + span b{transition-delay:.09s}
+  @media (max-width:749px){.mfw h2{flex-direction:column;align-items:center;padding:62px 16px 54px;font-size:min(12.2vw,52px)}}
+  @media (prefers-reduced-motion:reduce){.mfw--pret h2 b{transform:none;transition:none!important}}
+</style>
+<div class="mfw" id="mfw-{{ section.id }}" style="--a:{{ s.couleur1 }};--b:{{ s.couleur2 }};--m:{{ s.couleur3 }};--mt:{{ s.couleur4 }};--t:{{ s.texte }};margin:{{ s.haut }}px 0 {{ s.bas }}px">
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="mfw-g-{{ section.id }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></linearGradient></defs>
+    <path d="M0 0 1440 52V300Q720 238 0 276Z" fill="url(#mfw-g-{{ section.id }})"/>
+  </svg>
+  <h2>
+  {%- for l in lignes -%}
+    {%- assign bouts = l | strip | split: '*' -%}
+    <span><b>{%- for x in bouts -%}{%- assign impair = forloop.index | modulo: 2 -%}{%- if impair == 0 -%}<i class="mfw__m mfw__m--{{ s.style }}">{{ x }}</i>{%- else -%}{{ x }}{%- endif -%}{%- endfor -%}</b></span>
+  {% endfor -%}
+  </h2>
+</div>
+<script>
+(() => {
+  const v = document.getElementById('mfw-{{ section.id }}');
+  if (!v || !('IntersectionObserver' in window)) return;
+  v.classList.add('mfw--pret');
+  const o = new IntersectionObserver((e) => { if (e.some(x => x.isIntersecting)) { v.classList.add('mfw--vu'); o.disconnect(); } }, { threshold: .35 });
+  o.observe(v);
+})();
+</script>
+{% schema %}
+{
+  "name": "MF Vague",
+  "tag": "section",
+  "settings": [
+    { "type": "textarea", "id": "titre", "label": "Titre", "info": "Vide = « Nos offres du moment », traduit tout seul dans les 6 langues. Une ligne ici = une ligne sur téléphone. Mets un mot entre étoiles pour le faire ressortir : Nos *offres*" },
+    { "type": "header", "content": "Couleurs" },
+    { "type": "color", "id": "couleur1", "label": "Vague, à gauche", "default": "#0b4fd6" },
+    { "type": "color", "id": "couleur2", "label": "Vague, à droite", "default": "#1487f5" },
+    { "type": "select", "id": "style", "label": "Mot mis en avant", "options": [ { "value": "bloc", "label": "Dans un bloc penché" }, { "value": "couleur", "label": "Juste en couleur" } ], "default": "bloc" },
+    { "type": "color", "id": "couleur3", "label": "Mot mis en avant : bloc ou couleur", "default": "#ffffff" },
+    { "type": "color", "id": "couleur4", "label": "Mot mis en avant : texte dans le bloc", "default": "#0b4fd6" },
+    { "type": "color", "id": "texte", "label": "Titre", "default": "#ffffff" },
+    { "type": "header", "content": "Espaces" },
+    { "type": "range", "id": "haut", "label": "Espace au-dessus", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "bas", "label": "Espace en dessous", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "MF Vague" } ]
+}
+{% endschema %}
