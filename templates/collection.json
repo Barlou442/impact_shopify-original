@@ -158,26 +158,46 @@
       "blocks": {
         "noel_FWchkc": {
           "type": "noel",
-          "settings": {}
+          "settings": {
+            "code_promo": "HIVER10",
+            "reduction": 10,
+            "date_fin": "31/01/2027",
+            "fond1": "#3f86ff",
+            "fond2": "#0b3fbf",
+            "couleur_titre": "#ffffff",
+            "couleur_date": "#ffffff"
+          }
         },
         "livraison_QWk7Lw": {
           "type": "livraison",
           "settings": {
             "image": "shopify://shop_images/carte-livraison-barca-rose.webp",
-            "lien": ""
+            "lien": "",
+            "fond1": "#fbfbfc",
+            "fond2": "#d9dbe0",
+            "couleur_titre": "#0a0f1a",
+            "couleur_date": "#3d4658"
           }
         },
         "short_HVHjdF": {
           "type": "short",
           "settings": {
             "image": "shopify://shop_images/carte-maillot-short.webp",
-            "lien": ""
+            "lien": "",
+            "fond1": "#ffeef1",
+            "fond2": "#ffbccb",
+            "couleur_titre": "#0a0f1a",
+            "couleur_date": "#b5123c"
           }
         },
         "badges_wAADam": {
           "type": "badges",
           "settings": {
-            "lien": ""
+            "lien": "",
+            "fond1": "#f1ecff",
+            "fond2": "#cfc0ff",
+            "couleur_titre": "#0a0f1a",
+            "couleur_date": "#5a38d6"
           }
         }
       },
@@ -193,12 +213,28 @@
         "marge_haut": 40,
         "marge_bas": 40
       }
+    },
+    "mf_vague_aX4mEN": {
+      "type": "mf-vague",
+      "name": "MF Vague",
+      "settings": {
+        "titre": "",
+        "couleur1": "#0b4fd6",
+        "couleur2": "#1487f5",
+        "style": "bloc",
+        "couleur3": "#ffffff",
+        "couleur4": "#0b4fd6",
+        "texte": "#ffffff",
+        "haut": 0,
+        "bas": 0
+      }
     }
   },
   "order": [
     "banner",
     "main",
     "mf_collection_DaHBBG",
-    "mf_offres_KJk73N"
+    "mf_offres_KJk73N",
+    "mf_vague_aX4mEN"
   ]
 }
